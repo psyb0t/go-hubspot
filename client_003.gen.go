@@ -7,6 +7,30 @@ import (
 	"time"
 )
 
+// Valid indicates whether the value is a known member of the Property1TextDisplayHint enum.
+func (e Property1TextDisplayHint) Valid() bool {
+	switch e {
+	case Property1TextDisplayHintDomainName:
+		return true
+	case Property1TextDisplayHintEmail:
+		return true
+	case Property1TextDisplayHintIpAddress:
+		return true
+	case Property1TextDisplayHintMultiLine:
+		return true
+	case Property1TextDisplayHintPhoneNumber:
+		return true
+	case Property1TextDisplayHintPhysicalAddress:
+		return true
+	case Property1TextDisplayHintPostalCode:
+		return true
+	case Property1TextDisplayHintUnformattedSingleLine:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PublicAbsoluteComparativeTimestampRefineByType.
 const (
 	PublicAbsoluteComparativeTimestampRefineByTypeABSOLUTECOMPARATIVE PublicAbsoluteComparativeTimestampRefineByType = "ABSOLUTE_COMPARATIVE"
@@ -1522,6 +1546,7 @@ const (
 	PublicEmailLanguageEnAu   PublicEmailLanguage = "en-au"
 	PublicEmailLanguageEnBb   PublicEmailLanguage = "en-bb"
 	PublicEmailLanguageEnBe   PublicEmailLanguage = "en-be"
+	PublicEmailLanguageEnBg   PublicEmailLanguage = "en-bg"
 	PublicEmailLanguageEnBi   PublicEmailLanguage = "en-bi"
 	PublicEmailLanguageEnBm   PublicEmailLanguage = "en-bm"
 	PublicEmailLanguageEnBs   PublicEmailLanguage = "en-bs"
@@ -2583,6 +2608,8 @@ func (e PublicEmailLanguage) Valid() bool {
 	case PublicEmailLanguageEnBb:
 		return true
 	case PublicEmailLanguageEnBe:
+		return true
+	case PublicEmailLanguageEnBg:
 		return true
 	case PublicEmailLanguageEnBi:
 		return true
@@ -9337,6 +9364,7 @@ const (
 	TagLanguageEnAu   TagLanguage = "en-au"
 	TagLanguageEnBb   TagLanguage = "en-bb"
 	TagLanguageEnBe   TagLanguage = "en-be"
+	TagLanguageEnBg   TagLanguage = "en-bg"
 	TagLanguageEnBi   TagLanguage = "en-bi"
 	TagLanguageEnBm   TagLanguage = "en-bm"
 	TagLanguageEnBs   TagLanguage = "en-bs"
@@ -10398,6 +10426,8 @@ func (e TagLanguage) Valid() bool {
 	case TagLanguageEnBb:
 		return true
 	case TagLanguageEnBe:
+		return true
+	case TagLanguageEnBg:
 		return true
 	case TagLanguageEnBi:
 		return true
@@ -12205,6 +12235,7 @@ const (
 	UpdateLanguagesRequestVNextLanguagesEnAu   UpdateLanguagesRequestVNextLanguages = "en-au"
 	UpdateLanguagesRequestVNextLanguagesEnBb   UpdateLanguagesRequestVNextLanguages = "en-bb"
 	UpdateLanguagesRequestVNextLanguagesEnBe   UpdateLanguagesRequestVNextLanguages = "en-be"
+	UpdateLanguagesRequestVNextLanguagesEnBg   UpdateLanguagesRequestVNextLanguages = "en-bg"
 	UpdateLanguagesRequestVNextLanguagesEnBi   UpdateLanguagesRequestVNextLanguages = "en-bi"
 	UpdateLanguagesRequestVNextLanguagesEnBm   UpdateLanguagesRequestVNextLanguages = "en-bm"
 	UpdateLanguagesRequestVNextLanguagesEnBs   UpdateLanguagesRequestVNextLanguages = "en-bs"
@@ -13266,6 +13297,8 @@ func (e UpdateLanguagesRequestVNextLanguages) Valid() bool {
 	case UpdateLanguagesRequestVNextLanguagesEnBb:
 		return true
 	case UpdateLanguagesRequestVNextLanguagesEnBe:
+		return true
+	case UpdateLanguagesRequestVNextLanguagesEnBg:
 		return true
 	case UpdateLanguagesRequestVNextLanguagesEnBi:
 		return true
@@ -15379,6 +15412,7 @@ const (
 	GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguageEnAu   GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguage = "en-au"
 	GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguageEnBb   GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguage = "en-bb"
 	GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguageEnBe   GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguage = "en-be"
+	GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguageEnBg   GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguage = "en-bg"
 	GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguageEnBi   GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguage = "en-bi"
 	GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguageEnBm   GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguage = "en-bm"
 	GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguageEnBs   GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguage = "en-bs"
@@ -16440,6 +16474,8 @@ func (e GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguage) Val
 	case GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguageEnBb:
 		return true
 	case GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguageEnBe:
+		return true
+	case GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguageEnBg:
 		return true
 	case GetcmssiteSearch202603searchcmssiteSearch202603searchParamsLanguageEnBi:
 		return true
@@ -17938,21 +17974,6 @@ func (e GetcmssiteSearch202603searchcmssiteSearch202603searchParamsTypes) Valid(
 	case GetcmssiteSearch202603searchcmssiteSearch202603searchParamsTypesSITEPAGE:
 		return true
 	case GetcmssiteSearch202603searchcmssiteSearch202603searchParamsTypesSTRUCTUREDCONTENT:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParamsChannel.
-const (
-	PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParamsChannelEMAIL PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParamsChannel = "EMAIL"
-)
-
-// Valid indicates whether the value is a known member of the PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParamsChannel enum.
-func (e PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParamsChannel) Valid() bool {
-	switch e {
-	case PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParamsChannelEMAIL:
 		return true
 	default:
 		return false
@@ -19993,34 +20014,4 @@ type ActionResponseWithResultsPublicStatus struct {
 
 	// Status Indicates the current status of the operation, with possible values: PENDING, PROCESSING, CANCELED, COMPLETE.
 	Status ActionResponseWithResultsPublicStatusStatus `json:"status"`
-}
-
-// ActionResponseWithResultsPublicStatusStatus Indicates the current status of the operation, with possible values: PENDING, PROCESSING, CANCELED, COMPLETE.
-type ActionResponseWithResultsPublicStatusStatus string
-
-// ActionResponseWithResultsPublicWideStatus defines model for ActionResponseWithResultsPublicWideStatus.
-type ActionResponseWithResultsPublicWideStatus struct {
-	// CompletedAt The date and time when the operation was completed.
-	CompletedAt time.Time `json:"completedAt"`
-
-	// Errors An array of error objects detailing any issues encountered during the operation.
-	Errors *[]StandardError `json:"errors,omitempty"`
-
-	// Links An object containing related links, where each key is a link name and each value is a URL.
-	Links *map[string]string `json:"links,omitempty"`
-
-	// NumErrors The number of errors encountered during the operation.
-	NumErrors *int32 `json:"numErrors,omitempty"`
-
-	// RequestedAt The date and time when the request was made.
-	RequestedAt *time.Time `json:"requestedAt,omitempty"`
-
-	// Results An array containing the results of the operation.
-	Results []PublicWideStatus `json:"results"`
-
-	// StartedAt The date and time when the operation started.
-	StartedAt time.Time `json:"startedAt"`
-
-	// Status The current status of the operation, which can be PENDING, PROCESSING, CANCELED, or COMPLETE.
-	Status ActionResponseWithResultsPublicWideStatusStatus `json:"status"`
 }

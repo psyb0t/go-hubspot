@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.6.0, 2026-12-02
+
+- Removed the endpoint `POST /communication-preferences/2026-03/links/generate` from the client. The upstream spec no longer has it.
+- Removed the methods `(*Client).PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerate` and `...WithBody`, and the `(*ClientWithResponses)` methods `...WithResponse` and `...WithBodyWithResponse` for it. The same methods are gone from `ClientInterface` and `ClientWithResponsesInterface`.
+- Removed the types `LinkGenerationRequest`, `LinkGenerationResponse`, `PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParams`, its `ParamsChannel` type and `ParamsChannelEMAIL` constant, `...JSONRequestBody` and `...Response`.
+- Removed the functions `NewPostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateRequest`, `...RequestWithBody` and `ParsePostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateResponse`.
+- Added the language constant `EnBg` (`en-bg`) to the language types `BlogLanguage`, `BlogAuthorLanguage`, `BlogPostLanguage`, `ContentSearchResultLanguage`, `EmailCreateRequestLanguage`, `EmailUpdateRequestLanguage`, `PageLanguage`, `PublicEmailLanguage`, `TagLanguage`, `AttachToLangPrimaryRequestVNextLanguage`, `AttachToLangPrimaryRequestVNextPrimaryLanguage`, `UpdateLanguagesRequestVNextLanguagesEnBg` and the CMS site search `Language` parameter. Their `Valid` methods accept it.
+
 ## v0.5.10, 2026-11-26
 
 - Added the constants `PublicImportErrorErrorTypeDEPENDENTRECORDDUPLICATEPARENTIDENTIFIER` and `PublicImportErrorErrorTypeDEPENDENTRECORDMISSINGPARENT` for the values `DEPENDENT_RECORD_DUPLICATE_PARENT_IDENTIFIER` and `DEPENDENT_RECORD_MISSING_PARENT`. The `Valid` method of `PublicImportErrorErrorType` accepts both.

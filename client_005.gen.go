@@ -15,30 +15,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// Postcrmobjects202603discountsbatchreadParams defines parameters for Postcrmobjects202603discountsbatchread.
-type Postcrmobjects202603discountsbatchreadParams struct {
-	// Archived Whether to return only results that have been archived.
-	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-}
-
-// Getcrmobjects202603discountsDiscountIdParams defines parameters for Getcrmobjects202603discountsDiscountId.
-type Getcrmobjects202603discountsDiscountIdParams struct {
-	// Archived Whether to return only results that have been archived.
-	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-
-	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
-	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
-
-	// IdProperty The name of a property whose values are unique for this object type
-	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
-
-	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
-	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
-
-	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored.
-	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
-}
-
 // Patchcrmobjects202603discountsDiscountIdParams defines parameters for Patchcrmobjects202603discountsDiscountId.
 type Patchcrmobjects202603discountsDiscountIdParams struct {
 	// IdProperty The name of a property whose values are unique for this object type
@@ -2494,9 +2470,6 @@ type PostcmsurlRedirects202603cmsurlRedirectsv3JSONRequestBody = UrlMappingCreat
 
 // PatchcmsurlRedirects202603UrlRedirectIdUpdateJSONRequestBody defines body for PatchcmsurlRedirects202603UrlRedirectIdUpdate for application/json ContentType.
 type PatchcmsurlRedirects202603UrlRedirectIdUpdateJSONRequestBody = UrlRedirectsUrlMapping
-
-// PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateJSONRequestBody defines body for PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerate for application/json ContentType.
-type PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateJSONRequestBody = LinkGenerationRequest
 
 // PostcommunicationPreferences202603statusesbatchreadJSONRequestBody defines body for PostcommunicationPreferences202603statusesbatchread for application/json ContentType.
 type PostcommunicationPreferences202603statusesbatchreadJSONRequestBody = BatchInputString
@@ -21690,24 +21663,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /communication-preferences/2026-03/definitions (the `GetcommunicationPreferences202603definitions` operationId).
 	GetcommunicationPreferences202603definitions(ctx context.Context, params *GetcommunicationPreferences202603definitionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateWithBody Generate subscription links
-	//
-	// Generate communication preference links for a subscriber. This endpoint allows you to create URLs for managing preferences and unsubscribing, tailored to a specific subscriber. It is useful for integrating communication preference management into your applications.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /communication-preferences/2026-03/links/generate (the `PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerate` operationId).
-	PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateWithBody(ctx context.Context, params *PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerate Generate subscription links
-	//
-	// Generate communication preference links for a subscriber. This endpoint allows you to create URLs for managing preferences and unsubscribing, tailored to a specific subscriber. It is useful for integrating communication preference management into your applications.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /communication-preferences/2026-03/links/generate (the `PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerate` operationId).
-	PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerate(ctx context.Context, params *PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParams, body PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostcommunicationPreferences202603statusesbatchreadWithBody Batch retrieve subscription statuses
 	//

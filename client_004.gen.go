@@ -10,6 +10,36 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ActionResponseWithResultsPublicStatusStatus Indicates the current status of the operation, with possible values: PENDING, PROCESSING, CANCELED, COMPLETE.
+type ActionResponseWithResultsPublicStatusStatus string
+
+// ActionResponseWithResultsPublicWideStatus defines model for ActionResponseWithResultsPublicWideStatus.
+type ActionResponseWithResultsPublicWideStatus struct {
+	// CompletedAt The date and time when the operation was completed.
+	CompletedAt time.Time `json:"completedAt"`
+
+	// Errors An array of error objects detailing any issues encountered during the operation.
+	Errors *[]StandardError `json:"errors,omitempty"`
+
+	// Links An object containing related links, where each key is a link name and each value is a URL.
+	Links *map[string]string `json:"links,omitempty"`
+
+	// NumErrors The number of errors encountered during the operation.
+	NumErrors *int32 `json:"numErrors,omitempty"`
+
+	// RequestedAt The date and time when the request was made.
+	RequestedAt *time.Time `json:"requestedAt,omitempty"`
+
+	// Results An array containing the results of the operation.
+	Results []PublicWideStatus `json:"results"`
+
+	// StartedAt The date and time when the operation started.
+	StartedAt time.Time `json:"startedAt"`
+
+	// Status The current status of the operation, which can be PENDING, PROCESSING, CANCELED, or COMPLETE.
+	Status ActionResponseWithResultsPublicWideStatusStatus `json:"status"`
+}
+
 // ActionResponseWithResultsPublicWideStatusStatus The current status of the operation, which can be PENDING, PROCESSING, CANCELED, or COMPLETE.
 type ActionResponseWithResultsPublicWideStatusStatus string
 
@@ -8168,33 +8198,6 @@ type LimitsTrackingObjectTypeDefinition struct {
 
 	// SingularLabel The singular form label for the object type.
 	SingularLabel string `json:"singularLabel"`
-}
-
-// LinkGenerationRequest defines model for LinkGenerationRequest.
-type LinkGenerationRequest struct {
-	// Language The language in which the generated link should be presented, represented as a string.
-	Language *string `json:"language,omitempty"`
-
-	// SubscriberIdString A string representing the unique identifier of the subscriber. This property is required.
-	SubscriberIdString string `json:"subscriberIdString"`
-
-	// SubscriptionId The unique identifier for the subscription, represented as an integer in int64 format.
-	SubscriptionId *int64 `json:"subscriptionId,omitempty"`
-}
-
-// LinkGenerationResponse defines model for LinkGenerationResponse.
-type LinkGenerationResponse struct {
-	// ManagePreferencesUrl The URL where the subscriber can manage their communication preferences.
-	ManagePreferencesUrl string `json:"managePreferencesUrl"`
-
-	// SubscriberIdString A string representing the unique identifier of the subscriber.
-	SubscriberIdString string `json:"subscriberIdString"`
-
-	// UnsubscribeAllUrl A string containing the URL for unsubscribing the subscriber from all communications.
-	UnsubscribeAllUrl string `json:"unsubscribeAllUrl"`
-
-	// UnsubscribeSingleUrl A string containing the URL to unsubscribe the subscriber from a single communication.
-	UnsubscribeSingleUrl *string `json:"unsubscribeSingleUrl,omitempty"`
 }
 
 // ListCreateRequest defines model for ListCreateRequest.
@@ -19124,18 +19127,6 @@ type GetcommunicationPreferences202603definitionsParams struct {
 	IncludeTranslations *bool `form:"includeTranslations,omitempty" json:"includeTranslations,omitempty"`
 }
 
-// PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParams defines parameters for PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerate.
-type PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParams struct {
-	// Channel The communication channel for which the links are generated. Currently, only 'EMAIL' is supported.
-	Channel PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParamsChannel `form:"channel" json:"channel"`
-
-	// BusinessUnitId The ID of the business unit for which the links are generated. It is an optional parameter and defaults to 0.
-	BusinessUnitId *int64 `form:"businessUnitId,omitempty" json:"businessUnitId,omitempty"`
-}
-
-// PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParamsChannel defines parameters for PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerate.
-type PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParamsChannel string
-
 // PostcommunicationPreferences202603statusesbatchreadParams defines parameters for PostcommunicationPreferences202603statusesbatchread.
 type PostcommunicationPreferences202603statusesbatchreadParams struct {
 	// Channel A required string specifying the communication channel. Currently, only 'EMAIL' is supported.
@@ -20008,5 +19999,29 @@ type Getcrmobjects202603discountsParams struct {
 	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
 
 	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored. Usage of this parameter will reduce the maximum number of objects that can be read by a single request.
+	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
+}
+
+// Postcrmobjects202603discountsbatchreadParams defines parameters for Postcrmobjects202603discountsbatchread.
+type Postcrmobjects202603discountsbatchreadParams struct {
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+}
+
+// Getcrmobjects202603discountsDiscountIdParams defines parameters for Getcrmobjects202603discountsDiscountId.
+type Getcrmobjects202603discountsDiscountIdParams struct {
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+
+	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
+	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
+
+	// IdProperty The name of a property whose values are unique for this object type
+	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
+
+	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
+
+	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored.
 	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
 }

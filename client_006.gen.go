@@ -5958,44 +5958,6 @@ func (c *Client) GetcommunicationPreferences202603definitions(ctx context.Contex
 	return c.Client.Do(req)
 }
 
-// PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateWithBody Generate subscription links
-//
-// Generate communication preference links for a subscriber. This endpoint allows you to create URLs for managing preferences and unsubscribing, tailored to a specific subscriber. It is useful for integrating communication preference management into your applications.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /communication-preferences/2026-03/links/generate (the `PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerate` operationId).
-func (c *Client) PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateWithBody(ctx context.Context, params *PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerate Generate subscription links
-//
-// Generate communication preference links for a subscriber. This endpoint allows you to create URLs for managing preferences and unsubscribing, tailored to a specific subscriber. It is useful for integrating communication preference management into your applications.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /communication-preferences/2026-03/links/generate (the `PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerate` operationId).
-func (c *Client) PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerate(ctx context.Context, params *PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParams, body PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // PostcommunicationPreferences202603statusesbatchreadWithBody Batch retrieve subscription statuses
 //
 // Batch retrieve subscription statuses for a set of contacts.
@@ -20014,6 +19976,44 @@ func (c *Client) Postcrmobjects202603usersbatchcreateWithBody(ctx context.Contex
 // Corresponds with POST /crm/objects/2026-03/users/batch/create (the `Postcrmobjects202603usersbatchcreate` operationId).
 func (c *Client) Postcrmobjects202603usersbatchcreate(ctx context.Context, body Postcrmobjects202603usersbatchcreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostcrmobjects202603usersbatchcreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// Postcrmobjects202603usersbatchreadWithBody Read a batch of users by internal ID, or unique property values
+//
+// Retrieve records by record ID or include the `idProperty` parameter to retrieve records by a custom unique value property.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /crm/objects/2026-03/users/batch/read (the `Postcrmobjects202603usersbatchread` operationId).
+func (c *Client) Postcrmobjects202603usersbatchreadWithBody(ctx context.Context, params *Postcrmobjects202603usersbatchreadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostcrmobjects202603usersbatchreadRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// Postcrmobjects202603usersbatchread Read a batch of users by internal ID, or unique property values
+//
+// Retrieve records by record ID or include the `idProperty` parameter to retrieve records by a custom unique value property.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /crm/objects/2026-03/users/batch/read (the `Postcrmobjects202603usersbatchread` operationId).
+func (c *Client) Postcrmobjects202603usersbatchread(ctx context.Context, params *Postcrmobjects202603usersbatchreadParams, body Postcrmobjects202603usersbatchreadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostcrmobjects202603usersbatchreadRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}

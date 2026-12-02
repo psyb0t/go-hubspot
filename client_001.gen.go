@@ -675,6 +675,7 @@ const (
 	AttachToLangPrimaryRequestVNextLanguageEnAu   AttachToLangPrimaryRequestVNextLanguage = "en-au"
 	AttachToLangPrimaryRequestVNextLanguageEnBb   AttachToLangPrimaryRequestVNextLanguage = "en-bb"
 	AttachToLangPrimaryRequestVNextLanguageEnBe   AttachToLangPrimaryRequestVNextLanguage = "en-be"
+	AttachToLangPrimaryRequestVNextLanguageEnBg   AttachToLangPrimaryRequestVNextLanguage = "en-bg"
 	AttachToLangPrimaryRequestVNextLanguageEnBi   AttachToLangPrimaryRequestVNextLanguage = "en-bi"
 	AttachToLangPrimaryRequestVNextLanguageEnBm   AttachToLangPrimaryRequestVNextLanguage = "en-bm"
 	AttachToLangPrimaryRequestVNextLanguageEnBs   AttachToLangPrimaryRequestVNextLanguage = "en-bs"
@@ -1736,6 +1737,8 @@ func (e AttachToLangPrimaryRequestVNextLanguage) Valid() bool {
 	case AttachToLangPrimaryRequestVNextLanguageEnBb:
 		return true
 	case AttachToLangPrimaryRequestVNextLanguageEnBe:
+		return true
+	case AttachToLangPrimaryRequestVNextLanguageEnBg:
 		return true
 	case AttachToLangPrimaryRequestVNextLanguageEnBi:
 		return true
@@ -3360,6 +3363,7 @@ const (
 	AttachToLangPrimaryRequestVNextPrimaryLanguageEnAu   AttachToLangPrimaryRequestVNextPrimaryLanguage = "en-au"
 	AttachToLangPrimaryRequestVNextPrimaryLanguageEnBb   AttachToLangPrimaryRequestVNextPrimaryLanguage = "en-bb"
 	AttachToLangPrimaryRequestVNextPrimaryLanguageEnBe   AttachToLangPrimaryRequestVNextPrimaryLanguage = "en-be"
+	AttachToLangPrimaryRequestVNextPrimaryLanguageEnBg   AttachToLangPrimaryRequestVNextPrimaryLanguage = "en-bg"
 	AttachToLangPrimaryRequestVNextPrimaryLanguageEnBi   AttachToLangPrimaryRequestVNextPrimaryLanguage = "en-bi"
 	AttachToLangPrimaryRequestVNextPrimaryLanguageEnBm   AttachToLangPrimaryRequestVNextPrimaryLanguage = "en-bm"
 	AttachToLangPrimaryRequestVNextPrimaryLanguageEnBs   AttachToLangPrimaryRequestVNextPrimaryLanguage = "en-bs"
@@ -4421,6 +4425,8 @@ func (e AttachToLangPrimaryRequestVNextPrimaryLanguage) Valid() bool {
 	case AttachToLangPrimaryRequestVNextPrimaryLanguageEnBb:
 		return true
 	case AttachToLangPrimaryRequestVNextPrimaryLanguageEnBe:
+		return true
+	case AttachToLangPrimaryRequestVNextPrimaryLanguageEnBg:
 		return true
 	case AttachToLangPrimaryRequestVNextPrimaryLanguageEnBi:
 		return true
@@ -7473,6 +7479,7 @@ const (
 	BlogLanguageEnAu   BlogLanguage = "en-au"
 	BlogLanguageEnBb   BlogLanguage = "en-bb"
 	BlogLanguageEnBe   BlogLanguage = "en-be"
+	BlogLanguageEnBg   BlogLanguage = "en-bg"
 	BlogLanguageEnBi   BlogLanguage = "en-bi"
 	BlogLanguageEnBm   BlogLanguage = "en-bm"
 	BlogLanguageEnBs   BlogLanguage = "en-bs"
@@ -8534,6 +8541,8 @@ func (e BlogLanguage) Valid() bool {
 	case BlogLanguageEnBb:
 		return true
 	case BlogLanguageEnBe:
+		return true
+	case BlogLanguageEnBg:
 		return true
 	case BlogLanguageEnBi:
 		return true
@@ -10158,6 +10167,7 @@ const (
 	BlogAuthorLanguageEnAu   BlogAuthorLanguage = "en-au"
 	BlogAuthorLanguageEnBb   BlogAuthorLanguage = "en-bb"
 	BlogAuthorLanguageEnBe   BlogAuthorLanguage = "en-be"
+	BlogAuthorLanguageEnBg   BlogAuthorLanguage = "en-bg"
 	BlogAuthorLanguageEnBi   BlogAuthorLanguage = "en-bi"
 	BlogAuthorLanguageEnBm   BlogAuthorLanguage = "en-bm"
 	BlogAuthorLanguageEnBs   BlogAuthorLanguage = "en-bs"
@@ -11219,6 +11229,8 @@ func (e BlogAuthorLanguage) Valid() bool {
 	case BlogAuthorLanguageEnBb:
 		return true
 	case BlogAuthorLanguageEnBe:
+		return true
+	case BlogAuthorLanguageEnBg:
 		return true
 	case BlogAuthorLanguageEnBi:
 		return true
@@ -13068,6 +13080,7 @@ const (
 	BlogPostLanguageEnAu   BlogPostLanguage = "en-au"
 	BlogPostLanguageEnBb   BlogPostLanguage = "en-bb"
 	BlogPostLanguageEnBe   BlogPostLanguage = "en-be"
+	BlogPostLanguageEnBg   BlogPostLanguage = "en-bg"
 	BlogPostLanguageEnBi   BlogPostLanguage = "en-bi"
 	BlogPostLanguageEnBm   BlogPostLanguage = "en-bm"
 	BlogPostLanguageEnBs   BlogPostLanguage = "en-bs"
@@ -14129,6 +14142,8 @@ func (e BlogPostLanguage) Valid() bool {
 	case BlogPostLanguageEnBb:
 		return true
 	case BlogPostLanguageEnBe:
+		return true
+	case BlogPostLanguageEnBg:
 		return true
 	case BlogPostLanguageEnBi:
 		return true
@@ -17994,6 +18009,7 @@ const (
 	ContentSearchResultLanguageEnAu   ContentSearchResultLanguage = "en-au"
 	ContentSearchResultLanguageEnBb   ContentSearchResultLanguage = "en-bb"
 	ContentSearchResultLanguageEnBe   ContentSearchResultLanguage = "en-be"
+	ContentSearchResultLanguageEnBg   ContentSearchResultLanguage = "en-bg"
 	ContentSearchResultLanguageEnBi   ContentSearchResultLanguage = "en-bi"
 	ContentSearchResultLanguageEnBm   ContentSearchResultLanguage = "en-bm"
 	ContentSearchResultLanguageEnBs   ContentSearchResultLanguage = "en-bs"
@@ -19055,6 +19071,8 @@ func (e ContentSearchResultLanguage) Valid() bool {
 	case ContentSearchResultLanguageEnBb:
 		return true
 	case ContentSearchResultLanguageEnBe:
+		return true
+	case ContentSearchResultLanguageEnBg:
 		return true
 	case ContentSearchResultLanguageEnBi:
 		return true

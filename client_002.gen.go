@@ -2067,6 +2067,7 @@ const (
 	EmailCreateRequestLanguageEnAu   EmailCreateRequestLanguage = "en-au"
 	EmailCreateRequestLanguageEnBb   EmailCreateRequestLanguage = "en-bb"
 	EmailCreateRequestLanguageEnBe   EmailCreateRequestLanguage = "en-be"
+	EmailCreateRequestLanguageEnBg   EmailCreateRequestLanguage = "en-bg"
 	EmailCreateRequestLanguageEnBi   EmailCreateRequestLanguage = "en-bi"
 	EmailCreateRequestLanguageEnBm   EmailCreateRequestLanguage = "en-bm"
 	EmailCreateRequestLanguageEnBs   EmailCreateRequestLanguage = "en-bs"
@@ -3128,6 +3129,8 @@ func (e EmailCreateRequestLanguage) Valid() bool {
 	case EmailCreateRequestLanguageEnBb:
 		return true
 	case EmailCreateRequestLanguageEnBe:
+		return true
+	case EmailCreateRequestLanguageEnBg:
 		return true
 	case EmailCreateRequestLanguageEnBi:
 		return true
@@ -5298,6 +5301,7 @@ const (
 	EmailUpdateRequestLanguageEnAu   EmailUpdateRequestLanguage = "en-au"
 	EmailUpdateRequestLanguageEnBb   EmailUpdateRequestLanguage = "en-bb"
 	EmailUpdateRequestLanguageEnBe   EmailUpdateRequestLanguage = "en-be"
+	EmailUpdateRequestLanguageEnBg   EmailUpdateRequestLanguage = "en-bg"
 	EmailUpdateRequestLanguageEnBi   EmailUpdateRequestLanguage = "en-bi"
 	EmailUpdateRequestLanguageEnBm   EmailUpdateRequestLanguage = "en-bm"
 	EmailUpdateRequestLanguageEnBs   EmailUpdateRequestLanguage = "en-bs"
@@ -6359,6 +6363,8 @@ func (e EmailUpdateRequestLanguage) Valid() bool {
 	case EmailUpdateRequestLanguageEnBb:
 		return true
 	case EmailUpdateRequestLanguageEnBe:
+		return true
+	case EmailUpdateRequestLanguageEnBg:
 		return true
 	case EmailUpdateRequestLanguageEnBi:
 		return true
@@ -14949,6 +14955,7 @@ const (
 	PageLanguageEnAu   PageLanguage = "en-au"
 	PageLanguageEnBb   PageLanguage = "en-bb"
 	PageLanguageEnBe   PageLanguage = "en-be"
+	PageLanguageEnBg   PageLanguage = "en-bg"
 	PageLanguageEnBi   PageLanguage = "en-bi"
 	PageLanguageEnBm   PageLanguage = "en-bm"
 	PageLanguageEnBs   PageLanguage = "en-bs"
@@ -16010,6 +16017,8 @@ func (e PageLanguage) Valid() bool {
 	case PageLanguageEnBb:
 		return true
 	case PageLanguageEnBe:
+		return true
+	case PageLanguageEnBg:
 		return true
 	case PageLanguageEnBi:
 		return true
@@ -20000,27 +20009,3 @@ const (
 	Property1TextDisplayHintPostalCode            Property1TextDisplayHint = "postal_code"
 	Property1TextDisplayHintUnformattedSingleLine Property1TextDisplayHint = "unformatted_single_line"
 )
-
-// Valid indicates whether the value is a known member of the Property1TextDisplayHint enum.
-func (e Property1TextDisplayHint) Valid() bool {
-	switch e {
-	case Property1TextDisplayHintDomainName:
-		return true
-	case Property1TextDisplayHintEmail:
-		return true
-	case Property1TextDisplayHintIpAddress:
-		return true
-	case Property1TextDisplayHintMultiLine:
-		return true
-	case Property1TextDisplayHintPhoneNumber:
-		return true
-	case Property1TextDisplayHintPhysicalAddress:
-		return true
-	case Property1TextDisplayHintPostalCode:
-		return true
-	case Property1TextDisplayHintUnformattedSingleLine:
-		return true
-	default:
-		return false
-	}
-}

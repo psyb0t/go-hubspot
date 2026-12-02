@@ -17,101 +17,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// NewGetmediaBridge202603AppIdsettingsoembedDomainsOEmbedDomainIdRequest constructs an http.Request for the GetmediaBridge202603AppIdsettingsoembedDomainsOEmbedDomainId method
-func NewGetmediaBridge202603AppIdsettingsoembedDomainsOEmbedDomainIdRequest(server string, appId int32, oEmbedDomainId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "appId", appId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int32"})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "oEmbedDomainId", oEmbedDomainId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/media-bridge/2026-03/%s/settings/oembed-domains/%s", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewPatchmediaBridge202603AppIdsettingsoembedDomainsOEmbedDomainIdRequest calls the generic PatchmediaBridge202603AppIdsettingsoembedDomainsOEmbedDomainId builder with application/json body
-func NewPatchmediaBridge202603AppIdsettingsoembedDomainsOEmbedDomainIdRequest(server string, appId int32, oEmbedDomainId string, body PatchmediaBridge202603AppIdsettingsoembedDomainsOEmbedDomainIdJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPatchmediaBridge202603AppIdsettingsoembedDomainsOEmbedDomainIdRequestWithBody(server, appId, oEmbedDomainId, "application/json", bodyReader)
-}
-
-// NewPatchmediaBridge202603AppIdsettingsoembedDomainsOEmbedDomainIdRequestWithBody constructs an http.Request for the PatchmediaBridge202603AppIdsettingsoembedDomainsOEmbedDomainId method, with any body, and a specified content type
-func NewPatchmediaBridge202603AppIdsettingsoembedDomainsOEmbedDomainIdRequestWithBody(server string, appId int32, oEmbedDomainId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "appId", appId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int32"})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "oEmbedDomainId", oEmbedDomainId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/media-bridge/2026-03/%s/settings/oembed-domains/%s", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
 // NewPostmediaBridge202603AppIdsettingsregisterRequest calls the generic PostmediaBridge202603AppIdsettingsregister builder with application/json body
 func NewPostmediaBridge202603AppIdsettingsregisterRequest(server string, appId int32, body PostmediaBridge202603AppIdsettingsregisterJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -6630,24 +6535,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /communication-preferences/2026-03/definitions (the `GetcommunicationPreferences202603definitions` operationId).
 	GetcommunicationPreferences202603definitionsWithResponse(ctx context.Context, params *GetcommunicationPreferences202603definitionsParams, reqEditors ...RequestEditorFn) (*GetcommunicationPreferences202603definitionsResponse, error)
-
-	// PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateWithBodyWithResponse Generate subscription links
-	//
-	// Generate communication preference links for a subscriber. This endpoint allows you to create URLs for managing preferences and unsubscribing, tailored to a specific subscriber. It is useful for integrating communication preference management into your applications.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /communication-preferences/2026-03/links/generate (the `PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerate` operationId).
-	PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateWithBodyWithResponse(ctx context.Context, params *PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateResponse, error)
-
-	// PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateWithResponse Generate subscription links
-	//
-	// Generate communication preference links for a subscriber. This endpoint allows you to create URLs for managing preferences and unsubscribing, tailored to a specific subscriber. It is useful for integrating communication preference management into your applications.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /communication-preferences/2026-03/links/generate (the `PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerate` operationId).
-	PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateWithResponse(ctx context.Context, params *PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateParams, body PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateJSONRequestBody, reqEditors ...RequestEditorFn) (*PostcommunicationPreferences202603linksgeneratecommunicationPreferencesv4linksgenerateResponse, error)
 
 	// PostcommunicationPreferences202603statusesbatchreadWithBodyWithResponse Batch retrieve subscription statuses
 	//
@@ -20016,4 +19903,119 @@ func (r Postcmsblogs202603postsmultiLanguagedetachFromLangGroupDetachFromLangGro
 		return r.HTTPResponse.StatusCode
 	}
 	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Postcmsblogs202603postsmultiLanguagedetachFromLangGroupDetachFromLangGroupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Putcmsblogs202603postsmultiLanguagesetNewLangPrimarySetLangPrimaryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r Putcmsblogs202603postsmultiLanguagesetNewLangPrimarySetLangPrimaryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Putcmsblogs202603postsmultiLanguagesetNewLangPrimarySetLangPrimaryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Putcmsblogs202603postsmultiLanguagesetNewLangPrimarySetLangPrimaryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Putcmsblogs202603postsmultiLanguagesetNewLangPrimarySetLangPrimaryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Postcmsblogs202603postsmultiLanguageupdateLanguagesUpdateLangsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r Postcmsblogs202603postsmultiLanguageupdateLanguagesUpdateLangsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Postcmsblogs202603postsmultiLanguageupdateLanguagesUpdateLangsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Postcmsblogs202603postsmultiLanguageupdateLanguagesUpdateLangsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Postcmsblogs202603postsmultiLanguageupdateLanguagesUpdateLangsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Postcmsblogs202603postsscheduleScheduleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r Postcmsblogs202603postsscheduleScheduleResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Postcmsblogs202603postsscheduleScheduleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Postcmsblogs202603postsscheduleScheduleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Postcmsblogs202603postsscheduleScheduleResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Deletecmsblogs202603postsObjectIdArchiveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
 }
