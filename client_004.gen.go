@@ -7413,9 +7413,6 @@ type HubDbTableRowV3Request struct {
 	Values map[string]Variant `json:"values"`
 }
 
-// HubDbTableRowV3Wrapper A HubDB table row. Defined by scripts/patch-spec.sh: the spec references it without defining it.
-type HubDbTableRowV3Wrapper map[string]interface{}
-
 // HubDbTableV3 defines model for HubDbTableV3.
 type HubDbTableV3 struct {
 	// AllowChildTables Specifies whether child tables can be created
@@ -15871,7 +15868,7 @@ type RandomAccessCollectionResponseWithTotalHubDbTableRowV3 struct {
 	Paging *BoundedPaging `json:"paging,omitempty"`
 
 	// Results An array containing the HubDb table rows wrapped in a HubDbTableRowV3Wrapper object.
-	Results []HubDbTableRowV3Wrapper `json:"results"`
+	Results []HubDbTableRowV3 `json:"results"`
 
 	// Total The total number of rows available in the collection.
 	Total int32 `json:"total"`
@@ -16900,7 +16897,7 @@ type StreamingCollectionResponseWithTotalHubDbTableRowV3 struct {
 	Paging *Paging `json:"paging,omitempty"`
 
 	// Results An array containing the HubDB table rows returned in the current response. Each item is a HubDbTableRowV3Wrapper object.
-	Results []HubDbTableRowV3Wrapper `json:"results"`
+	Results []HubDbTableRowV3 `json:"results"`
 
 	// Total The total number of rows available in the collection.
 	Total int32 `json:"total"`

@@ -3,18 +3,14 @@
 # patch checks that the spec still has the problem it fixes and fails
 # otherwise, so a stale patch gets noticed.
 #
-# 1. The HubDB document references #/components/schemas/HubDbTableRowV3Wrapper
-#    from its row collection responses but never defines it, and oapi-codegen
-#    stops on a dangling reference. The patch defines it as a free-form
-#    object, the shape row results have when their columns are table specific.
-# 2. PropertyDefinition.calculationExpression and
+# PropertyDefinition.calculationExpression and
 #    RollupExpression.conditionalExpression are a oneOf over about a hundred
 #    expression schemas, each with inputs that are the same oneOf again.
 #    oapi-codegen turns that into roughly 300,000 lines of union helpers,
 #    doubling the generated client. The patch types both fields as free-form
 #    objects and drops the schemas that only those fields reached. The
 #    expression schemas reference each other, so oapi-codegen's own pruning
-#    would keep them.
+#    would keep them. It fails when the spec no longer needs it.
 set -euo pipefail
 trap 'on_error "$?" "$LINENO"' ERR
 
@@ -23,7 +19,6 @@ exec > >(tee -a "$LOG_FILE") 2>&1
 
 readonly SPEC_IN="openapi.json"
 readonly SPEC_OUT="openapi.patched.json"
-readonly MISSING_SCHEMA="HubDbTableRowV3Wrapper"
 # Minimum oneOf size that marks the expression unions.
 readonly EXPRESSION_UNION_MIN=50
 readonly EXPRESSION_PATHS='[
@@ -61,16 +56,6 @@ main() {
 		exit 1
 	fi
 
-	# shellcheck disable=SC2016 # $name and $ref are jq variables.
-	if ! jq -e --arg name "$MISSING_SCHEMA" '
-		("#/components/schemas/" + $name) as $ref
-		| (.components.schemas[$name] == null)
-			and any(.. | objects; ."$ref"? == $ref)
-	' "${SPEC_DIR}/${SPEC_IN}" >/dev/null; then
-		log ERROR "schema is defined or no longer referenced; review and drop this patch schema=${MISSING_SCHEMA}"
-		exit 1
-	fi
-
 	# shellcheck disable=SC2016 # $min and $paths are jq variables.
 	if ! jq -e --argjson min "$EXPRESSION_UNION_MIN" --argjson paths "$EXPRESSION_PATHS" '
 		. as $spec
@@ -86,7 +71,7 @@ main() {
 	trap "rm -f -- '${tmp}'" EXIT
 
 	# shellcheck disable=SC2016 # $name and $paths are jq variables.
-	jq --arg name "$MISSING_SCHEMA" --argjson paths "$EXPRESSION_PATHS" '
+	jq --argjson paths "$EXPRESSION_PATHS" '
 		def schema_refs:
 			[.. | strings | select(startswith("#/components/schemas/"))
 				| ltrimstr("#/components/schemas/")] | unique;
@@ -98,11 +83,6 @@ main() {
 				. as $set | ($set + ([$set[] as $n | $spec.components.schemas[$n]] | schema_refs)) | unique);
 
 		reachable as $before
-		| .components.schemas[$name] = {
-			type: "object",
-			additionalProperties: true,
-			description: "A HubDB table row. Defined by scripts/patch-spec.sh: the spec references it without defining it."
-		}
 		| reduce $paths[] as $path (.;
 			setpath($path; {
 				type: "object",
@@ -110,13 +90,13 @@ main() {
 				description: ((getpath($path).description // "An expression.")
 					+ " Typed as a free-form object by scripts/patch-spec.sh.")
 			}))
-		| (reachable | . - [$name]) as $after
+		| reachable as $after
 		| .components.schemas |= with_entries(
-			select(.key as $k | ($before | index($k)) == null or ($after | index($k)) != null or $k == $name))
+			select(.key as $k | ($before | index($k)) == null or ($after | index($k)) != null))
 	' "${SPEC_DIR}/${SPEC_IN}" >"$tmp"
 	chmod 0644 "$tmp"
 	mv -- "$tmp" "${SPEC_DIR}/${SPEC_OUT}"
-	log INFO "defined missing schema=${MISSING_SCHEMA} and typed expression unions as objects spec=${SPEC_OUT}"
+	log INFO "typed expression unions as objects spec=${SPEC_OUT}"
 }
 
 main "$@"

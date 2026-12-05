@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.7.0, 2026-12-05
+
+- Removed the type `HubDbTableRowV3Wrapper`. The upstream spec no longer references it.
+- Changed the field `Results` of `RandomAccessCollectionResponseWithTotalHubDbTableRowV3` and `StreamingCollectionResponseWithTotalHubDbTableRowV3` from `[]HubDbTableRowV3Wrapper` to `[]HubDbTableRowV3`. Rows are now typed structs with `Id`, `Name`, `Path`, `Values`, `ChildTableId`, `CreatedAt`, `PublishedAt` and `UpdatedAt` instead of free-form maps.
+- Removed the step in `scripts/patch-spec.sh` that defined `HubDbTableRowV3Wrapper`, and updated the matching sentence in `README.md`. The expression union patch stays.
+
 ## v0.6.0, 2026-12-02
 
 - Removed the endpoint `POST /communication-preferences/2026-03/links/generate` from the client. The upstream spec no longer has it.

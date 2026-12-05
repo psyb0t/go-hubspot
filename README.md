@@ -82,7 +82,7 @@ make generate
 `gen.go` declares the steps, so `make generate` is just `go generate ./...`:
 
 - `scripts/fetch-spec.sh` reads HubSpot's public spec index, `https://api.hubspot.com/public/api/spec/v1/specs`, downloads every document of API version `2026-03` (one per API) and merges them into `api/openapi.json` with `scripts/merge-specs.jq`. Schemas that share a name but differ in structure keep the name for the most common variant; the others get their API's name as a prefix. The merge stops with an error on any conflict it cannot resolve.
-- `scripts/patch-spec.sh` writes `api/openapi.patched.json`. It defines `HubDbTableRowV3Wrapper`, which the HubDB document references but never defines, and types the property calculation and rollup condition expressions as free-form objects instead of a union over about a hundred expression schemas.
+- `scripts/patch-spec.sh` writes `api/openapi.patched.json`. It types the property calculation and rollup condition expressions as free-form objects instead of a union over about a hundred expression schemas.
 - oapi-codegen runs with `config.yaml` and writes `client.gen.go`. The config maps `number` to `float64`, because the spec gives many numbers no format and oapi-codegen would otherwise use `float32`.
 - `scripts/split-gen.sh` splits `client.gen.go` into `client_NNN.gen.go` files of about 20,000 lines each, at top-level declarations. One file of close to 300,000 lines makes golangci-lint very slow.
 
