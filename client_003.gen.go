@@ -7,6 +7,18 @@ import (
 	"time"
 )
 
+// Defines values for Property1TextDisplayHint.
+const (
+	Property1TextDisplayHintDomainName            Property1TextDisplayHint = "domain_name"
+	Property1TextDisplayHintEmail                 Property1TextDisplayHint = "email"
+	Property1TextDisplayHintIpAddress             Property1TextDisplayHint = "ip_address"
+	Property1TextDisplayHintMultiLine             Property1TextDisplayHint = "multi_line"
+	Property1TextDisplayHintPhoneNumber           Property1TextDisplayHint = "phone_number"
+	Property1TextDisplayHintPhysicalAddress       Property1TextDisplayHint = "physical_address"
+	Property1TextDisplayHintPostalCode            Property1TextDisplayHint = "postal_code"
+	Property1TextDisplayHintUnformattedSingleLine Property1TextDisplayHint = "unformatted_single_line"
+)
+
 // Valid indicates whether the value is a known member of the Property1TextDisplayHint enum.
 func (e Property1TextDisplayHint) Valid() bool {
 	switch e {

@@ -10877,7 +10877,8 @@ type PropertyName struct {
 // PropertyReferencedTime defines model for PropertyReferencedTime.
 type PropertyReferencedTime struct {
 	// Property A string indicating the property from which the time reference is derived.
-	Property string `json:"property"`
+	Property       string          `json:"property"`
+	PropertyAspect *PropertyAspect `json:"propertyAspect,omitempty"`
 
 	// ReferenceType A string that defines the type of reference, with possible values including 'VALUE', 'UPDATED_AT', 'ANNIVERSARY', 'VALUE_WITH_ZONE_SAME_LOCAL_CONVERSION', and 'ANNIVERSARY_WITH_ZONE_SAME_LOCAL_CONVERSION'.
 	ReferenceType PropertyReferencedTimeReferenceType `json:"referenceType"`

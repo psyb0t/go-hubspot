@@ -17952,6 +17952,8 @@ const (
 	PreResolvedContactContactPropertiesLeadingToMatchHsSequencesActivelyEnrolledCount                   PreResolvedContactContactPropertiesLeadingToMatch = "hs_sequences_actively_enrolled_count"
 	PreResolvedContactContactPropertiesLeadingToMatchHsSequencesEnrolledCount                           PreResolvedContactContactPropertiesLeadingToMatch = "hs_sequences_enrolled_count"
 	PreResolvedContactContactPropertiesLeadingToMatchHsSequencesIsEnrolled                              PreResolvedContactContactPropertiesLeadingToMatch = "hs_sequences_is_enrolled"
+	PreResolvedContactContactPropertiesLeadingToMatchHsSmsCommunicationSubscriptionsOptedIn             PreResolvedContactContactPropertiesLeadingToMatch = "hs_sms_communication_subscriptions_opted_in"
+	PreResolvedContactContactPropertiesLeadingToMatchHsSmsCommunicationSubscriptionsOptedOut            PreResolvedContactContactPropertiesLeadingToMatch = "hs_sms_communication_subscriptions_opted_out"
 	PreResolvedContactContactPropertiesLeadingToMatchHsSmsMobilephoneCommunicationSubscriptionsOptedIn  PreResolvedContactContactPropertiesLeadingToMatch = "hs_sms_mobilephone_communication_subscriptions_opted_in"
 	PreResolvedContactContactPropertiesLeadingToMatchHsSmsMobilephoneCommunicationSubscriptionsOptedOut PreResolvedContactContactPropertiesLeadingToMatch = "hs_sms_mobilephone_communication_subscriptions_opted_out"
 	PreResolvedContactContactPropertiesLeadingToMatchHsSmsPhoneCommunicationSubscriptionsOptedIn        PreResolvedContactContactPropertiesLeadingToMatch = "hs_sms_phone_communication_subscriptions_opted_in"
@@ -18671,6 +18673,10 @@ func (e PreResolvedContactContactPropertiesLeadingToMatch) Valid() bool {
 	case PreResolvedContactContactPropertiesLeadingToMatchHsSequencesEnrolledCount:
 		return true
 	case PreResolvedContactContactPropertiesLeadingToMatchHsSequencesIsEnrolled:
+		return true
+	case PreResolvedContactContactPropertiesLeadingToMatchHsSmsCommunicationSubscriptionsOptedIn:
+		return true
+	case PreResolvedContactContactPropertiesLeadingToMatchHsSmsCommunicationSubscriptionsOptedOut:
 		return true
 	case PreResolvedContactContactPropertiesLeadingToMatchHsSmsMobilephoneCommunicationSubscriptionsOptedIn:
 		return true
@@ -19997,15 +20003,3 @@ func (e Property1NumberDisplayHint) Valid() bool {
 		return false
 	}
 }
-
-// Defines values for Property1TextDisplayHint.
-const (
-	Property1TextDisplayHintDomainName            Property1TextDisplayHint = "domain_name"
-	Property1TextDisplayHintEmail                 Property1TextDisplayHint = "email"
-	Property1TextDisplayHintIpAddress             Property1TextDisplayHint = "ip_address"
-	Property1TextDisplayHintMultiLine             Property1TextDisplayHint = "multi_line"
-	Property1TextDisplayHintPhoneNumber           Property1TextDisplayHint = "phone_number"
-	Property1TextDisplayHintPhysicalAddress       Property1TextDisplayHint = "physical_address"
-	Property1TextDisplayHintPostalCode            Property1TextDisplayHint = "postal_code"
-	Property1TextDisplayHintUnformattedSingleLine Property1TextDisplayHint = "unformatted_single_line"
-)

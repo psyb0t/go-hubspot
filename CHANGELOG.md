@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.7.1, 2026-12-08
+
+- Added the constants `PreResolvedContactContactPropertiesLeadingToMatchHsSmsCommunicationSubscriptionsOptedIn` and `PreResolvedContactContactPropertiesLeadingToMatchHsSmsCommunicationSubscriptionsOptedOut` for the contact properties `hs_sms_communication_subscriptions_opted_in` and `hs_sms_communication_subscriptions_opted_out`. The `Valid` method of `PreResolvedContactContactPropertiesLeadingToMatch` accepts both.
+- Added the optional field `PropertyAspect` (`*PropertyAspect`, JSON key `propertyAspect`) to `PropertyReferencedTime`. Existing callers compile and behave the same.
+- Moved the `Property1TextDisplayHint` constants from `client_002.gen.go` to `client_003.gen.go`. The names and values are unchanged.
+
 ## v0.7.0, 2026-12-05
 
 - Removed the type `HubDbTableRowV3Wrapper`. The upstream spec no longer references it.
