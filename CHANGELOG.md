@@ -2,6 +2,10 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.7.2, 2026-12-09
+
+- Added the constant `PreResolvedContactContactPropertiesLeadingToMatchHsPersonId` for the contact property `hs_person_id`. The `Valid` method of `PreResolvedContactContactPropertiesLeadingToMatch` accepts it.
+
 ## v0.7.1, 2026-12-08
 
 - Added the constants `PreResolvedContactContactPropertiesLeadingToMatchHsSmsCommunicationSubscriptionsOptedIn` and `PreResolvedContactContactPropertiesLeadingToMatchHsSmsCommunicationSubscriptionsOptedOut` for the contact properties `hs_sms_communication_subscriptions_opted_in` and `hs_sms_communication_subscriptions_opted_out`. The `Valid` method of `PreResolvedContactContactPropertiesLeadingToMatch` accepts both.

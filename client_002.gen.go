@@ -17913,6 +17913,7 @@ const (
 	PreResolvedContactContactPropertiesLeadingToMatchHsNotesNextActivityType                            PreResolvedContactContactPropertiesLeadingToMatch = "hs_notes_next_activity_type"
 	PreResolvedContactContactPropertiesLeadingToMatchHsNumActiveContracts                               PreResolvedContactContactPropertiesLeadingToMatch = "hs_num_active_contracts"
 	PreResolvedContactContactPropertiesLeadingToMatchHsNumAssociatedOpenDeals                           PreResolvedContactContactPropertiesLeadingToMatch = "hs_num_associated_open_deals"
+	PreResolvedContactContactPropertiesLeadingToMatchHsPersonId                                         PreResolvedContactContactPropertiesLeadingToMatch = "hs_person_id"
 	PreResolvedContactContactPropertiesLeadingToMatchHsPersona                                          PreResolvedContactContactPropertiesLeadingToMatch = "hs_persona"
 	PreResolvedContactContactPropertiesLeadingToMatchHsPinnedEngagementId                               PreResolvedContactContactPropertiesLeadingToMatch = "hs_pinned_engagement_id"
 	PreResolvedContactContactPropertiesLeadingToMatchHsPipeline                                         PreResolvedContactContactPropertiesLeadingToMatch = "hs_pipeline"
@@ -18595,6 +18596,8 @@ func (e PreResolvedContactContactPropertiesLeadingToMatch) Valid() bool {
 	case PreResolvedContactContactPropertiesLeadingToMatchHsNumActiveContracts:
 		return true
 	case PreResolvedContactContactPropertiesLeadingToMatchHsNumAssociatedOpenDeals:
+		return true
+	case PreResolvedContactContactPropertiesLeadingToMatchHsPersonId:
 		return true
 	case PreResolvedContactContactPropertiesLeadingToMatchHsPersona:
 		return true
