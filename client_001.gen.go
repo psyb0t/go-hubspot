@@ -452,6 +452,7 @@ const (
 	AssociationSubscriptionUpsertRequestActionsDELETE             AssociationSubscriptionUpsertRequestActions = "DELETE"
 	AssociationSubscriptionUpsertRequestActionsGDPRDELETE         AssociationSubscriptionUpsertRequestActions = "GDPR_DELETE"
 	AssociationSubscriptionUpsertRequestActionsMERGE              AssociationSubscriptionUpsertRequestActions = "MERGE"
+	AssociationSubscriptionUpsertRequestActionsMERGEREVERT        AssociationSubscriptionUpsertRequestActions = "MERGE_REVERT"
 	AssociationSubscriptionUpsertRequestActionsREMOVEDFROMLIST    AssociationSubscriptionUpsertRequestActions = "REMOVED_FROM_LIST"
 	AssociationSubscriptionUpsertRequestActionsRESTORE            AssociationSubscriptionUpsertRequestActions = "RESTORE"
 	AssociationSubscriptionUpsertRequestActionsSNAPSHOT           AssociationSubscriptionUpsertRequestActions = "SNAPSHOT"
@@ -478,6 +479,8 @@ func (e AssociationSubscriptionUpsertRequestActions) Valid() bool {
 	case AssociationSubscriptionUpsertRequestActionsGDPRDELETE:
 		return true
 	case AssociationSubscriptionUpsertRequestActionsMERGE:
+		return true
+	case AssociationSubscriptionUpsertRequestActionsMERGEREVERT:
 		return true
 	case AssociationSubscriptionUpsertRequestActionsREMOVEDFROMLIST:
 		return true

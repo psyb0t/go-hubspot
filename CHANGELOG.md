@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.7.3, 2026-12-10
+
+- Added the constant `MERGE_REVERT`, named `<Type>MERGEREVERT`, to the action types `AssociationSubscriptionUpsertRequestActions`, `GdprPrivacyDeletionSubscriptionUpsertRequestActions`, `ListMembershipSubscriptionUpsertRequestActions`, `ObjectSubscriptionUpsertRequestActions`, `SubscriptionResponse1Actions` and `WebhooksJournalWebhooksJournalSubscriptionResponseActions`. Their `Valid` methods accept it.
+- Added the constants `PropertyValueSourceCONTACTWATERFALL` and `ExternalCalendarMeetingEventResponsePropertiesHsEngagementSourceCONTACTWATERFALL` (`CONTACT_WATERFALL`). The `Valid` methods of `PropertyValueSource` and `ExternalCalendarMeetingEventResponsePropertiesHsEngagementSource` accept it.
+- Moved `ActionResponseWithResultsPublicStatus`, `Postcrmobjects202603discountsbatchreadParams` and `Getcrmobjects202603discountsDiscountIdParams` to other generated files. The names and fields are unchanged.
+- Updated the doc comment of the CRM object snapshot methods.
+
 ## v0.7.2, 2026-12-09
 
 - Added the constant `PreResolvedContactContactPropertiesLeadingToMatchHsPersonId` for the contact property `hs_person_id`. The `Valid` method of `PreResolvedContactContactPropertiesLeadingToMatch` accepts it.

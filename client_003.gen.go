@@ -9138,6 +9138,7 @@ const (
 	SubscriptionResponse1ActionsDELETE             SubscriptionResponse1Actions = "DELETE"
 	SubscriptionResponse1ActionsGDPRDELETE         SubscriptionResponse1Actions = "GDPR_DELETE"
 	SubscriptionResponse1ActionsMERGE              SubscriptionResponse1Actions = "MERGE"
+	SubscriptionResponse1ActionsMERGEREVERT        SubscriptionResponse1Actions = "MERGE_REVERT"
 	SubscriptionResponse1ActionsREMOVEDFROMLIST    SubscriptionResponse1Actions = "REMOVED_FROM_LIST"
 	SubscriptionResponse1ActionsRESTORE            SubscriptionResponse1Actions = "RESTORE"
 	SubscriptionResponse1ActionsSNAPSHOT           SubscriptionResponse1Actions = "SNAPSHOT"
@@ -9164,6 +9165,8 @@ func (e SubscriptionResponse1Actions) Valid() bool {
 	case SubscriptionResponse1ActionsGDPRDELETE:
 		return true
 	case SubscriptionResponse1ActionsMERGE:
+		return true
+	case SubscriptionResponse1ActionsMERGEREVERT:
 		return true
 	case SubscriptionResponse1ActionsREMOVEDFROMLIST:
 		return true
@@ -14979,6 +14982,7 @@ const (
 	WebhooksJournalWebhooksJournalSubscriptionResponseActionsDELETE             WebhooksJournalWebhooksJournalSubscriptionResponseActions = "DELETE"
 	WebhooksJournalWebhooksJournalSubscriptionResponseActionsGDPRDELETE         WebhooksJournalWebhooksJournalSubscriptionResponseActions = "GDPR_DELETE"
 	WebhooksJournalWebhooksJournalSubscriptionResponseActionsMERGE              WebhooksJournalWebhooksJournalSubscriptionResponseActions = "MERGE"
+	WebhooksJournalWebhooksJournalSubscriptionResponseActionsMERGEREVERT        WebhooksJournalWebhooksJournalSubscriptionResponseActions = "MERGE_REVERT"
 	WebhooksJournalWebhooksJournalSubscriptionResponseActionsREMOVEDFROMLIST    WebhooksJournalWebhooksJournalSubscriptionResponseActions = "REMOVED_FROM_LIST"
 	WebhooksJournalWebhooksJournalSubscriptionResponseActionsRESTORE            WebhooksJournalWebhooksJournalSubscriptionResponseActions = "RESTORE"
 	WebhooksJournalWebhooksJournalSubscriptionResponseActionsSNAPSHOT           WebhooksJournalWebhooksJournalSubscriptionResponseActions = "SNAPSHOT"
@@ -15005,6 +15009,8 @@ func (e WebhooksJournalWebhooksJournalSubscriptionResponseActions) Valid() bool 
 	case WebhooksJournalWebhooksJournalSubscriptionResponseActionsGDPRDELETE:
 		return true
 	case WebhooksJournalWebhooksJournalSubscriptionResponseActionsMERGE:
+		return true
+	case WebhooksJournalWebhooksJournalSubscriptionResponseActionsMERGEREVERT:
 		return true
 	case WebhooksJournalWebhooksJournalSubscriptionResponseActionsREMOVEDFROMLIST:
 		return true
@@ -20000,30 +20006,3 @@ type ActionResponse struct {
 
 // ActionResponseStatus An enum representing the lifecycle state of the action.
 type ActionResponseStatus string
-
-// ActionResponseWithResultsPublicStatus defines model for ActionResponseWithResultsPublicStatus.
-type ActionResponseWithResultsPublicStatus struct {
-	// CompletedAt The date and time when the operation was completed.
-	CompletedAt time.Time `json:"completedAt"`
-
-	// Errors A list of errors that occurred during the operation.
-	Errors *[]StandardError `json:"errors,omitempty"`
-
-	// Links Contains URLs related to the response, such as documentation or resources.
-	Links *map[string]string `json:"links,omitempty"`
-
-	// NumErrors The number of errors that occurred during the operation.
-	NumErrors *int32 `json:"numErrors,omitempty"`
-
-	// RequestedAt The date and time when the request was made.
-	RequestedAt *time.Time `json:"requestedAt,omitempty"`
-
-	// Results An array of results from the operation.
-	Results []PublicStatus `json:"results"`
-
-	// StartedAt The date and time when the operation started.
-	StartedAt time.Time `json:"startedAt"`
-
-	// Status Indicates the current status of the operation, with possible values: PENDING, PROCESSING, CANCELED, COMPLETE.
-	Status ActionResponseWithResultsPublicStatusStatus `json:"status"`
-}

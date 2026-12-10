@@ -11101,6 +11101,7 @@ const (
 	ExternalCalendarMeetingEventResponsePropertiesHsEngagementSourceCONNECTEDACCOUNT            ExternalCalendarMeetingEventResponsePropertiesHsEngagementSource = "CONNECTED_ACCOUNT"
 	ExternalCalendarMeetingEventResponsePropertiesHsEngagementSourceCONTACTS                    ExternalCalendarMeetingEventResponsePropertiesHsEngagementSource = "CONTACTS"
 	ExternalCalendarMeetingEventResponsePropertiesHsEngagementSourceCONTACTSWEB                 ExternalCalendarMeetingEventResponsePropertiesHsEngagementSource = "CONTACTS_WEB"
+	ExternalCalendarMeetingEventResponsePropertiesHsEngagementSourceCONTACTWATERFALL            ExternalCalendarMeetingEventResponsePropertiesHsEngagementSource = "CONTACT_WATERFALL"
 	ExternalCalendarMeetingEventResponsePropertiesHsEngagementSourceCONTENTMEMBERSHIP           ExternalCalendarMeetingEventResponsePropertiesHsEngagementSource = "CONTENT_MEMBERSHIP"
 	ExternalCalendarMeetingEventResponsePropertiesHsEngagementSourceCONVERSATIONALENRICHMENT    ExternalCalendarMeetingEventResponsePropertiesHsEngagementSource = "CONVERSATIONAL_ENRICHMENT"
 	ExternalCalendarMeetingEventResponsePropertiesHsEngagementSourceCONVERSATIONS               ExternalCalendarMeetingEventResponsePropertiesHsEngagementSource = "CONVERSATIONS"
@@ -11259,6 +11260,8 @@ func (e ExternalCalendarMeetingEventResponsePropertiesHsEngagementSource) Valid(
 	case ExternalCalendarMeetingEventResponsePropertiesHsEngagementSourceCONTACTS:
 		return true
 	case ExternalCalendarMeetingEventResponsePropertiesHsEngagementSourceCONTACTSWEB:
+		return true
+	case ExternalCalendarMeetingEventResponsePropertiesHsEngagementSourceCONTACTWATERFALL:
 		return true
 	case ExternalCalendarMeetingEventResponsePropertiesHsEngagementSourceCONTENTMEMBERSHIP:
 		return true
@@ -12650,6 +12653,7 @@ const (
 	GdprPrivacyDeletionSubscriptionUpsertRequestActionsDELETE             GdprPrivacyDeletionSubscriptionUpsertRequestActions = "DELETE"
 	GdprPrivacyDeletionSubscriptionUpsertRequestActionsGDPRDELETE         GdprPrivacyDeletionSubscriptionUpsertRequestActions = "GDPR_DELETE"
 	GdprPrivacyDeletionSubscriptionUpsertRequestActionsMERGE              GdprPrivacyDeletionSubscriptionUpsertRequestActions = "MERGE"
+	GdprPrivacyDeletionSubscriptionUpsertRequestActionsMERGEREVERT        GdprPrivacyDeletionSubscriptionUpsertRequestActions = "MERGE_REVERT"
 	GdprPrivacyDeletionSubscriptionUpsertRequestActionsREMOVEDFROMLIST    GdprPrivacyDeletionSubscriptionUpsertRequestActions = "REMOVED_FROM_LIST"
 	GdprPrivacyDeletionSubscriptionUpsertRequestActionsRESTORE            GdprPrivacyDeletionSubscriptionUpsertRequestActions = "RESTORE"
 	GdprPrivacyDeletionSubscriptionUpsertRequestActionsSNAPSHOT           GdprPrivacyDeletionSubscriptionUpsertRequestActions = "SNAPSHOT"
@@ -12676,6 +12680,8 @@ func (e GdprPrivacyDeletionSubscriptionUpsertRequestActions) Valid() bool {
 	case GdprPrivacyDeletionSubscriptionUpsertRequestActionsGDPRDELETE:
 		return true
 	case GdprPrivacyDeletionSubscriptionUpsertRequestActionsMERGE:
+		return true
+	case GdprPrivacyDeletionSubscriptionUpsertRequestActionsMERGEREVERT:
 		return true
 	case GdprPrivacyDeletionSubscriptionUpsertRequestActionsREMOVEDFROMLIST:
 		return true
@@ -13610,6 +13616,7 @@ const (
 	ListMembershipSubscriptionUpsertRequestActionsDELETE             ListMembershipSubscriptionUpsertRequestActions = "DELETE"
 	ListMembershipSubscriptionUpsertRequestActionsGDPRDELETE         ListMembershipSubscriptionUpsertRequestActions = "GDPR_DELETE"
 	ListMembershipSubscriptionUpsertRequestActionsMERGE              ListMembershipSubscriptionUpsertRequestActions = "MERGE"
+	ListMembershipSubscriptionUpsertRequestActionsMERGEREVERT        ListMembershipSubscriptionUpsertRequestActions = "MERGE_REVERT"
 	ListMembershipSubscriptionUpsertRequestActionsREMOVEDFROMLIST    ListMembershipSubscriptionUpsertRequestActions = "REMOVED_FROM_LIST"
 	ListMembershipSubscriptionUpsertRequestActionsRESTORE            ListMembershipSubscriptionUpsertRequestActions = "RESTORE"
 	ListMembershipSubscriptionUpsertRequestActionsSNAPSHOT           ListMembershipSubscriptionUpsertRequestActions = "SNAPSHOT"
@@ -13636,6 +13643,8 @@ func (e ListMembershipSubscriptionUpsertRequestActions) Valid() bool {
 	case ListMembershipSubscriptionUpsertRequestActionsGDPRDELETE:
 		return true
 	case ListMembershipSubscriptionUpsertRequestActionsMERGE:
+		return true
+	case ListMembershipSubscriptionUpsertRequestActionsMERGEREVERT:
 		return true
 	case ListMembershipSubscriptionUpsertRequestActionsREMOVEDFROMLIST:
 		return true
@@ -14264,6 +14273,7 @@ const (
 	ObjectSubscriptionUpsertRequestActionsDELETE             ObjectSubscriptionUpsertRequestActions = "DELETE"
 	ObjectSubscriptionUpsertRequestActionsGDPRDELETE         ObjectSubscriptionUpsertRequestActions = "GDPR_DELETE"
 	ObjectSubscriptionUpsertRequestActionsMERGE              ObjectSubscriptionUpsertRequestActions = "MERGE"
+	ObjectSubscriptionUpsertRequestActionsMERGEREVERT        ObjectSubscriptionUpsertRequestActions = "MERGE_REVERT"
 	ObjectSubscriptionUpsertRequestActionsREMOVEDFROMLIST    ObjectSubscriptionUpsertRequestActions = "REMOVED_FROM_LIST"
 	ObjectSubscriptionUpsertRequestActionsRESTORE            ObjectSubscriptionUpsertRequestActions = "RESTORE"
 	ObjectSubscriptionUpsertRequestActionsSNAPSHOT           ObjectSubscriptionUpsertRequestActions = "SNAPSHOT"
@@ -14290,6 +14300,8 @@ func (e ObjectSubscriptionUpsertRequestActions) Valid() bool {
 	case ObjectSubscriptionUpsertRequestActionsGDPRDELETE:
 		return true
 	case ObjectSubscriptionUpsertRequestActionsMERGE:
+		return true
+	case ObjectSubscriptionUpsertRequestActionsMERGEREVERT:
 		return true
 	case ObjectSubscriptionUpsertRequestActionsREMOVEDFROMLIST:
 		return true
@@ -19600,6 +19612,7 @@ const (
 	PropertyValueSourceCONNECTEDACCOUNT            PropertyValueSource = "CONNECTED_ACCOUNT"
 	PropertyValueSourceCONTACTS                    PropertyValueSource = "CONTACTS"
 	PropertyValueSourceCONTACTSWEB                 PropertyValueSource = "CONTACTS_WEB"
+	PropertyValueSourceCONTACTWATERFALL            PropertyValueSource = "CONTACT_WATERFALL"
 	PropertyValueSourceCONTENTMEMBERSHIP           PropertyValueSource = "CONTENT_MEMBERSHIP"
 	PropertyValueSourceCONVERSATIONALENRICHMENT    PropertyValueSource = "CONVERSATIONAL_ENRICHMENT"
 	PropertyValueSourceCONVERSATIONS               PropertyValueSource = "CONVERSATIONS"
@@ -19758,6 +19771,8 @@ func (e PropertyValueSource) Valid() bool {
 	case PropertyValueSourceCONTACTS:
 		return true
 	case PropertyValueSourceCONTACTSWEB:
+		return true
+	case PropertyValueSourceCONTACTWATERFALL:
 		return true
 	case PropertyValueSourceCONTENTMEMBERSHIP:
 		return true

@@ -10,6 +10,33 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ActionResponseWithResultsPublicStatus defines model for ActionResponseWithResultsPublicStatus.
+type ActionResponseWithResultsPublicStatus struct {
+	// CompletedAt The date and time when the operation was completed.
+	CompletedAt time.Time `json:"completedAt"`
+
+	// Errors A list of errors that occurred during the operation.
+	Errors *[]StandardError `json:"errors,omitempty"`
+
+	// Links Contains URLs related to the response, such as documentation or resources.
+	Links *map[string]string `json:"links,omitempty"`
+
+	// NumErrors The number of errors that occurred during the operation.
+	NumErrors *int32 `json:"numErrors,omitempty"`
+
+	// RequestedAt The date and time when the request was made.
+	RequestedAt *time.Time `json:"requestedAt,omitempty"`
+
+	// Results An array of results from the operation.
+	Results []PublicStatus `json:"results"`
+
+	// StartedAt The date and time when the operation started.
+	StartedAt time.Time `json:"startedAt"`
+
+	// Status Indicates the current status of the operation, with possible values: PENDING, PROCESSING, CANCELED, COMPLETE.
+	Status ActionResponseWithResultsPublicStatusStatus `json:"status"`
+}
+
 // ActionResponseWithResultsPublicStatusStatus Indicates the current status of the operation, with possible values: PENDING, PROCESSING, CANCELED, COMPLETE.
 type ActionResponseWithResultsPublicStatusStatus string
 
@@ -19997,29 +20024,5 @@ type Getcrmobjects202603discountsParams struct {
 	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
 
 	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored. Usage of this parameter will reduce the maximum number of objects that can be read by a single request.
-	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
-}
-
-// Postcrmobjects202603discountsbatchreadParams defines parameters for Postcrmobjects202603discountsbatchread.
-type Postcrmobjects202603discountsbatchreadParams struct {
-	// Archived Whether to return only results that have been archived.
-	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-}
-
-// Getcrmobjects202603discountsDiscountIdParams defines parameters for Getcrmobjects202603discountsDiscountId.
-type Getcrmobjects202603discountsDiscountIdParams struct {
-	// Archived Whether to return only results that have been archived.
-	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-
-	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
-	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
-
-	// IdProperty The name of a property whose values are unique for this object type
-	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
-
-	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
-	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
-
-	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored.
 	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
 }
