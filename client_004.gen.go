@@ -10,6 +10,9 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ActionResponseStatus An enum representing the lifecycle state of the action.
+type ActionResponseStatus string
+
 // ActionResponseWithResultsPublicStatus defines model for ActionResponseWithResultsPublicStatus.
 type ActionResponseWithResultsPublicStatus struct {
 	// CompletedAt The date and time when the operation was completed.

@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.7.4, 2026-12-11
+
+- Added the constants `EmailCreateRequestSubcategoryPortalSpace` and `EmailUpdateRequestSubcategoryPortalSpace` (`portal_space`). The `Valid` methods of `EmailCreateRequestSubcategory` and `EmailUpdateRequestSubcategory` accept it.
+- Moved the `Valid` method of `Property1NumberDisplayHint` and the type `ActionResponseStatus` to other generated files. The names and behavior are unchanged.
+- Raised the minimum Go version in `go.mod` from 1.26.11 to 1.26.12. `govulncheck` reported three `net/http` standard library vulnerabilities (GO-2026-7049, GO-2026-7051, GO-2026-7052) fixed in that release.
+- Updated the Go version and base image digest in `Dockerfile.dev`, and the version note in the setup reference.
+
 ## v0.7.3, 2026-12-10
 
 - Added the constant `MERGE_REVERT`, named `<Type>MERGEREVERT`, to the action types `AssociationSubscriptionUpsertRequestActions`, `GdprPrivacyDeletionSubscriptionUpsertRequestActions`, `ListMembershipSubscriptionUpsertRequestActions`, `ObjectSubscriptionUpsertRequestActions`, `SubscriptionResponse1Actions` and `WebhooksJournalWebhooksJournalSubscriptionResponseActions`. Their `Valid` methods accept it.

@@ -7,6 +7,26 @@ import (
 	"time"
 )
 
+// Valid indicates whether the value is a known member of the Property1NumberDisplayHint enum.
+func (e Property1NumberDisplayHint) Valid() bool {
+	switch e {
+	case Property1NumberDisplayHintCurrency:
+		return true
+	case Property1NumberDisplayHintDuration:
+		return true
+	case Property1NumberDisplayHintFormatted:
+		return true
+	case Property1NumberDisplayHintPercentage:
+		return true
+	case Property1NumberDisplayHintProbability:
+		return true
+	case Property1NumberDisplayHintUnformatted:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for Property1TextDisplayHint.
 const (
 	Property1TextDisplayHintDomainName            Property1TextDisplayHint = "domain_name"
@@ -20003,6 +20023,3 @@ type ActionResponse struct {
 	// Status An enum representing the lifecycle state of the action.
 	Status ActionResponseStatus `json:"status"`
 }
-
-// ActionResponseStatus An enum representing the lifecycle state of the action.
-type ActionResponseStatus string

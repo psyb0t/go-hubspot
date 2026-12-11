@@ -4759,6 +4759,7 @@ const (
 	EmailCreateRequestSubcategoryPodcastInstanceLayout          EmailCreateRequestSubcategory = "podcast_instance_layout"
 	EmailCreateRequestSubcategoryPodcastListing                 EmailCreateRequestSubcategory = "podcast_listing"
 	EmailCreateRequestSubcategoryPortalContent                  EmailCreateRequestSubcategory = "portal_content"
+	EmailCreateRequestSubcategoryPortalSpace                    EmailCreateRequestSubcategory = "portal_space"
 	EmailCreateRequestSubcategoryResubscribeConfirmationEmail   EmailCreateRequestSubcategory = "resubscribe_confirmation_email"
 	EmailCreateRequestSubcategoryResubscribeEmail               EmailCreateRequestSubcategory = "resubscribe_email"
 	EmailCreateRequestSubcategoryRssToEmail                     EmailCreateRequestSubcategory = "rss_to_email"
@@ -4903,6 +4904,8 @@ func (e EmailCreateRequestSubcategory) Valid() bool {
 	case EmailCreateRequestSubcategoryPodcastListing:
 		return true
 	case EmailCreateRequestSubcategoryPortalContent:
+		return true
+	case EmailCreateRequestSubcategoryPortalSpace:
 		return true
 	case EmailCreateRequestSubcategoryResubscribeConfirmationEmail:
 		return true
@@ -7993,6 +7996,7 @@ const (
 	EmailUpdateRequestSubcategoryPodcastInstanceLayout          EmailUpdateRequestSubcategory = "podcast_instance_layout"
 	EmailUpdateRequestSubcategoryPodcastListing                 EmailUpdateRequestSubcategory = "podcast_listing"
 	EmailUpdateRequestSubcategoryPortalContent                  EmailUpdateRequestSubcategory = "portal_content"
+	EmailUpdateRequestSubcategoryPortalSpace                    EmailUpdateRequestSubcategory = "portal_space"
 	EmailUpdateRequestSubcategoryResubscribeConfirmationEmail   EmailUpdateRequestSubcategory = "resubscribe_confirmation_email"
 	EmailUpdateRequestSubcategoryResubscribeEmail               EmailUpdateRequestSubcategory = "resubscribe_email"
 	EmailUpdateRequestSubcategoryRssToEmail                     EmailUpdateRequestSubcategory = "rss_to_email"
@@ -8137,6 +8141,8 @@ func (e EmailUpdateRequestSubcategory) Valid() bool {
 	case EmailUpdateRequestSubcategoryPodcastListing:
 		return true
 	case EmailUpdateRequestSubcategoryPortalContent:
+		return true
+	case EmailUpdateRequestSubcategoryPortalSpace:
 		return true
 	case EmailUpdateRequestSubcategoryResubscribeConfirmationEmail:
 		return true
@@ -20001,23 +20007,3 @@ const (
 	Property1NumberDisplayHintProbability Property1NumberDisplayHint = "probability"
 	Property1NumberDisplayHintUnformatted Property1NumberDisplayHint = "unformatted"
 )
-
-// Valid indicates whether the value is a known member of the Property1NumberDisplayHint enum.
-func (e Property1NumberDisplayHint) Valid() bool {
-	switch e {
-	case Property1NumberDisplayHintCurrency:
-		return true
-	case Property1NumberDisplayHintDuration:
-		return true
-	case Property1NumberDisplayHintFormatted:
-		return true
-	case Property1NumberDisplayHintPercentage:
-		return true
-	case Property1NumberDisplayHintProbability:
-		return true
-	case Property1NumberDisplayHintUnformatted:
-		return true
-	default:
-		return false
-	}
-}
