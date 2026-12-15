@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.0, 2026-12-15
+
+- Removed the CMS URL redirect mapping operations for `/cms/url-redirects/2026-03/url-mappings`: `GetcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappings`, `PostcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappingsWithBody`, `GetcmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsId` and `DeletecmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsId`. This removes their `Client` and `ClientWithResponses` methods, `ClientInterface` and `ClientWithResponsesInterface` entries, `New...Request` builders, `Parse...Response` functions and `...Response` types.
+- Changed `CollectionResponseObjectSchemaNoPaging.Results` from `[]ObjectSchema` to `[]ObjectSchemaMarch2027`. `GetmediaBridge202603AppIdschemasResponse.JSON200` and `GetJSON200` now use the new `CollectionResponseObjectSchemaMarch2027NoPaging` type.
+- Added the types `ObjectSchemaMarch2027` and `CollectionResponseObjectSchemaMarch2027NoPaging`.
+- Added the constant `OCCURRED`, named `<Type>OCCURRED`, to `AssociationSubscriptionUpsertRequestActions`, `GdprPrivacyDeletionSubscriptionUpsertRequestActions`, `ListMembershipSubscriptionUpsertRequestActions`, `ObjectSubscriptionUpsertRequestActions`, `SubscriptionResponse1Actions` and `WebhooksJournalWebhooksJournalSubscriptionResponseActions`. Their `Valid` methods accept it.
+- Added the field `Headers201` and the type `PostcmsurlRedirects202603cmsurlRedirectsv3Response201Headers` to `PostcmsurlRedirects202603cmsurlRedirectsv3Response`.
+- Moved generated code between `client_NNN.gen.go` files and removed `client_015.gen.go`. Names are unchanged except where listed above.
+
 ## v0.7.4, 2026-12-11
 
 - Added the constants `EmailCreateRequestSubcategoryPortalSpace` and `EmailUpdateRequestSubcategoryPortalSpace` (`portal_space`). The `Valid` methods of `EmailCreateRequestSubcategory` and `EmailUpdateRequestSubcategory` accept it.

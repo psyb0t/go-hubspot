@@ -15,6 +15,78 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// Patchcrmobjects202603contactsContactIdUpdateParams defines parameters for Patchcrmobjects202603contactsContactIdUpdate.
+type Patchcrmobjects202603contactsContactIdUpdateParams struct {
+	// IdProperty The name of a property whose values are unique for this object type
+	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
+}
+
+// Getcrmobjects202603contractsParams defines parameters for Getcrmobjects202603contracts.
+type Getcrmobjects202603contractsParams struct {
+	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+
+	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
+	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
+
+	// Limit The maximum number of results to display per page.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
+
+	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored. Usage of this parameter will reduce the maximum number of objects that can be read by a single request.
+	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
+}
+
+// Postcrmobjects202603contractsbatchreadReadParams defines parameters for Postcrmobjects202603contractsbatchreadRead.
+type Postcrmobjects202603contractsbatchreadReadParams struct {
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+}
+
+// Getcrmobjects202603contractsContractIdParams defines parameters for Getcrmobjects202603contractsContractId.
+type Getcrmobjects202603contractsContractIdParams struct {
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+
+	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
+	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
+
+	// IdProperty The name of a property whose values are unique for this object type
+	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
+
+	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
+
+	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
+}
+
+// Getcrmobjects202603discountsParams defines parameters for Getcrmobjects202603discounts.
+type Getcrmobjects202603discountsParams struct {
+	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+
+	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
+	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
+
+	// Limit The maximum number of results to display per page.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
+
+	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored. Usage of this parameter will reduce the maximum number of objects that can be read by a single request.
+	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
+}
+
 // Postcrmobjects202603discountsbatchreadParams defines parameters for Postcrmobjects202603discountsbatchread.
 type Postcrmobjects202603discountsbatchreadParams struct {
 	// Archived Whether to return only results that have been archived.
@@ -21618,36 +21690,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /cms/url-redirects/2026-03 (the `PostcmsurlRedirects202603cmsurlRedirectsv3` operationId).
 	PostcmsurlRedirects202603cmsurlRedirectsv3(ctx context.Context, body PostcmsurlRedirects202603cmsurlRedirectsv3JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappings List URL Mappings
-	//
-	// Retrieve a list of URL mappings for redirects in your HubSpot account. This endpoint allows you to access all URL mappings, which can be useful for managing and auditing redirects. The response includes details about each URL mapping, such as the destination and route prefix.
-	//
-	// Corresponds with GET /cms/url-redirects/2026-03/url-mappings (the `GetcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappings` operationId).
-	GetcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappings(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PostcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappingsWithBody Create URL Mapping
-	//
-	// Create a new URL mapping in your HubSpot account. This endpoint allows you to define a new URL redirect rule by specifying the route prefix, destination URL, and redirect style. The request body must include these required fields to successfully create a URL mapping.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /cms/url-redirects/2026-03/url-mappings (the `PostcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappings` operationId).
-	PostcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappingsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeletecmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsId Delete
-	//
-	// Delete a specific URL mapping in your HubSpot account using its unique identifier. This operation is useful for removing outdated or incorrect URL redirects. Ensure you have the necessary permissions to perform this action.
-	//
-	// Corresponds with DELETE /cms/url-redirects/2026-03/url-mappings/{id} (the `DeletecmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsId` operationId).
-	DeletecmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsId(ctx context.Context, id int64, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetcmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsId Retrieve URL Mapping
-	//
-	// Retrieve a specific URL mapping by its unique identifier. This endpoint is useful for obtaining details about a particular URL redirect configuration within your HubSpot account. It requires the unique ID of the URL mapping to be specified in the path.
-	//
-	// Corresponds with GET /cms/url-redirects/2026-03/url-mappings/{id} (the `GetcmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsId` operationId).
-	GetcmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsId(ctx context.Context, id int64, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeletecmsurlRedirects202603UrlRedirectIdArchive Delete a redirect
 	//

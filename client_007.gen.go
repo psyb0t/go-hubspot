@@ -17,63 +17,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// Postcrmobjects202603usersbatchupdateWithBody Update a batch of users by internal ID, or unique property values
-//
-// Update multiple user records in a single request by specifying their internal IDs or unique property values. This operation allows for batch processing of user data, ensuring efficient updates across multiple user profiles.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /crm/objects/2026-03/users/batch/update (the `Postcrmobjects202603usersbatchupdate` operationId).
-func (c *Client) Postcrmobjects202603usersbatchupdateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostcrmobjects202603usersbatchupdateRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// Postcrmobjects202603usersbatchupdate Update a batch of users by internal ID, or unique property values
-//
-// Update multiple user records in a single request by specifying their internal IDs or unique property values. This operation allows for batch processing of user data, ensuring efficient updates across multiple user profiles.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /crm/objects/2026-03/users/batch/update (the `Postcrmobjects202603usersbatchupdate` operationId).
-func (c *Client) Postcrmobjects202603usersbatchupdate(ctx context.Context, body Postcrmobjects202603usersbatchupdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostcrmobjects202603usersbatchupdateRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// Postcrmobjects202603usersbatchupsertWithBody Create or update a batch of users by unique property values
-//
-// Create or update records identified by a unique property value as specified by the `idProperty` query param. `idProperty` query param refers to a property whose values are unique for the object.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /crm/objects/2026-03/users/batch/upsert (the `Postcrmobjects202603usersbatchupsert` operationId).
-func (c *Client) Postcrmobjects202603usersbatchupsertWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostcrmobjects202603usersbatchupsertRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // Postcrmobjects202603usersbatchupsert Create or update a batch of users by unique property values
 //
 // Create or update records identified by a unique property value as specified by the `idProperty` query param. `idProperty` query param refers to a property whose values are unique for the object.
@@ -20025,6 +19968,67 @@ func NewPostcmspages202603sitePagesObjectIdrevisionsRevisionIdrestoreToDraftRest
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetcmssiteSearch202603indexedDataContentIdGetByIdRequest constructs an http.Request for the GetcmssiteSearch202603indexedDataContentIdGetById method
+func NewGetcmssiteSearch202603indexedDataContentIdGetByIdRequest(server string, contentId string, params *GetcmssiteSearch202603indexedDataContentIdGetByIdParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "contentId", contentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/cms/site-search/2026-03/indexed-data/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Type != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "type", *params.Type, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}

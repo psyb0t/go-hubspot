@@ -10,6 +10,39 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ActionOverrideRequest defines model for ActionOverrideRequest.
+type ActionOverrideRequest struct {
+	// AssociatedObjectTypeIds An array of strings, each representing an associated object type ID relevant to the action override.
+	AssociatedObjectTypeIds *[]string `json:"associatedObjectTypeIds,omitempty"`
+
+	// ListIds An array of integers representing list IDs that are associated with the action override. The integers are in int64 format.
+	ListIds *[]int64 `json:"listIds,omitempty"`
+
+	// ObjectIds An array of integers, each representing an object ID for which the action override is applicable. The integers are in int64 format.
+	ObjectIds *[]int64 `json:"objectIds,omitempty"`
+
+	// Properties An array of strings representing the properties to be overridden in the action. Each string corresponds to a property name.
+	Properties *[]string `json:"properties,omitempty"`
+}
+
+// ActionResponse defines model for ActionResponse.
+type ActionResponse struct {
+	// CompletedAt The timestamp when the action was completed, in ISO 8601 format.
+	CompletedAt time.Time `json:"completedAt"`
+
+	// Links A map of link names to associated URIs containing documentation about the error or recommended remediation steps
+	Links *map[string]string `json:"links,omitempty"`
+
+	// RequestedAt The timestamp when the export request was made, in ISO 8601 format.
+	RequestedAt *time.Time `json:"requestedAt,omitempty"`
+
+	// StartedAt The timestamp when the action was started, in ISO 8601 format.
+	StartedAt time.Time `json:"startedAt"`
+
+	// Status An enum representing the lifecycle state of the action.
+	Status ActionResponseStatus `json:"status"`
+}
+
 // ActionResponseStatus An enum representing the lifecycle state of the action.
 type ActionResponseStatus string
 
@@ -3636,6 +3669,11 @@ type CollectionResponseMultiAssociatedObjectWithLabelForwardPaging struct {
 
 	// Results The list of objects that are associated with multiple labels, returned as part of the collection.
 	Results []MultiAssociatedObjectWithLabel `json:"results"`
+}
+
+// CollectionResponseObjectSchemaMarch2027NoPaging defines model for CollectionResponseObjectSchemaMarch2027NoPaging.
+type CollectionResponseObjectSchemaMarch2027NoPaging struct {
+	Results []ObjectSchemaMarch2027 `json:"results"`
 }
 
 // CollectionResponseObjectSchemaNoPaging defines model for CollectionResponseObjectSchemaNoPaging.
@@ -9658,6 +9696,29 @@ type ObjectSchemaEgg struct {
 
 	// ShouldCreateSameObjectAssociation A boolean indicating whether associations should be created between objects of the same type.
 	ShouldCreateSameObjectAssociation bool `json:"shouldCreateSameObjectAssociation"`
+}
+
+// ObjectSchemaMarch2027 defines model for ObjectSchemaMarch2027.
+type ObjectSchemaMarch2027 struct {
+	AllowsSensitiveProperties   bool                       `json:"allowsSensitiveProperties"`
+	Archived                    bool                       `json:"archived"`
+	Associations                []AssociationDefinition    `json:"associations"`
+	CreatedAt                   *time.Time                 `json:"createdAt,omitempty"`
+	CreatedByUserId             *int32                     `json:"createdByUserId,omitempty"`
+	Description                 *string                    `json:"description,omitempty"`
+	EffectiveRequiredProperties *[]string                  `json:"effectiveRequiredProperties,omitempty"`
+	FullyQualifiedName          string                     `json:"fullyQualifiedName"`
+	Id                          string                     `json:"id"`
+	Labels                      ObjectTypeDefinitionLabels `json:"labels"`
+	Name                        string                     `json:"name"`
+	ObjectTypeId                string                     `json:"objectTypeId"`
+	PrimaryDisplayProperty      *string                    `json:"primaryDisplayProperty,omitempty"`
+	Properties                  []Property                 `json:"properties"`
+	RequiredProperties          []string                   `json:"requiredProperties"`
+	SearchableProperties        []string                   `json:"searchableProperties"`
+	SecondaryDisplayProperties  []string                   `json:"secondaryDisplayProperties"`
+	UpdatedAt                   *time.Time                 `json:"updatedAt,omitempty"`
+	UpdatedByUserId             *int32                     `json:"updatedByUserId,omitempty"`
 }
 
 // ObjectSubscriptionUpsertRequest defines model for ObjectSubscriptionUpsertRequest.
@@ -19955,77 +20016,5 @@ type Getcrmobjects202603contactsContactIdGetByIdParams struct {
 	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
 
 	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored.
-	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
-}
-
-// Patchcrmobjects202603contactsContactIdUpdateParams defines parameters for Patchcrmobjects202603contactsContactIdUpdate.
-type Patchcrmobjects202603contactsContactIdUpdateParams struct {
-	// IdProperty The name of a property whose values are unique for this object type
-	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
-}
-
-// Getcrmobjects202603contractsParams defines parameters for Getcrmobjects202603contracts.
-type Getcrmobjects202603contractsParams struct {
-	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
-	After *string `form:"after,omitempty" json:"after,omitempty"`
-
-	// Archived Whether to return only results that have been archived.
-	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-
-	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
-	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
-
-	// Limit The maximum number of results to display per page.
-	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
-
-	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
-	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
-
-	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored. Usage of this parameter will reduce the maximum number of objects that can be read by a single request.
-	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
-}
-
-// Postcrmobjects202603contractsbatchreadReadParams defines parameters for Postcrmobjects202603contractsbatchreadRead.
-type Postcrmobjects202603contractsbatchreadReadParams struct {
-	// Archived Whether to return only results that have been archived.
-	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-}
-
-// Getcrmobjects202603contractsContractIdParams defines parameters for Getcrmobjects202603contractsContractId.
-type Getcrmobjects202603contractsContractIdParams struct {
-	// Archived Whether to return only results that have been archived.
-	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-
-	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
-	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
-
-	// IdProperty The name of a property whose values are unique for this object type
-	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
-
-	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
-	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
-
-	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored.
-	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
-}
-
-// Getcrmobjects202603discountsParams defines parameters for Getcrmobjects202603discounts.
-type Getcrmobjects202603discountsParams struct {
-	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
-	After *string `form:"after,omitempty" json:"after,omitempty"`
-
-	// Archived Whether to return only results that have been archived.
-	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-
-	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
-	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
-
-	// Limit The maximum number of results to display per page.
-	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
-
-	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
-	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
-
-	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored. Usage of this parameter will reduce the maximum number of objects that can be read by a single request.
 	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
 }

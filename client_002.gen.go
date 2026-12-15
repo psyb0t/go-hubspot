@@ -12660,6 +12660,7 @@ const (
 	GdprPrivacyDeletionSubscriptionUpsertRequestActionsGDPRDELETE         GdprPrivacyDeletionSubscriptionUpsertRequestActions = "GDPR_DELETE"
 	GdprPrivacyDeletionSubscriptionUpsertRequestActionsMERGE              GdprPrivacyDeletionSubscriptionUpsertRequestActions = "MERGE"
 	GdprPrivacyDeletionSubscriptionUpsertRequestActionsMERGEREVERT        GdprPrivacyDeletionSubscriptionUpsertRequestActions = "MERGE_REVERT"
+	GdprPrivacyDeletionSubscriptionUpsertRequestActionsOCCURRED           GdprPrivacyDeletionSubscriptionUpsertRequestActions = "OCCURRED"
 	GdprPrivacyDeletionSubscriptionUpsertRequestActionsREMOVEDFROMLIST    GdprPrivacyDeletionSubscriptionUpsertRequestActions = "REMOVED_FROM_LIST"
 	GdprPrivacyDeletionSubscriptionUpsertRequestActionsRESTORE            GdprPrivacyDeletionSubscriptionUpsertRequestActions = "RESTORE"
 	GdprPrivacyDeletionSubscriptionUpsertRequestActionsSNAPSHOT           GdprPrivacyDeletionSubscriptionUpsertRequestActions = "SNAPSHOT"
@@ -12688,6 +12689,8 @@ func (e GdprPrivacyDeletionSubscriptionUpsertRequestActions) Valid() bool {
 	case GdprPrivacyDeletionSubscriptionUpsertRequestActionsMERGE:
 		return true
 	case GdprPrivacyDeletionSubscriptionUpsertRequestActionsMERGEREVERT:
+		return true
+	case GdprPrivacyDeletionSubscriptionUpsertRequestActionsOCCURRED:
 		return true
 	case GdprPrivacyDeletionSubscriptionUpsertRequestActionsREMOVEDFROMLIST:
 		return true
@@ -13623,6 +13626,7 @@ const (
 	ListMembershipSubscriptionUpsertRequestActionsGDPRDELETE         ListMembershipSubscriptionUpsertRequestActions = "GDPR_DELETE"
 	ListMembershipSubscriptionUpsertRequestActionsMERGE              ListMembershipSubscriptionUpsertRequestActions = "MERGE"
 	ListMembershipSubscriptionUpsertRequestActionsMERGEREVERT        ListMembershipSubscriptionUpsertRequestActions = "MERGE_REVERT"
+	ListMembershipSubscriptionUpsertRequestActionsOCCURRED           ListMembershipSubscriptionUpsertRequestActions = "OCCURRED"
 	ListMembershipSubscriptionUpsertRequestActionsREMOVEDFROMLIST    ListMembershipSubscriptionUpsertRequestActions = "REMOVED_FROM_LIST"
 	ListMembershipSubscriptionUpsertRequestActionsRESTORE            ListMembershipSubscriptionUpsertRequestActions = "RESTORE"
 	ListMembershipSubscriptionUpsertRequestActionsSNAPSHOT           ListMembershipSubscriptionUpsertRequestActions = "SNAPSHOT"
@@ -13651,6 +13655,8 @@ func (e ListMembershipSubscriptionUpsertRequestActions) Valid() bool {
 	case ListMembershipSubscriptionUpsertRequestActionsMERGE:
 		return true
 	case ListMembershipSubscriptionUpsertRequestActionsMERGEREVERT:
+		return true
+	case ListMembershipSubscriptionUpsertRequestActionsOCCURRED:
 		return true
 	case ListMembershipSubscriptionUpsertRequestActionsREMOVEDFROMLIST:
 		return true
@@ -14280,6 +14286,7 @@ const (
 	ObjectSubscriptionUpsertRequestActionsGDPRDELETE         ObjectSubscriptionUpsertRequestActions = "GDPR_DELETE"
 	ObjectSubscriptionUpsertRequestActionsMERGE              ObjectSubscriptionUpsertRequestActions = "MERGE"
 	ObjectSubscriptionUpsertRequestActionsMERGEREVERT        ObjectSubscriptionUpsertRequestActions = "MERGE_REVERT"
+	ObjectSubscriptionUpsertRequestActionsOCCURRED           ObjectSubscriptionUpsertRequestActions = "OCCURRED"
 	ObjectSubscriptionUpsertRequestActionsREMOVEDFROMLIST    ObjectSubscriptionUpsertRequestActions = "REMOVED_FROM_LIST"
 	ObjectSubscriptionUpsertRequestActionsRESTORE            ObjectSubscriptionUpsertRequestActions = "RESTORE"
 	ObjectSubscriptionUpsertRequestActionsSNAPSHOT           ObjectSubscriptionUpsertRequestActions = "SNAPSHOT"
@@ -14308,6 +14315,8 @@ func (e ObjectSubscriptionUpsertRequestActions) Valid() bool {
 	case ObjectSubscriptionUpsertRequestActionsMERGE:
 		return true
 	case ObjectSubscriptionUpsertRequestActionsMERGEREVERT:
+		return true
+	case ObjectSubscriptionUpsertRequestActionsOCCURRED:
 		return true
 	case ObjectSubscriptionUpsertRequestActionsREMOVEDFROMLIST:
 		return true
@@ -19997,13 +20006,3 @@ func (e Property1DateDisplayHint) Valid() bool {
 		return false
 	}
 }
-
-// Defines values for Property1NumberDisplayHint.
-const (
-	Property1NumberDisplayHintCurrency    Property1NumberDisplayHint = "currency"
-	Property1NumberDisplayHintDuration    Property1NumberDisplayHint = "duration"
-	Property1NumberDisplayHintFormatted   Property1NumberDisplayHint = "formatted"
-	Property1NumberDisplayHintPercentage  Property1NumberDisplayHint = "percentage"
-	Property1NumberDisplayHintProbability Property1NumberDisplayHint = "probability"
-	Property1NumberDisplayHintUnformatted Property1NumberDisplayHint = "unformatted"
-)

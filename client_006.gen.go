@@ -5799,76 +5799,6 @@ func (c *Client) PostcmsurlRedirects202603cmsurlRedirectsv3(ctx context.Context,
 	return c.Client.Do(req)
 }
 
-// GetcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappings List URL Mappings
-//
-// Retrieve a list of URL mappings for redirects in your HubSpot account. This endpoint allows you to access all URL mappings, which can be useful for managing and auditing redirects. The response includes details about each URL mapping, such as the destination and route prefix.
-//
-// Corresponds with GET /cms/url-redirects/2026-03/url-mappings (the `GetcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappings` operationId).
-func (c *Client) GetcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappings(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappingsRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PostcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappingsWithBody Create URL Mapping
-//
-// Create a new URL mapping in your HubSpot account. This endpoint allows you to define a new URL redirect rule by specifying the route prefix, destination URL, and redirect style. The request body must include these required fields to successfully create a URL mapping.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /cms/url-redirects/2026-03/url-mappings (the `PostcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappings` operationId).
-func (c *Client) PostcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappingsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappingsRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeletecmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsId Delete
-//
-// Delete a specific URL mapping in your HubSpot account using its unique identifier. This operation is useful for removing outdated or incorrect URL redirects. Ensure you have the necessary permissions to perform this action.
-//
-// Corresponds with DELETE /cms/url-redirects/2026-03/url-mappings/{id} (the `DeletecmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsId` operationId).
-func (c *Client) DeletecmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsId(ctx context.Context, id int64, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeletecmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsIdRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetcmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsId Retrieve URL Mapping
-//
-// Retrieve a specific URL mapping by its unique identifier. This endpoint is useful for obtaining details about a particular URL redirect configuration within your HubSpot account. It requires the unique ID of the URL mapping to be specified in the path.
-//
-// Corresponds with GET /cms/url-redirects/2026-03/url-mappings/{id} (the `GetcmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsId` operationId).
-func (c *Client) GetcmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsId(ctx context.Context, id int64, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetcmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsIdRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // DeletecmsurlRedirects202603UrlRedirectIdArchive Delete a redirect
 //
 // Delete one existing redirect, so it is no longer mapped.
@@ -20014,6 +19944,63 @@ func (c *Client) Postcrmobjects202603usersbatchreadWithBody(ctx context.Context,
 // Corresponds with POST /crm/objects/2026-03/users/batch/read (the `Postcrmobjects202603usersbatchread` operationId).
 func (c *Client) Postcrmobjects202603usersbatchread(ctx context.Context, params *Postcrmobjects202603usersbatchreadParams, body Postcrmobjects202603usersbatchreadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostcrmobjects202603usersbatchreadRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// Postcrmobjects202603usersbatchupdateWithBody Update a batch of users by internal ID, or unique property values
+//
+// Update multiple user records in a single request by specifying their internal IDs or unique property values. This operation allows for batch processing of user data, ensuring efficient updates across multiple user profiles.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /crm/objects/2026-03/users/batch/update (the `Postcrmobjects202603usersbatchupdate` operationId).
+func (c *Client) Postcrmobjects202603usersbatchupdateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostcrmobjects202603usersbatchupdateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// Postcrmobjects202603usersbatchupdate Update a batch of users by internal ID, or unique property values
+//
+// Update multiple user records in a single request by specifying their internal IDs or unique property values. This operation allows for batch processing of user data, ensuring efficient updates across multiple user profiles.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /crm/objects/2026-03/users/batch/update (the `Postcrmobjects202603usersbatchupdate` operationId).
+func (c *Client) Postcrmobjects202603usersbatchupdate(ctx context.Context, body Postcrmobjects202603usersbatchupdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostcrmobjects202603usersbatchupdateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// Postcrmobjects202603usersbatchupsertWithBody Create or update a batch of users by unique property values
+//
+// Create or update records identified by a unique property value as specified by the `idProperty` query param. `idProperty` query param refers to a property whose values are unique for the object.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /crm/objects/2026-03/users/batch/upsert (the `Postcrmobjects202603usersbatchupsert` operationId).
+func (c *Client) Postcrmobjects202603usersbatchupsertWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostcrmobjects202603usersbatchupsertRequestWithBody(c.Server, contentType, body)
 	if err != nil {
 		return nil, err
 	}
