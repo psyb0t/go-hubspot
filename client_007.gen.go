@@ -2121,9 +2121,9 @@ func (c *Client) PutfeatureFlags202603AppIdflagsFlagNameportalsPortalId(ctx cont
 	return c.Client.Do(req)
 }
 
-// Postfiles202603filesUploadWithBody Upload file
+// Postfiles202603filesUploadWithBody Create File
 //
-// Upload a single file with content specified in request body.
+// Upload a new file to the HubSpot file manager. This endpoint allows you to specify the file, its name, and the folder where it should be stored. It supports additional options like character set hints and custom options for file handling.
 //
 // Takes any type of body and a specified content type.
 //
@@ -2140,9 +2140,9 @@ func (c *Client) Postfiles202603filesUploadWithBody(ctx context.Context, content
 	return c.Client.Do(req)
 }
 
-// Postfiles202603filesimportFromUrlasyncImportFromUrlWithBody Import file from URL
+// Postfiles202603filesimportFromUrlasyncImportFromUrlWithBody Import file
 //
-// Asynchronously imports the file at the given URL into the file manager.
+// Import a file asynchronously from a specified URL into the HubSpot file manager. This endpoint is useful for adding files from external sources without manually uploading them. The operation is processed asynchronously, and a task locator is returned to check the status of the import.
 //
 // Takes any type of body and a specified content type.
 //
@@ -2159,9 +2159,9 @@ func (c *Client) Postfiles202603filesimportFromUrlasyncImportFromUrlWithBody(ctx
 	return c.Client.Do(req)
 }
 
-// Postfiles202603filesimportFromUrlasyncImportFromUrl Import file from URL
+// Postfiles202603filesimportFromUrlasyncImportFromUrl Import file
 //
-// Asynchronously imports the file at the given URL into the file manager.
+// Import a file asynchronously from a specified URL into the HubSpot file manager. This endpoint is useful for adding files from external sources without manually uploading them. The operation is processed asynchronously, and a task locator is returned to check the status of the import.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -2178,9 +2178,9 @@ func (c *Client) Postfiles202603filesimportFromUrlasyncImportFromUrl(ctx context
 	return c.Client.Do(req)
 }
 
-// Getfiles202603filesimportFromUrlasynctasksTaskIdstatusCheckImport Check import status
+// Getfiles202603filesimportFromUrlasynctasksTaskIdstatusCheckImport Retrieve status
 //
-// Check the status of requested import.
+// Retrieve the status of an asynchronous file import task by its task ID. This endpoint is useful for checking the progress or completion of a file import operation initiated from a URL.
 //
 // Corresponds with GET /files/2026-03/files/import-from-url/async/tasks/{taskId}/status (the `Getfiles202603filesimportFromUrlasynctasksTaskIdstatusCheckImport` operationId).
 func (c *Client) Getfiles202603filesimportFromUrlasynctasksTaskIdstatusCheckImport(ctx context.Context, taskId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2197,7 +2197,7 @@ func (c *Client) Getfiles202603filesimportFromUrlasynctasksTaskIdstatusCheckImpo
 
 // Getfiles202603filessearchDoSearch Search files
 //
-// Search through files in the file manager. Does not display hidden or archived files.
+// Search for files in the HubSpot File Manager using various filters and criteria. This endpoint allows you to retrieve files based on properties such as creation date, size, type, and more. It supports pagination and sorting to help manage large sets of results efficiently.
 //
 // Corresponds with GET /files/2026-03/files/search (the `Getfiles202603filessearchDoSearch` operationId).
 func (c *Client) Getfiles202603filessearchDoSearch(ctx context.Context, params *Getfiles202603filessearchDoSearchParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2212,9 +2212,9 @@ func (c *Client) Getfiles202603filessearchDoSearch(ctx context.Context, params *
 	return c.Client.Do(req)
 }
 
-// Getfiles202603filesstatPathGetMetadata Retrieve file by path
+// Getfiles202603filesstatPathGetMetadata Retrieve file stats
 //
-// Retrieve a file by its path.
+// Retrieve detailed statistics for a specific file or folder in your HubSpot account. This endpoint provides information about the file or folder located at the specified path, including any properties you choose to include in the response. It is useful for obtaining metadata and other relevant details about files and folders stored in your account.
 //
 // Corresponds with GET /files/2026-03/files/stat/{path} (the `Getfiles202603filesstatPathGetMetadata` operationId).
 func (c *Client) Getfiles202603filesstatPathGetMetadata(ctx context.Context, path string, params *Getfiles202603filesstatPathGetMetadataParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2229,9 +2229,9 @@ func (c *Client) Getfiles202603filesstatPathGetMetadata(ctx context.Context, pat
 	return c.Client.Do(req)
 }
 
-// Deletefiles202603filesFileIdArchive Delete file by ID
+// Deletefiles202603filesFileIdArchive Delete file
 //
-// Delete a file by ID.
+// Delete a specific file from your HubSpot account using its unique identifier. This operation will permanently remove the file and cannot be undone. Ensure that the file is no longer needed before proceeding with this action.
 //
 // Corresponds with DELETE /files/2026-03/files/{fileId} (the `Deletefiles202603filesFileIdArchive` operationId).
 func (c *Client) Deletefiles202603filesFileIdArchive(ctx context.Context, fileId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2246,9 +2246,9 @@ func (c *Client) Deletefiles202603filesFileIdArchive(ctx context.Context, fileId
 	return c.Client.Do(req)
 }
 
-// Getfiles202603filesFileIdGetById Retrieve file by ID
+// Getfiles202603filesFileIdGetById Retrieve file
 //
-// Retrieve a file by its ID.
+// Retrieve details of a specific file in your HubSpot account using its unique file ID. This endpoint allows you to access file metadata and other properties. It is useful for obtaining information about a file stored in the HubSpot file manager.
 //
 // Corresponds with GET /files/2026-03/files/{fileId} (the `Getfiles202603filesFileIdGetById` operationId).
 func (c *Client) Getfiles202603filesFileIdGetById(ctx context.Context, fileId string, params *Getfiles202603filesFileIdGetByIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2263,9 +2263,9 @@ func (c *Client) Getfiles202603filesFileIdGetById(ctx context.Context, fileId st
 	return c.Client.Do(req)
 }
 
-// Patchfiles202603filesFileIdUpdatePropertiesWithBody Update file properties
+// Patchfiles202603filesFileIdUpdatePropertiesWithBody Update file
 //
-// Update properties of file by ID.
+// Update the details of an existing file in your HubSpot account using its unique identifier. This operation allows you to modify file attributes such as name, parent folder, usability in content, access permissions, and expiration settings. Ensure that you provide the necessary file ID to apply the updates correctly.
 //
 // Takes any type of body and a specified content type.
 //
@@ -2282,9 +2282,9 @@ func (c *Client) Patchfiles202603filesFileIdUpdatePropertiesWithBody(ctx context
 	return c.Client.Do(req)
 }
 
-// Patchfiles202603filesFileIdUpdateProperties Update file properties
+// Patchfiles202603filesFileIdUpdateProperties Update file
 //
-// Update properties of file by ID.
+// Update the details of an existing file in your HubSpot account using its unique identifier. This operation allows you to modify file attributes such as name, parent folder, usability in content, access permissions, and expiration settings. Ensure that you provide the necessary file ID to apply the updates correctly.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -2301,9 +2301,9 @@ func (c *Client) Patchfiles202603filesFileIdUpdateProperties(ctx context.Context
 	return c.Client.Do(req)
 }
 
-// Putfiles202603filesFileIdReplaceWithBody Replace file
+// Putfiles202603filesFileIdReplaceWithBody Update file
 //
-// Replace existing file data with new file data. Can be used to change image content without having to upload a new file and update all references.
+// Update an existing file in your HubSpot account using the specified file ID. This endpoint allows you to modify the file's content and properties such as charset and options. It is useful for managing and maintaining up-to-date file information within your account.
 //
 // Takes any type of body and a specified content type.
 //
@@ -2320,9 +2320,9 @@ func (c *Client) Putfiles202603filesFileIdReplaceWithBody(ctx context.Context, f
 	return c.Client.Do(req)
 }
 
-// Deletefiles202603filesFileIdgdprDeleteDelete GDPR-delete file
+// Deletefiles202603filesFileIdgdprDeleteDelete Delete file
 //
-// Delete a file in accordance with GDPR regulations.
+// Permanently delete a file from the HubSpot file manager in compliance with GDPR regulations. This operation ensures that the specified file is completely removed and cannot be recovered. Use this endpoint when you need to ensure data privacy and compliance by removing files that are no longer needed or should not be retained.
 //
 // Corresponds with DELETE /files/2026-03/files/{fileId}/gdpr-delete (the `Deletefiles202603filesFileIdgdprDeleteDelete` operationId).
 func (c *Client) Deletefiles202603filesFileIdgdprDeleteDelete(ctx context.Context, fileId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2337,9 +2337,9 @@ func (c *Client) Deletefiles202603filesFileIdgdprDeleteDelete(ctx context.Contex
 	return c.Client.Do(req)
 }
 
-// Getfiles202603filesFileIdsignedUrlGetSignedUrl Get signed URL to access private file
+// Getfiles202603filesFileIdsignedUrlGetSignedUrl Retrieve signed URL
 //
-// Generates signed URL that allows temporary access to a private file.
+// Retrieve a signed URL for a specific file in your HubSpot account. This endpoint allows you to specify the size of the file, the expiration time for the URL, and whether the image should be upscaled. It is useful for securely sharing files with controlled access.
 //
 // Corresponds with GET /files/2026-03/files/{fileId}/signed-url (the `Getfiles202603filesFileIdsignedUrlGetSignedUrl` operationId).
 func (c *Client) Getfiles202603filesFileIdsignedUrlGetSignedUrl(ctx context.Context, fileId string, params *Getfiles202603filesFileIdsignedUrlGetSignedUrlParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2356,7 +2356,7 @@ func (c *Client) Getfiles202603filesFileIdsignedUrlGetSignedUrl(ctx context.Cont
 
 // Postfiles202603foldersCreateWithBody Create folder
 //
-// Creates a folder.
+// Create a new folder in the HubSpot file manager. This endpoint allows you to organize files by creating folders with specified names and optional parent folder IDs. It is useful for managing and structuring files within your HubSpot account.
 //
 // Takes any type of body and a specified content type.
 //
@@ -2375,7 +2375,7 @@ func (c *Client) Postfiles202603foldersCreateWithBody(ctx context.Context, conte
 
 // Postfiles202603foldersCreate Create folder
 //
-// Creates a folder.
+// Create a new folder in the HubSpot file manager. This endpoint allows you to organize files by creating folders with specified names and optional parent folder IDs. It is useful for managing and structuring files within your HubSpot account.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -2394,7 +2394,7 @@ func (c *Client) Postfiles202603foldersCreate(ctx context.Context, body Postfile
 
 // Getfiles202603folderssearchDoSearch Search folders
 //
-// Search for folders. Does not contain hidden or archived folders.
+// Search for folders within the HubSpot file manager. This endpoint allows you to filter and sort folders based on various criteria such as creation date, update date, and folder properties. It supports pagination and sorting to help you efficiently navigate through large sets of folder data.
 //
 // Corresponds with GET /files/2026-03/folders/search (the `Getfiles202603folderssearchDoSearch` operationId).
 func (c *Client) Getfiles202603folderssearchDoSearch(ctx context.Context, params *Getfiles202603folderssearchDoSearchParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2409,9 +2409,9 @@ func (c *Client) Getfiles202603folderssearchDoSearch(ctx context.Context, params
 	return c.Client.Do(req)
 }
 
-// Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWithBody Update folder properties
+// Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWithBody Update folders
 //
-// Update properties of folder by given ID. This action happens asynchronously and will update all of the folder's children as well.
+// Initiate an asynchronous update of folders in your HubSpot account. This endpoint allows you to modify folder details such as name and parent folder ID. The operation is processed asynchronously, and you can check the status of the update task using the task ID returned in the response.
 //
 // Takes any type of body and a specified content type.
 //
@@ -2428,9 +2428,9 @@ func (c *Client) Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWit
 	return c.Client.Do(req)
 }
 
-// Postfiles202603foldersupdateasyncUpdatePropertiesRecursively Update folder properties
+// Postfiles202603foldersupdateasyncUpdatePropertiesRecursively Update folders
 //
-// Update properties of folder by given ID. This action happens asynchronously and will update all of the folder's children as well.
+// Initiate an asynchronous update of folders in your HubSpot account. This endpoint allows you to modify folder details such as name and parent folder ID. The operation is processed asynchronously, and you can check the status of the update task using the task ID returned in the response.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -2447,26 +2447,9 @@ func (c *Client) Postfiles202603foldersupdateasyncUpdatePropertiesRecursively(ct
 	return c.Client.Do(req)
 }
 
-// Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus Check folder update status
+// Deletefiles202603foldersFolderIdArchive Delete folder
 //
-// Check status of folder update. Folder updates happen asynchronously.
-//
-// Corresponds with GET /files/2026-03/folders/update/async/tasks/{taskId}/status (the `Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus` operationId).
-func (c *Client) Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus(ctx context.Context, taskId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusRequest(c.Server, taskId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// Deletefiles202603foldersFolderIdArchive Delete folder by ID
-//
-// Delete folder by ID.
+// Delete a folder in your HubSpot account using the specified folder ID. This operation will permanently remove the folder and its contents from the file manager. Ensure that the folder is no longer needed before deletion, as this action cannot be undone.
 //
 // Corresponds with DELETE /files/2026-03/folders/{folderId} (the `Deletefiles202603foldersFolderIdArchive` operationId).
 func (c *Client) Deletefiles202603foldersFolderIdArchive(ctx context.Context, folderId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2481,9 +2464,9 @@ func (c *Client) Deletefiles202603foldersFolderIdArchive(ctx context.Context, fo
 	return c.Client.Do(req)
 }
 
-// Getfiles202603foldersFolderIdGetById Retrieve folder by ID
+// Getfiles202603foldersFolderIdGetById Retrieve folder
 //
-// Retrieve a folder by its ID.
+// Retrieve details of a specific folder in the file manager using its unique folder ID. This endpoint allows you to access folder properties and metadata, which can be useful for managing and organizing your file storage structure.
 //
 // Corresponds with GET /files/2026-03/folders/{folderId} (the `Getfiles202603foldersFolderIdGetById` operationId).
 func (c *Client) Getfiles202603foldersFolderIdGetById(ctx context.Context, folderId string, params *Getfiles202603foldersFolderIdGetByIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2498,9 +2481,9 @@ func (c *Client) Getfiles202603foldersFolderIdGetById(ctx context.Context, folde
 	return c.Client.Do(req)
 }
 
-// Patchfiles202603foldersFolderIdUpdatePropertiesWithBody Update folder properties by folder ID
+// Patchfiles202603foldersFolderIdUpdatePropertiesWithBody Update folder
 //
-// Update a folder's properties, identified by folder ID.
+// Update the details of a specific folder in your HubSpot account using its unique folder ID. This endpoint allows you to modify folder properties such as the name and parent folder ID. It is useful for organizing and managing your file structure effectively.
 //
 // Takes any type of body and a specified content type.
 //
@@ -2517,9 +2500,9 @@ func (c *Client) Patchfiles202603foldersFolderIdUpdatePropertiesWithBody(ctx con
 	return c.Client.Do(req)
 }
 
-// Patchfiles202603foldersFolderIdUpdateProperties Update folder properties by folder ID
+// Patchfiles202603foldersFolderIdUpdateProperties Update folder
 //
-// Update a folder's properties, identified by folder ID.
+// Update the details of a specific folder in your HubSpot account using its unique folder ID. This endpoint allows you to modify folder properties such as the name and parent folder ID. It is useful for organizing and managing your file structure effectively.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -2536,9 +2519,9 @@ func (c *Client) Patchfiles202603foldersFolderIdUpdateProperties(ctx context.Con
 	return c.Client.Do(req)
 }
 
-// Deletefiles202603foldersFolderPathArchiveByPath Delete folder by path
+// Deletefiles202603foldersFolderPathArchiveByPath Delete folder
 //
-// Delete a folder, identified by its path.
+// Delete a folder in your HubSpot account using its path. This operation will permanently remove the folder and its contents, if any, from the file manager. Ensure you have the necessary permissions to perform this action.
 //
 // Corresponds with DELETE /files/2026-03/folders/{folderPath} (the `Deletefiles202603foldersFolderPathArchiveByPath` operationId).
 func (c *Client) Deletefiles202603foldersFolderPathArchiveByPath(ctx context.Context, folderPath string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2553,9 +2536,9 @@ func (c *Client) Deletefiles202603foldersFolderPathArchiveByPath(ctx context.Con
 	return c.Client.Do(req)
 }
 
-// Getfiles202603foldersFolderPathGetByPath Retrieve folder by path
+// Getfiles202603foldersFolderPathGetByPath Retrieve folder
 //
-// Retrieve a folder, identified by its path.
+// Retrieve details of a specific folder in your HubSpot account using its path. This endpoint allows you to access folder information, which can be useful for organizing and managing files within your account.
 //
 // Corresponds with GET /files/2026-03/folders/{folderPath} (the `Getfiles202603foldersFolderPathGetByPath` operationId).
 func (c *Client) Getfiles202603foldersFolderPathGetByPath(ctx context.Context, folderPath string, params *Getfiles202603foldersFolderPathGetByPathParams, reqEditors ...RequestEditorFn) (*http.Response, error) {

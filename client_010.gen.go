@@ -17,17 +17,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// NewPostoauth202603tokenoauthv3tokenRequestWithFormdataBody calls the generic Postoauth202603tokenoauthv3token builder with application/x-www-form-urlencoded body
-func NewPostoauth202603tokenoauthv3tokenRequestWithFormdataBody(server string, body Postoauth202603tokenoauthv3tokenFormdataRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	bodyStr, err := runtime.MarshalForm(body, nil)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = strings.NewReader(bodyStr.Encode())
-	return NewPostoauth202603tokenoauthv3tokenRequestWithBody(server, "application/x-www-form-urlencoded", bodyReader)
-}
-
 // NewPostoauth202603tokenoauthv3tokenRequestWithBody constructs an http.Request for the Postoauth202603tokenoauthv3token method, with any body, and a specified content type
 func NewPostoauth202603tokenoauthv3tokenRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
@@ -14120,36 +14109,36 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /feature-flags/2026-03/{appId}/flags/{flagName}/portals/{portalId} (the `PutfeatureFlags202603AppIdflagsFlagNameportalsPortalId` operationId).
 	PutfeatureFlags202603AppIdflagsFlagNameportalsPortalIdWithResponse(ctx context.Context, appId int32, flagName string, portalId int32, body PutfeatureFlags202603AppIdflagsFlagNameportalsPortalIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutfeatureFlags202603AppIdflagsFlagNameportalsPortalIdResponse, error)
 
-	// Postfiles202603filesUploadWithBodyWithResponse Upload file
+	// Postfiles202603filesUploadWithBodyWithResponse Create File
 	//
-	// Upload a single file with content specified in request body.
+	// Upload a new file to the HubSpot file manager. This endpoint allows you to specify the file, its name, and the folder where it should be stored. It supports additional options like character set hints and custom options for file handling.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /files/2026-03/files (the `Postfiles202603filesUpload` operationId).
 	Postfiles202603filesUploadWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postfiles202603filesUploadResponse, error)
 
-	// Postfiles202603filesimportFromUrlasyncImportFromUrlWithBodyWithResponse Import file from URL
+	// Postfiles202603filesimportFromUrlasyncImportFromUrlWithBodyWithResponse Import file
 	//
-	// Asynchronously imports the file at the given URL into the file manager.
+	// Import a file asynchronously from a specified URL into the HubSpot file manager. This endpoint is useful for adding files from external sources without manually uploading them. The operation is processed asynchronously, and a task locator is returned to check the status of the import.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /files/2026-03/files/import-from-url/async (the `Postfiles202603filesimportFromUrlasyncImportFromUrl` operationId).
 	Postfiles202603filesimportFromUrlasyncImportFromUrlWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postfiles202603filesimportFromUrlasyncImportFromUrlResponse, error)
 
-	// Postfiles202603filesimportFromUrlasyncImportFromUrlWithResponse Import file from URL
+	// Postfiles202603filesimportFromUrlasyncImportFromUrlWithResponse Import file
 	//
-	// Asynchronously imports the file at the given URL into the file manager.
+	// Import a file asynchronously from a specified URL into the HubSpot file manager. This endpoint is useful for adding files from external sources without manually uploading them. The operation is processed asynchronously, and a task locator is returned to check the status of the import.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /files/2026-03/files/import-from-url/async (the `Postfiles202603filesimportFromUrlasyncImportFromUrl` operationId).
 	Postfiles202603filesimportFromUrlasyncImportFromUrlWithResponse(ctx context.Context, body Postfiles202603filesimportFromUrlasyncImportFromUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*Postfiles202603filesimportFromUrlasyncImportFromUrlResponse, error)
 
-	// Getfiles202603filesimportFromUrlasynctasksTaskIdstatusCheckImportWithResponse Check import status
+	// Getfiles202603filesimportFromUrlasynctasksTaskIdstatusCheckImportWithResponse Retrieve status
 	//
-	// Check the status of requested import.
+	// Retrieve the status of an asynchronous file import task by its task ID. This endpoint is useful for checking the progress or completion of a file import operation initiated from a URL.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14158,79 +14147,79 @@ type ClientWithResponsesInterface interface {
 
 	// Getfiles202603filessearchDoSearchWithResponse Search files
 	//
-	// Search through files in the file manager. Does not display hidden or archived files.
+	// Search for files in the HubSpot File Manager using various filters and criteria. This endpoint allows you to retrieve files based on properties such as creation date, size, type, and more. It supports pagination and sorting to help manage large sets of results efficiently.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /files/2026-03/files/search (the `Getfiles202603filessearchDoSearch` operationId).
 	Getfiles202603filessearchDoSearchWithResponse(ctx context.Context, params *Getfiles202603filessearchDoSearchParams, reqEditors ...RequestEditorFn) (*Getfiles202603filessearchDoSearchResponse, error)
 
-	// Getfiles202603filesstatPathGetMetadataWithResponse Retrieve file by path
+	// Getfiles202603filesstatPathGetMetadataWithResponse Retrieve file stats
 	//
-	// Retrieve a file by its path.
+	// Retrieve detailed statistics for a specific file or folder in your HubSpot account. This endpoint provides information about the file or folder located at the specified path, including any properties you choose to include in the response. It is useful for obtaining metadata and other relevant details about files and folders stored in your account.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /files/2026-03/files/stat/{path} (the `Getfiles202603filesstatPathGetMetadata` operationId).
 	Getfiles202603filesstatPathGetMetadataWithResponse(ctx context.Context, path string, params *Getfiles202603filesstatPathGetMetadataParams, reqEditors ...RequestEditorFn) (*Getfiles202603filesstatPathGetMetadataResponse, error)
 
-	// Deletefiles202603filesFileIdArchiveWithResponse Delete file by ID
+	// Deletefiles202603filesFileIdArchiveWithResponse Delete file
 	//
-	// Delete a file by ID.
+	// Delete a specific file from your HubSpot account using its unique identifier. This operation will permanently remove the file and cannot be undone. Ensure that the file is no longer needed before proceeding with this action.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /files/2026-03/files/{fileId} (the `Deletefiles202603filesFileIdArchive` operationId).
 	Deletefiles202603filesFileIdArchiveWithResponse(ctx context.Context, fileId string, reqEditors ...RequestEditorFn) (*Deletefiles202603filesFileIdArchiveResponse, error)
 
-	// Getfiles202603filesFileIdGetByIdWithResponse Retrieve file by ID
+	// Getfiles202603filesFileIdGetByIdWithResponse Retrieve file
 	//
-	// Retrieve a file by its ID.
+	// Retrieve details of a specific file in your HubSpot account using its unique file ID. This endpoint allows you to access file metadata and other properties. It is useful for obtaining information about a file stored in the HubSpot file manager.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /files/2026-03/files/{fileId} (the `Getfiles202603filesFileIdGetById` operationId).
 	Getfiles202603filesFileIdGetByIdWithResponse(ctx context.Context, fileId string, params *Getfiles202603filesFileIdGetByIdParams, reqEditors ...RequestEditorFn) (*Getfiles202603filesFileIdGetByIdResponse, error)
 
-	// Patchfiles202603filesFileIdUpdatePropertiesWithBodyWithResponse Update file properties
+	// Patchfiles202603filesFileIdUpdatePropertiesWithBodyWithResponse Update file
 	//
-	// Update properties of file by ID.
+	// Update the details of an existing file in your HubSpot account using its unique identifier. This operation allows you to modify file attributes such as name, parent folder, usability in content, access permissions, and expiration settings. Ensure that you provide the necessary file ID to apply the updates correctly.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /files/2026-03/files/{fileId} (the `Patchfiles202603filesFileIdUpdateProperties` operationId).
 	Patchfiles202603filesFileIdUpdatePropertiesWithBodyWithResponse(ctx context.Context, fileId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Patchfiles202603filesFileIdUpdatePropertiesResponse, error)
 
-	// Patchfiles202603filesFileIdUpdatePropertiesWithResponse Update file properties
+	// Patchfiles202603filesFileIdUpdatePropertiesWithResponse Update file
 	//
-	// Update properties of file by ID.
+	// Update the details of an existing file in your HubSpot account using its unique identifier. This operation allows you to modify file attributes such as name, parent folder, usability in content, access permissions, and expiration settings. Ensure that you provide the necessary file ID to apply the updates correctly.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /files/2026-03/files/{fileId} (the `Patchfiles202603filesFileIdUpdateProperties` operationId).
 	Patchfiles202603filesFileIdUpdatePropertiesWithResponse(ctx context.Context, fileId string, body Patchfiles202603filesFileIdUpdatePropertiesJSONRequestBody, reqEditors ...RequestEditorFn) (*Patchfiles202603filesFileIdUpdatePropertiesResponse, error)
 
-	// Putfiles202603filesFileIdReplaceWithBodyWithResponse Replace file
+	// Putfiles202603filesFileIdReplaceWithBodyWithResponse Update file
 	//
-	// Replace existing file data with new file data. Can be used to change image content without having to upload a new file and update all references.
+	// Update an existing file in your HubSpot account using the specified file ID. This endpoint allows you to modify the file's content and properties such as charset and options. It is useful for managing and maintaining up-to-date file information within your account.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /files/2026-03/files/{fileId} (the `Putfiles202603filesFileIdReplace` operationId).
 	Putfiles202603filesFileIdReplaceWithBodyWithResponse(ctx context.Context, fileId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Putfiles202603filesFileIdReplaceResponse, error)
 
-	// Deletefiles202603filesFileIdgdprDeleteDeleteWithResponse GDPR-delete file
+	// Deletefiles202603filesFileIdgdprDeleteDeleteWithResponse Delete file
 	//
-	// Delete a file in accordance with GDPR regulations.
+	// Permanently delete a file from the HubSpot file manager in compliance with GDPR regulations. This operation ensures that the specified file is completely removed and cannot be recovered. Use this endpoint when you need to ensure data privacy and compliance by removing files that are no longer needed or should not be retained.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /files/2026-03/files/{fileId}/gdpr-delete (the `Deletefiles202603filesFileIdgdprDeleteDelete` operationId).
 	Deletefiles202603filesFileIdgdprDeleteDeleteWithResponse(ctx context.Context, fileId string, reqEditors ...RequestEditorFn) (*Deletefiles202603filesFileIdgdprDeleteDeleteResponse, error)
 
-	// Getfiles202603filesFileIdsignedUrlGetSignedUrlWithResponse Get signed URL to access private file
+	// Getfiles202603filesFileIdsignedUrlGetSignedUrlWithResponse Retrieve signed URL
 	//
-	// Generates signed URL that allows temporary access to a private file.
+	// Retrieve a signed URL for a specific file in your HubSpot account. This endpoint allows you to specify the size of the file, the expiration time for the URL, and whether the image should be upscaled. It is useful for securely sharing files with controlled access.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -14239,7 +14228,7 @@ type ClientWithResponsesInterface interface {
 
 	// Postfiles202603foldersCreateWithBodyWithResponse Create folder
 	//
-	// Creates a folder.
+	// Create a new folder in the HubSpot file manager. This endpoint allows you to organize files by creating folders with specified names and optional parent folder IDs. It is useful for managing and structuring files within your HubSpot account.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14248,7 +14237,7 @@ type ClientWithResponsesInterface interface {
 
 	// Postfiles202603foldersCreateWithResponse Create folder
 	//
-	// Creates a folder.
+	// Create a new folder in the HubSpot file manager. This endpoint allows you to organize files by creating folders with specified names and optional parent folder IDs. It is useful for managing and structuring files within your HubSpot account.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14257,88 +14246,79 @@ type ClientWithResponsesInterface interface {
 
 	// Getfiles202603folderssearchDoSearchWithResponse Search folders
 	//
-	// Search for folders. Does not contain hidden or archived folders.
+	// Search for folders within the HubSpot file manager. This endpoint allows you to filter and sort folders based on various criteria such as creation date, update date, and folder properties. It supports pagination and sorting to help you efficiently navigate through large sets of folder data.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /files/2026-03/folders/search (the `Getfiles202603folderssearchDoSearch` operationId).
 	Getfiles202603folderssearchDoSearchWithResponse(ctx context.Context, params *Getfiles202603folderssearchDoSearchParams, reqEditors ...RequestEditorFn) (*Getfiles202603folderssearchDoSearchResponse, error)
 
-	// Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWithBodyWithResponse Update folder properties
+	// Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWithBodyWithResponse Update folders
 	//
-	// Update properties of folder by given ID. This action happens asynchronously and will update all of the folder's children as well.
+	// Initiate an asynchronous update of folders in your HubSpot account. This endpoint allows you to modify folder details such as name and parent folder ID. The operation is processed asynchronously, and you can check the status of the update task using the task ID returned in the response.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /files/2026-03/folders/update/async (the `Postfiles202603foldersupdateasyncUpdatePropertiesRecursively` operationId).
 	Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyResponse, error)
 
-	// Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWithResponse Update folder properties
+	// Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWithResponse Update folders
 	//
-	// Update properties of folder by given ID. This action happens asynchronously and will update all of the folder's children as well.
+	// Initiate an asynchronous update of folders in your HubSpot account. This endpoint allows you to modify folder details such as name and parent folder ID. The operation is processed asynchronously, and you can check the status of the update task using the task ID returned in the response.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /files/2026-03/folders/update/async (the `Postfiles202603foldersupdateasyncUpdatePropertiesRecursively` operationId).
 	Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWithResponse(ctx context.Context, body Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyJSONRequestBody, reqEditors ...RequestEditorFn) (*Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyResponse, error)
 
-	// Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusWithResponse Check folder update status
+	// Deletefiles202603foldersFolderIdArchiveWithResponse Delete folder
 	//
-	// Check status of folder update. Folder updates happen asynchronously.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /files/2026-03/folders/update/async/tasks/{taskId}/status (the `Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus` operationId).
-	Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusWithResponse(ctx context.Context, taskId string, reqEditors ...RequestEditorFn) (*Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse, error)
-
-	// Deletefiles202603foldersFolderIdArchiveWithResponse Delete folder by ID
-	//
-	// Delete folder by ID.
+	// Delete a folder in your HubSpot account using the specified folder ID. This operation will permanently remove the folder and its contents from the file manager. Ensure that the folder is no longer needed before deletion, as this action cannot be undone.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /files/2026-03/folders/{folderId} (the `Deletefiles202603foldersFolderIdArchive` operationId).
 	Deletefiles202603foldersFolderIdArchiveWithResponse(ctx context.Context, folderId string, reqEditors ...RequestEditorFn) (*Deletefiles202603foldersFolderIdArchiveResponse, error)
 
-	// Getfiles202603foldersFolderIdGetByIdWithResponse Retrieve folder by ID
+	// Getfiles202603foldersFolderIdGetByIdWithResponse Retrieve folder
 	//
-	// Retrieve a folder by its ID.
+	// Retrieve details of a specific folder in the file manager using its unique folder ID. This endpoint allows you to access folder properties and metadata, which can be useful for managing and organizing your file storage structure.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /files/2026-03/folders/{folderId} (the `Getfiles202603foldersFolderIdGetById` operationId).
 	Getfiles202603foldersFolderIdGetByIdWithResponse(ctx context.Context, folderId string, params *Getfiles202603foldersFolderIdGetByIdParams, reqEditors ...RequestEditorFn) (*Getfiles202603foldersFolderIdGetByIdResponse, error)
 
-	// Patchfiles202603foldersFolderIdUpdatePropertiesWithBodyWithResponse Update folder properties by folder ID
+	// Patchfiles202603foldersFolderIdUpdatePropertiesWithBodyWithResponse Update folder
 	//
-	// Update a folder's properties, identified by folder ID.
+	// Update the details of a specific folder in your HubSpot account using its unique folder ID. This endpoint allows you to modify folder properties such as the name and parent folder ID. It is useful for organizing and managing your file structure effectively.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /files/2026-03/folders/{folderId} (the `Patchfiles202603foldersFolderIdUpdateProperties` operationId).
 	Patchfiles202603foldersFolderIdUpdatePropertiesWithBodyWithResponse(ctx context.Context, folderId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Patchfiles202603foldersFolderIdUpdatePropertiesResponse, error)
 
-	// Patchfiles202603foldersFolderIdUpdatePropertiesWithResponse Update folder properties by folder ID
+	// Patchfiles202603foldersFolderIdUpdatePropertiesWithResponse Update folder
 	//
-	// Update a folder's properties, identified by folder ID.
+	// Update the details of a specific folder in your HubSpot account using its unique folder ID. This endpoint allows you to modify folder properties such as the name and parent folder ID. It is useful for organizing and managing your file structure effectively.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /files/2026-03/folders/{folderId} (the `Patchfiles202603foldersFolderIdUpdateProperties` operationId).
 	Patchfiles202603foldersFolderIdUpdatePropertiesWithResponse(ctx context.Context, folderId string, body Patchfiles202603foldersFolderIdUpdatePropertiesJSONRequestBody, reqEditors ...RequestEditorFn) (*Patchfiles202603foldersFolderIdUpdatePropertiesResponse, error)
 
-	// Deletefiles202603foldersFolderPathArchiveByPathWithResponse Delete folder by path
+	// Deletefiles202603foldersFolderPathArchiveByPathWithResponse Delete folder
 	//
-	// Delete a folder, identified by its path.
+	// Delete a folder in your HubSpot account using its path. This operation will permanently remove the folder and its contents, if any, from the file manager. Ensure you have the necessary permissions to perform this action.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /files/2026-03/folders/{folderPath} (the `Deletefiles202603foldersFolderPathArchiveByPath` operationId).
 	Deletefiles202603foldersFolderPathArchiveByPathWithResponse(ctx context.Context, folderPath string, reqEditors ...RequestEditorFn) (*Deletefiles202603foldersFolderPathArchiveByPathResponse, error)
 
-	// Getfiles202603foldersFolderPathGetByPathWithResponse Retrieve folder by path
+	// Getfiles202603foldersFolderPathGetByPathWithResponse Retrieve folder
 	//
-	// Retrieve a folder, identified by its path.
+	// Retrieve details of a specific folder in your HubSpot account using its path. This endpoint allows you to access folder information, which can be useful for organizing and managing files within your account.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -20022,4 +20002,19 @@ func (r Postcmsblogs202603postsObjectIddraftresetResetDraftResponse) StatusCode(
 		return r.HTTPResponse.StatusCode
 	}
 	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Postcmsblogs202603postsObjectIddraftresetResetDraftResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Getcmsblogs202603postsObjectIdrevisionsGetPreviousVersionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CollectionResponseWithTotalBlogPostVersion
 }

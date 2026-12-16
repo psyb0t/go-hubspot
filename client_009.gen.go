@@ -12802,40 +12802,6 @@ func NewPostfiles202603foldersupdateasyncUpdatePropertiesRecursivelyRequestWithB
 	return req, nil
 }
 
-// NewGetfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusRequest constructs an http.Request for the Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus method
-func NewGetfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusRequest(server string, taskId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "taskId", taskId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/files/2026-03/folders/update/async/tasks/%s/status", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewDeletefiles202603foldersFolderIdArchiveRequest constructs an http.Request for the Deletefiles202603foldersFolderIdArchive method
 func NewDeletefiles202603foldersFolderIdArchiveRequest(server string, folderId string) (*http.Request, error) {
 	var err error
@@ -20042,4 +20008,15 @@ func NewGetmetanetworkOrigins202603ipRangessimplemetanetworkOrigins202509ipRange
 	}
 
 	return req, nil
+}
+
+// NewPostoauth202603tokenoauthv3tokenRequestWithFormdataBody calls the generic Postoauth202603tokenoauthv3token builder with application/x-www-form-urlencoded body
+func NewPostoauth202603tokenoauthv3tokenRequestWithFormdataBody(server string, body Postoauth202603tokenoauthv3tokenFormdataRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	bodyStr, err := runtime.MarshalForm(body, nil)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = strings.NewReader(bodyStr.Encode())
+	return NewPostoauth202603tokenoauthv3tokenRequestWithBody(server, "application/x-www-form-urlencoded", bodyReader)
 }

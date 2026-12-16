@@ -2,6 +2,24 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.1, 2026-12-16
+
+- Regenerated the generated code (12 files changed, 804 insertions(+), 885 deletions(-)).
+- `(*Client).Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus`: removed.
+- `(*ClientWithResponses).Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusWithResponse`: removed.
+- `ClientInterface.Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus, method set of *ClientWithResponses`: removed.
+- `ClientInterface.Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus`: removed.
+- `ClientWithResponsesInterface.Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusWithResponse`: removed.
+- `FolderActionResponse`: removed.
+- `FolderActionResponseStatus`: removed.
+- `FolderActionResponseStatusCANCELED`: removed.
+- `FolderActionResponseStatusCOMPLETE`: removed.
+- `FolderActionResponseStatusPENDING`: removed.
+- `FolderActionResponseStatusPROCESSING`: removed.
+- `Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse`: removed.
+- `NewGetfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusRequest`: removed.
+- `ParseGetfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse`: removed.
+
 ## v0.8.0, 2026-12-15
 
 - Removed the CMS URL redirect mapping operations for `/cms/url-redirects/2026-03/url-mappings`: `GetcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappings`, `PostcmsurlRedirects202603urlMappingscmsurlRedirects202603urlMappingsWithBody`, `GetcmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsId` and `DeletecmsurlRedirects202603urlMappingsIdcmsurlRedirects202603urlMappingsId`. This removes their `Client` and `ClientWithResponses` methods, `ClientInterface` and `ClientWithResponsesInterface` entries, `New...Request` builders, `Parse...Response` functions and `...Response` types.

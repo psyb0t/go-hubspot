@@ -10,39 +10,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// ActionOverrideRequest defines model for ActionOverrideRequest.
-type ActionOverrideRequest struct {
-	// AssociatedObjectTypeIds An array of strings, each representing an associated object type ID relevant to the action override.
-	AssociatedObjectTypeIds *[]string `json:"associatedObjectTypeIds,omitempty"`
-
-	// ListIds An array of integers representing list IDs that are associated with the action override. The integers are in int64 format.
-	ListIds *[]int64 `json:"listIds,omitempty"`
-
-	// ObjectIds An array of integers, each representing an object ID for which the action override is applicable. The integers are in int64 format.
-	ObjectIds *[]int64 `json:"objectIds,omitempty"`
-
-	// Properties An array of strings representing the properties to be overridden in the action. Each string corresponds to a property name.
-	Properties *[]string `json:"properties,omitempty"`
-}
-
-// ActionResponse defines model for ActionResponse.
-type ActionResponse struct {
-	// CompletedAt The timestamp when the action was completed, in ISO 8601 format.
-	CompletedAt time.Time `json:"completedAt"`
-
-	// Links A map of link names to associated URIs containing documentation about the error or recommended remediation steps
-	Links *map[string]string `json:"links,omitempty"`
-
-	// RequestedAt The timestamp when the export request was made, in ISO 8601 format.
-	RequestedAt *time.Time `json:"requestedAt,omitempty"`
-
-	// StartedAt The timestamp when the action was started, in ISO 8601 format.
-	StartedAt time.Time `json:"startedAt"`
-
-	// Status An enum representing the lifecycle state of the action.
-	Status ActionResponseStatus `json:"status"`
-}
-
 // ActionResponseStatus An enum representing the lifecycle state of the action.
 type ActionResponseStatus string
 
@@ -3627,14 +3594,18 @@ type CollectionResponseExternalUnifiedEvent struct {
 // CollectionResponseFile defines model for CollectionResponseFile.
 type CollectionResponseFile struct {
 	// Paging Represents the pagination information for navigating through a list of results in the API. It provides details on how to access the previous or next set of results.
-	Paging  *Paging `json:"paging,omitempty"`
-	Results []File  `json:"results"`
+	Paging *Paging `json:"paging,omitempty"`
+
+	// Results An array of File objects representing the files in the collection.
+	Results []File `json:"results"`
 }
 
 // CollectionResponseFolder defines model for CollectionResponseFolder.
 type CollectionResponseFolder struct {
 	// Paging Represents the pagination information for navigating through a list of results in the API. It provides details on how to access the previous or next set of results.
-	Paging  *Paging  `json:"paging,omitempty"`
+	Paging *Paging `json:"paging,omitempty"`
+
+	// Results An array of folder objects, each representing a folder within the file manager. Each folder includes details such as its ID, name, path, and timestamps for creation and updates.
 	Results []Folder `json:"results"`
 }
 
@@ -6862,101 +6833,105 @@ type FieldTypeDefinitionType string
 
 // File defines model for File.
 type File struct {
-	// Access File access. Can be PUBLIC_INDEXABLE, PUBLIC_NOT_INDEXABLE, PRIVATE.
+	// Access The access level of the file, with valid values including 'PUBLIC_INDEXABLE', 'PUBLIC_NOT_INDEXABLE', 'HIDDEN_INDEXABLE', 'HIDDEN_NOT_INDEXABLE', 'HIDDEN_PRIVATE', 'PRIVATE', 'HIDDEN_SENSITIVE', and 'SENSITIVE'.
 	Access *FileAccess `json:"access,omitempty"`
 
-	// Archived If the file is deleted.
+	// Archived A boolean indicating whether the file is archived.
 	Archived bool `json:"archived"`
 
-	// ArchivedAt Deletion time of the file object.
+	// ArchivedAt The date and time when the file was archived, in ISO 8601 format.
 	ArchivedAt *time.Time `json:"archivedAt,omitempty"`
 
-	// CreatedAt Creation time of the file object.
+	// CreatedAt The date and time when the file was created, in ISO 8601 format.
 	CreatedAt time.Time `json:"createdAt"`
 
-	// DefaultHostingUrl Default hosting URL of the file. This will use one of HubSpot's provided URLs to serve the file.
+	// DefaultHostingUrl The default URL where the file is hosted.
 	DefaultHostingUrl *string `json:"defaultHostingUrl,omitempty"`
 
-	// Encoding Encoding of the file.
-	Encoding  *string `json:"encoding,omitempty"`
-	ExpiresAt *int64  `json:"expiresAt,omitempty"`
+	// Encoding The encoding type of the file.
+	Encoding *string `json:"encoding,omitempty"`
 
-	// Extension Extension of the file. ex: .jpg, .png, .gif, .pdf, etc.
+	// ExpiresAt A Unix timestamp in milliseconds indicating when the file will expire.
+	ExpiresAt *int64 `json:"expiresAt,omitempty"`
+
+	// Extension The file extension, indicating the file type.
 	Extension *string `json:"extension,omitempty"`
 
-	// FileMd5 The MD5 hash of the file.
+	// FileMd5 The MD5 hash of the file, used for verifying file integrity.
 	FileMd5 *string `json:"fileMd5,omitempty"`
 
-	// Height For image and video files, the height of the content.
+	// Height The height of the file, applicable for image files.
 	Height *int32 `json:"height,omitempty"`
 
-	// Id File ID.
+	// Id The unique identifier for the file.
 	Id string `json:"id"`
 
-	// IsUsableInContent Previously "archied". Indicates if the file should be used when creating new content like web pages.
+	// IsUsableInContent Indicates whether the file can be used in content, such as in emails or web pages.
 	IsUsableInContent *bool `json:"isUsableInContent,omitempty"`
 
-	// Name Name of the file.
+	// Name The name of the file.
 	Name *string `json:"name,omitempty"`
 
-	// ParentFolderId ID of the folder the file is in.
+	// ParentFolderId The unique identifier of the parent folder containing the file.
 	ParentFolderId *string `json:"parentFolderId,omitempty"`
 
-	// Path Path of the file in the file manager.
+	// Path The path to the file within the file manager.
 	Path *string `json:"path,omitempty"`
 
-	// Size Size of the file in bytes.
-	Size        *int64           `json:"size,omitempty"`
+	// Size The size of the file in bytes.
+	Size *int64 `json:"size,omitempty"`
+
+	// SourceGroup The source group of the file, with valid values including 'UNKNOWN', 'CONTENT', 'FORMS', 'CONVERSATIONS', and 'UI_EXTENSIONS'.
 	SourceGroup *FileSourceGroup `json:"sourceGroup,omitempty"`
 
-	// Type Type of the file. Can be IMG, DOCUMENT, AUDIO, MOVIE, or OTHER.
+	// Type The MIME type of the file.
 	Type *string `json:"type,omitempty"`
 
-	// UpdatedAt Timestamp of the latest update to the file.
+	// UpdatedAt The date and time when the file was last updated, in ISO 8601 format.
 	UpdatedAt time.Time `json:"updatedAt"`
 
-	// Url URL of the given file. This URL can change depending on the domain settings of the account. Will use the select file hosting domain.
+	// Url The URL to access the file.
 	Url *string `json:"url,omitempty"`
 
-	// Width For image and video files, the width of the content.
+	// Width The width of the file, applicable for image files.
 	Width *int32 `json:"width,omitempty"`
 }
 
-// FileAccess File access. Can be PUBLIC_INDEXABLE, PUBLIC_NOT_INDEXABLE, PRIVATE.
+// FileAccess The access level of the file, with valid values including 'PUBLIC_INDEXABLE', 'PUBLIC_NOT_INDEXABLE', 'HIDDEN_INDEXABLE', 'HIDDEN_NOT_INDEXABLE', 'HIDDEN_PRIVATE', 'PRIVATE', 'HIDDEN_SENSITIVE', and 'SENSITIVE'.
 type FileAccess string
 
-// FileSourceGroup defines model for File.SourceGroup.
+// FileSourceGroup The source group of the file, with valid values including 'UNKNOWN', 'CONTENT', 'FORMS', 'CONVERSATIONS', and 'UI_EXTENSIONS'.
 type FileSourceGroup string
 
 // FileActionResponse defines model for FileActionResponse.
 type FileActionResponse struct {
-	// CompletedAt Time of completion of task.
+	// CompletedAt A string in date-time format indicating when the file action was completed.
 	CompletedAt time.Time `json:"completedAt"`
 
-	// Errors Descriptive error messages.
+	// Errors An array of StandardError objects providing detailed information about each error that occurred.
 	Errors *[]StandardError `json:"errors,omitempty"`
 
-	// Links Link to check the status of the requested task.
+	// Links An object containing a map of link names to associated URIs, which may provide additional information or documentation related to the file action.
 	Links *map[string]string `json:"links,omitempty"`
 
-	// NumErrors Number of errors resulting from the task.
+	// NumErrors An integer representing the number of errors encountered during the file action.
 	NumErrors *int32 `json:"numErrors,omitempty"`
 
-	// RequestedAt Timestamp of when the task was requested.
+	// RequestedAt A string in date-time format indicating when the file action was requested.
 	RequestedAt *time.Time `json:"requestedAt,omitempty"`
 	Result      *File      `json:"result,omitempty"`
 
-	// StartedAt Timestamp of when the task was started.
+	// StartedAt A string in date-time format indicating when the file action began processing.
 	StartedAt time.Time `json:"startedAt"`
 
-	// Status Current status of the task.
+	// Status A string indicating the current status of the file action. Valid values include 'PENDING', 'PROCESSING', 'CANCELED', and 'COMPLETE'.
 	Status FileActionResponseStatus `json:"status"`
 
-	// TaskId ID of the requested task.
+	// TaskId A string representing the unique identifier for the task associated with the file action.
 	TaskId string `json:"taskId"`
 }
 
-// FileActionResponseStatus Current status of the task.
+// FileActionResponseStatus A string indicating the current status of the file action. Valid values include 'PENDING', 'PROCESSING', 'CANCELED', and 'COMPLETE'.
 type FileActionResponseStatus string
 
 // FileAttachment defines model for FileAttachment.
@@ -6991,25 +6966,29 @@ type FileStat struct {
 
 // FileUpdateInput defines model for FileUpdateInput.
 type FileUpdateInput struct {
-	// Access NONE: Do not run any duplicate validation. REJECT: Reject the upload if a duplicate is found. RETURN_EXISTING: If a duplicate file is found, do not upload a new file and return the found duplicate instead.
-	Access       *FileUpdateInputAccess `json:"access,omitempty"`
-	ClearExpires bool                   `json:"clearExpires"`
-	ExpiresAt    *time.Time             `json:"expiresAt,omitempty"`
+	// Access The access level of the file, represented as a string. Valid values include 'PUBLIC_INDEXABLE', 'PUBLIC_NOT_INDEXABLE', 'HIDDEN_INDEXABLE', 'HIDDEN_NOT_INDEXABLE', 'HIDDEN_PRIVATE', 'PRIVATE', 'HIDDEN_SENSITIVE', and 'SENSITIVE'.
+	Access *FileUpdateInputAccess `json:"access,omitempty"`
 
-	// IsUsableInContent Mark whether the file should be used in new content or not.
+	// ClearExpires A boolean indicating whether the expiration date should be cleared.
+	ClearExpires bool `json:"clearExpires"`
+
+	// ExpiresAt The expiration date and time of the file, represented in ISO 8601 format.
+	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
+
+	// IsUsableInContent A boolean indicating whether the file can be used in content.
 	IsUsableInContent *bool `json:"isUsableInContent,omitempty"`
 
-	// Name New name for the file.
+	// Name The name of the file, represented as a string.
 	Name *string `json:"name,omitempty"`
 
-	// ParentFolderId FolderId where the file should be moved to. folderId and folderPath parameters cannot be set at the same time.
+	// ParentFolderId The identifier of the parent folder where the file is located, represented as a string.
 	ParentFolderId *string `json:"parentFolderId,omitempty"`
 
-	// ParentFolderPath Folder path where the file should be moved to. folderId and folderPath parameters cannot be set at the same time.
+	// ParentFolderPath The path of the parent folder where the file is located, represented as a string.
 	ParentFolderPath *string `json:"parentFolderPath,omitempty"`
 }
 
-// FileUpdateInputAccess NONE: Do not run any duplicate validation. REJECT: Reject the upload if a duplicate is found. RETURN_EXISTING: If a duplicate file is found, do not upload a new file and return the found duplicate instead.
+// FileUpdateInputAccess The access level of the file, represented as a string. Valid values include 'PUBLIC_INDEXABLE', 'PUBLIC_NOT_INDEXABLE', 'HIDDEN_INDEXABLE', 'HIDDEN_NOT_INDEXABLE', 'HIDDEN_PRIVATE', 'PRIVATE', 'HIDDEN_SENSITIVE', and 'SENSITIVE'.
 type FileUpdateInputAccess string
 
 // Filter Defines a single condition for searching CRM objects, specifying the property to filter on, the operator to use (such as equals, greater than, or contains), and the value(s) to compare against.
@@ -7182,101 +7161,70 @@ type FlagsForAppResponse struct {
 
 // Folder defines model for Folder.
 type Folder struct {
-	// Archived Marks whether the folder is deleted or not.
+	// Archived A boolean indicating whether the folder is archived.
 	Archived bool `json:"archived"`
 
-	// ArchivedAt Timestamp of folder deletion.
+	// ArchivedAt The date and time when this folder was archived, in ISO 8601 format.
 	ArchivedAt *time.Time `json:"archivedAt,omitempty"`
 
-	// CreatedAt Timestamp of folder creation.
+	// CreatedAt The date and time when this folder was created, in ISO 8601 format.
 	CreatedAt time.Time `json:"createdAt"`
 
-	// Id ID of the folder.
+	// Id The unique identifier for this folder, represented as a string.
 	Id string `json:"id"`
 
-	// Name Name of the folder.
+	// Name The name of the folder, represented as a string.
 	Name *string `json:"name,omitempty"`
 
-	// ParentFolderId ID of the parent folder.
+	// ParentFolderId The unique identifier of the parent folder, represented as a string.
 	ParentFolderId *string `json:"parentFolderId,omitempty"`
 
-	// Path Path of the folder in the file manager.
+	// Path The path of the folder, represented as a string.
 	Path *string `json:"path,omitempty"`
 
-	// UpdatedAt Timestamp of the latest update to the folder.
+	// UpdatedAt The date and time when this folder was last updated, in ISO 8601 format.
 	UpdatedAt time.Time `json:"updatedAt"`
 }
 
-// FolderActionResponse defines model for FolderActionResponse.
-type FolderActionResponse struct {
-	// CompletedAt When the requested changes have been completed.
-	CompletedAt time.Time `json:"completedAt"`
-
-	// Errors Detailed errors resulting from the task.
-	Errors *[]StandardError `json:"errors,omitempty"`
-
-	// Links Link to check the status of the task.
-	Links *map[string]string `json:"links,omitempty"`
-
-	// NumErrors Number of errors resulting from the requested changes.
-	NumErrors *int32 `json:"numErrors,omitempty"`
-
-	// RequestedAt Timestamp representing when the task was requested.
-	RequestedAt *time.Time `json:"requestedAt,omitempty"`
-	Result      *Folder    `json:"result,omitempty"`
-
-	// StartedAt Timestamp representing when the task was started at.
-	StartedAt time.Time `json:"startedAt"`
-
-	// Status Current status of the task.
-	Status FolderActionResponseStatus `json:"status"`
-
-	// TaskId ID of the task.
-	TaskId string `json:"taskId"`
-}
-
-// FolderActionResponseStatus Current status of the task.
-type FolderActionResponseStatus string
-
 // FolderInput defines model for FolderInput.
 type FolderInput struct {
-	// Name Desired name for the folder.
+	// Name The name of the folder to be created. It is a required property and must be a string.
 	Name string `json:"name"`
 
-	// ParentFolderId FolderId of the parent of the created folder. If not specified, the folder will be created at the root level. parentFolderId and parentFolderPath cannot be set at the same time.
+	// ParentFolderId The ID of the parent folder under which the new folder will be created. It is an optional property and is represented as a string.
 	ParentFolderId *string `json:"parentFolderId,omitempty"`
 
-	// ParentPath Path of the parent of the created folder. If not specified the folder will be created at the root level. parentFolderPath and parentFolderId cannot be set at the same time.
+	// ParentPath The path of the parent folder where the new folder will be created. This is an optional property and is represented as a string.
 	ParentPath *string `json:"parentPath,omitempty"`
 }
 
 // FolderUpdateInput defines model for FolderUpdateInput.
 type FolderUpdateInput struct {
-	// Name New name. If specified the folder's name and fullPath will change. All children of the folder will be updated accordingly.
+	// Name The new name for the folder. It is a string value.
 	Name *string `json:"name,omitempty"`
 
-	// ParentFolderId New parent folderId. If changed, the folder and all it's children will be moved into the specified folder. parentFolderId and parentFolderPath cannot be specified at the same time.
+	// ParentFolderId The ID of the parent folder to which this folder will be moved. It is an integer in int64 format.
 	ParentFolderId *int64 `json:"parentFolderId,omitempty"`
 }
 
 // FolderUpdateInputWithId defines model for FolderUpdateInputWithId.
 type FolderUpdateInputWithId struct {
-	// Id The unique identifier of the folder to be updated.
+	// Id The unique identifier of the folder to be updated. It is a string value and is required.
 	Id string `json:"id"`
 
-	// Name New name. If specified the folder's name and fullPath will change. All children of the folder will be updated accordingly.
+	// Name The name of the folder to be updated. It is a string value.
 	Name *string `json:"name,omitempty"`
 
-	// ParentFolderId New parent folderId. If changed, the folder and all it's children will be moved into the specified folder. parentFolderId and parentFolderPath cannot be specified at the same time.
+	// ParentFolderId The ID of the parent folder where this folder is located. It is an integer in int64 format.
 	ParentFolderId *int64 `json:"parentFolderId,omitempty"`
 }
 
 // FolderUpdateTaskLocator defines model for FolderUpdateTaskLocator.
 type FolderUpdateTaskLocator struct {
-	// Id ID of the task
+	// Id A string representing the unique identifier for the folder update task.
 	Id string `json:"id"`
 
-	// Links Links for where to check information related to the task. The `status` link gives the URL for where to check the status of the task.
+	// Links An object containing additional properties, where each property is a string representing a URI related to the task.
 	Links *map[string]string `json:"links,omitempty"`
 }
 
@@ -7685,52 +7633,52 @@ type IdentificationTokenResponse struct {
 
 // ImportFromUrlInput defines model for ImportFromUrlInput.
 type ImportFromUrlInput struct {
-	// Access PUBLIC_INDEXABLE: File is publicly accessible by anyone who has the URL. Search engines can index the file. PUBLIC_NOT_INDEXABLE: File is publicly accessible by anyone who has the URL. Search engines *can't* index the file. PRIVATE: File is NOT publicly accessible. Requires a signed URL to see content. Search engines *can't* index the file.
+	// Access Specifies the access level of the file, with valid values including 'PUBLIC_INDEXABLE', 'PUBLIC_NOT_INDEXABLE', 'HIDDEN_INDEXABLE', 'HIDDEN_NOT_INDEXABLE', 'HIDDEN_PRIVATE', 'PRIVATE', 'HIDDEN_SENSITIVE', and 'SENSITIVE'.
 	Access ImportFromUrlInputAccess `json:"access"`
 
-	// DuplicateValidationScope ENTIRE_PORTAL: Look for a duplicate file in the entire account. EXACT_FOLDER: Look for a duplicate file in the provided folder.
+	// DuplicateValidationScope Specifies the scope for duplicate validation, with valid options 'ENTIRE_PORTAL' and 'EXACT_FOLDER'.
 	DuplicateValidationScope ImportFromUrlInputDuplicateValidationScope `json:"duplicateValidationScope"`
 
-	// DuplicateValidationStrategy NONE: Do not run any duplicate validation. REJECT: Reject the upload if a duplicate is found. RETURN_EXISTING: If a duplicate file is found, do not upload a new file and return the found duplicate instead.
+	// DuplicateValidationStrategy Defines the strategy for handling duplicate files, with options 'NONE', 'REJECT', and 'RETURN_EXISTING'.
 	DuplicateValidationStrategy ImportFromUrlInputDuplicateValidationStrategy `json:"duplicateValidationStrategy"`
 
-	// ExpiresAt Specifies the date and time when the file will expire.
+	// ExpiresAt The date and time when the file will expire, in ISO 8601 format.
 	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
 
-	// FolderId One of folderId or folderPath is required. Destination folderId for the uploaded file.
+	// FolderId The ID of the folder where the file will be stored.
 	FolderId *string `json:"folderId,omitempty"`
 
-	// FolderPath One of folderPath or folderId is required. Destination folder path for the uploaded file. If the folder path does not exist, there will be an attempt to create the folder path.
+	// FolderPath The path of the folder where the file will be stored.
 	FolderPath *string `json:"folderPath,omitempty"`
 
-	// Name Name to give the resulting file in the file manager.
+	// Name The name of the file to be imported.
 	Name *string `json:"name,omitempty"`
 
-	// Overwrite If true, will overwrite existing file if one with the same name and extension exists in the given folder. The overwritten file will be deleted and the uploaded file will take its place with a new ID. If unset or set as false, the new file's name will be updated to prevent colliding with existing file if one exists with the same path, name, and extension
+	// Overwrite A boolean indicating whether to overwrite an existing file with the same name.
 	Overwrite bool `json:"overwrite"`
 
-	// Ttl Time to live. If specified the file will be deleted after the given time frame. If left unset, the file will exist indefinitely
+	// Ttl A string representing the time-to-live for the file.
 	Ttl *string `json:"ttl,omitempty"`
 
-	// Url URL to download the new file from.
+	// Url The URL from which the file will be imported.
 	Url *string `json:"url,omitempty"`
 }
 
-// ImportFromUrlInputAccess PUBLIC_INDEXABLE: File is publicly accessible by anyone who has the URL. Search engines can index the file. PUBLIC_NOT_INDEXABLE: File is publicly accessible by anyone who has the URL. Search engines *can't* index the file. PRIVATE: File is NOT publicly accessible. Requires a signed URL to see content. Search engines *can't* index the file.
+// ImportFromUrlInputAccess Specifies the access level of the file, with valid values including 'PUBLIC_INDEXABLE', 'PUBLIC_NOT_INDEXABLE', 'HIDDEN_INDEXABLE', 'HIDDEN_NOT_INDEXABLE', 'HIDDEN_PRIVATE', 'PRIVATE', 'HIDDEN_SENSITIVE', and 'SENSITIVE'.
 type ImportFromUrlInputAccess string
 
-// ImportFromUrlInputDuplicateValidationScope ENTIRE_PORTAL: Look for a duplicate file in the entire account. EXACT_FOLDER: Look for a duplicate file in the provided folder.
+// ImportFromUrlInputDuplicateValidationScope Specifies the scope for duplicate validation, with valid options 'ENTIRE_PORTAL' and 'EXACT_FOLDER'.
 type ImportFromUrlInputDuplicateValidationScope string
 
-// ImportFromUrlInputDuplicateValidationStrategy NONE: Do not run any duplicate validation. REJECT: Reject the upload if a duplicate is found. RETURN_EXISTING: If a duplicate file is found, do not upload a new file and return the found duplicate instead.
+// ImportFromUrlInputDuplicateValidationStrategy Defines the strategy for handling duplicate files, with options 'NONE', 'REJECT', and 'RETURN_EXISTING'.
 type ImportFromUrlInputDuplicateValidationStrategy string
 
 // ImportFromUrlTaskLocator defines model for ImportFromUrlTaskLocator.
 type ImportFromUrlTaskLocator struct {
-	// Id ID of the task
+	// Id The unique identifier for the import task. It is a string that helps in tracking the status of the task.
 	Id string `json:"id"`
 
-	// Links Links for where to check information related to the task. The `status` link gives the URL for where to check the status of the task.
+	// Links An object containing key-value pairs where each key is a link name and each value is a string representing a URI. These links provide additional information or actions related to the import task.
 	Links *map[string]string `json:"links,omitempty"`
 }
 
@@ -16619,28 +16567,28 @@ type SignedAccessToken struct {
 
 // SignedUrl defines model for SignedUrl.
 type SignedUrl struct {
-	// ExpiresAt Timestamp of when the URL will no longer grant access to the file.
+	// ExpiresAt The date and time when the URL will expire, in ISO 8601 format.
 	ExpiresAt time.Time `json:"expiresAt"`
 
-	// Extension Extension of the requested file.
+	// Extension The file extension as a string, indicating the file type.
 	Extension *string `json:"extension,omitempty"`
 
-	// Height For image and video files. The height of the file.
+	// Height The height of the file in pixels, represented as an integer.
 	Height *int32 `json:"height,omitempty"`
 
-	// Name Name of the requested file.
+	// Name The name of the file as a string.
 	Name *string `json:"name,omitempty"`
 
-	// Size Size in bytes of the requested file.
+	// Size The size of the file in bytes, represented as an integer.
 	Size *int64 `json:"size,omitempty"`
 
-	// Type Type of the file. Can be IMG, DOCUMENT, AUDIO, MOVIE, or OTHER.
+	// Type The MIME type of the file as a string.
 	Type *string `json:"type,omitempty"`
 
-	// Url Signed URL with access to the specified file. Anyone with this URL will be able to access the file until it expires.
+	// Url The URL string that provides access to the file.
 	Url string `json:"url"`
 
-	// Width For image and video files. The width of the file.
+	// Width The width of the file in pixels, represented as an integer.
 	Width *int32 `json:"width,omitempty"`
 }
 
@@ -20003,6 +19951,57 @@ type Postcrmobjects202603contactsbatchreadReadParams struct {
 
 // Getcrmobjects202603contactsContactIdGetByIdParams defines parameters for Getcrmobjects202603contactsContactIdGetById.
 type Getcrmobjects202603contactsContactIdGetByIdParams struct {
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+
+	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
+	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
+
+	// IdProperty The name of a property whose values are unique for this object type
+	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
+
+	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
+
+	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
+}
+
+// Patchcrmobjects202603contactsContactIdUpdateParams defines parameters for Patchcrmobjects202603contactsContactIdUpdate.
+type Patchcrmobjects202603contactsContactIdUpdateParams struct {
+	// IdProperty The name of a property whose values are unique for this object type
+	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
+}
+
+// Getcrmobjects202603contractsParams defines parameters for Getcrmobjects202603contracts.
+type Getcrmobjects202603contractsParams struct {
+	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+
+	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
+	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
+
+	// Limit The maximum number of results to display per page.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
+
+	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored. Usage of this parameter will reduce the maximum number of objects that can be read by a single request.
+	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
+}
+
+// Postcrmobjects202603contractsbatchreadReadParams defines parameters for Postcrmobjects202603contractsbatchreadRead.
+type Postcrmobjects202603contractsbatchreadReadParams struct {
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+}
+
+// Getcrmobjects202603contractsContractIdParams defines parameters for Getcrmobjects202603contractsContractId.
+type Getcrmobjects202603contractsContractIdParams struct {
 	// Archived Whether to return only results that have been archived.
 	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
 

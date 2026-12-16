@@ -9,23 +9,6 @@ import (
 	"net/http"
 )
 
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r Postcrmobjects202603ordersbatchreadResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type Postcrmobjects202603ordersbatchupdateResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *BatchResponseSimplePublicObject
-	// JSON207 the response for an HTTP 207 `application/json` response
-	JSON207 *BatchResponseSimplePublicObjectWithErrors
-}
-
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r Postcrmobjects202603ordersbatchupdateResponse) GetJSON200() *BatchResponseSimplePublicObject {
 	return r.JSON200
@@ -8873,47 +8856,6 @@ func (r Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyResponse) St
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *FolderActionResponse
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse) GetJSON200() *FolderActionResponse {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -20008,4 +19950,64 @@ func (c *ClientWithResponses) Postcmspages202603landingPagesCreateWithBodyWithRe
 		return nil, err
 	}
 	return ParsePostcmspages202603landingPagesCreateResponse(rsp)
+}
+
+// Postcmspages202603landingPagesCreateWithResponse Create a landing page
+//
+// Create a new landing page.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /cms/pages/2026-03/landing-pages (the `Postcmspages202603landingPagesCreate` operationId).
+func (c *ClientWithResponses) Postcmspages202603landingPagesCreateWithResponse(ctx context.Context, body Postcmspages202603landingPagesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesCreateResponse, error) {
+	rsp, err := c.Postcmspages202603landingPagesCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostcmspages202603landingPagesCreateResponse(rsp)
+}
+
+// Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariationWithBodyWithResponse Create a new A/B test variation
+//
+// Create a new A/B test variation based on the information provided in the request body.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /cms/pages/2026-03/landing-pages/ab-test/create-variation (the `Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariation` operationId).
+func (c *ClientWithResponses) Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariationResponse, error) {
+	rsp, err := c.Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariationWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostcmspages202603landingPagesabTestcreateVariationCreateABTestVariationResponse(rsp)
+}
+
+// Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariationWithResponse Create a new A/B test variation
+//
+// Create a new A/B test variation based on the information provided in the request body.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /cms/pages/2026-03/landing-pages/ab-test/create-variation (the `Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariation` operationId).
+func (c *ClientWithResponses) Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariationWithResponse(ctx context.Context, body Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariationJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariationResponse, error) {
+	rsp, err := c.Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariation(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostcmspages202603landingPagesabTestcreateVariationCreateABTestVariationResponse(rsp)
+}
+
+// Postcmspages202603landingPagesabTestendEndActiveABTestWithBodyWithResponse End an active A/B test
+//
+// End an active A/B test and designate a winner.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /cms/pages/2026-03/landing-pages/ab-test/end (the `Postcmspages202603landingPagesabTestendEndActiveABTest` operationId).
+func (c *ClientWithResponses) Postcmspages202603landingPagesabTestendEndActiveABTestWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesabTestendEndActiveABTestResponse, error) {
+	rsp, err := c.Postcmspages202603landingPagesabTestendEndActiveABTestWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostcmspages202603landingPagesabTestendEndActiveABTestResponse(rsp)
 }

@@ -14,66 +14,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// Postcmspages202603landingPagesCreateWithResponse Create a landing page
-//
-// Create a new landing page.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages (the `Postcmspages202603landingPagesCreate` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesCreateWithResponse(ctx context.Context, body Postcmspages202603landingPagesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesCreateResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesCreate(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesCreateResponse(rsp)
-}
-
-// Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariationWithBodyWithResponse Create a new A/B test variation
-//
-// Create a new A/B test variation based on the information provided in the request body.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/ab-test/create-variation (the `Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariation` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariationResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariationWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesabTestcreateVariationCreateABTestVariationResponse(rsp)
-}
-
-// Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariationWithResponse Create a new A/B test variation
-//
-// Create a new A/B test variation based on the information provided in the request body.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/ab-test/create-variation (the `Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariation` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariationWithResponse(ctx context.Context, body Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariationJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariationResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesabTestcreateVariationCreateABTestVariation(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesabTestcreateVariationCreateABTestVariationResponse(rsp)
-}
-
-// Postcmspages202603landingPagesabTestendEndActiveABTestWithBodyWithResponse End an active A/B test
-//
-// End an active A/B test and designate a winner.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/ab-test/end (the `Postcmspages202603landingPagesabTestendEndActiveABTest` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesabTestendEndActiveABTestWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesabTestendEndActiveABTestResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesabTestendEndActiveABTestWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesabTestendEndActiveABTestResponse(rsp)
-}
-
 // Postcmspages202603landingPagesabTestendEndActiveABTestWithResponse End an active A/B test
 //
 // End an active A/B test and designate a winner.
@@ -14982,9 +14922,9 @@ func (c *ClientWithResponses) PutfeatureFlags202603AppIdflagsFlagNameportalsPort
 	return ParsePutfeatureFlags202603AppIdflagsFlagNameportalsPortalIdResponse(rsp)
 }
 
-// Postfiles202603filesUploadWithBodyWithResponse Upload file
+// Postfiles202603filesUploadWithBodyWithResponse Create File
 //
-// Upload a single file with content specified in request body.
+// Upload a new file to the HubSpot file manager. This endpoint allows you to specify the file, its name, and the folder where it should be stored. It supports additional options like character set hints and custom options for file handling.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -14997,9 +14937,9 @@ func (c *ClientWithResponses) Postfiles202603filesUploadWithBodyWithResponse(ctx
 	return ParsePostfiles202603filesUploadResponse(rsp)
 }
 
-// Postfiles202603filesimportFromUrlasyncImportFromUrlWithBodyWithResponse Import file from URL
+// Postfiles202603filesimportFromUrlasyncImportFromUrlWithBodyWithResponse Import file
 //
-// Asynchronously imports the file at the given URL into the file manager.
+// Import a file asynchronously from a specified URL into the HubSpot file manager. This endpoint is useful for adding files from external sources without manually uploading them. The operation is processed asynchronously, and a task locator is returned to check the status of the import.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -15012,9 +14952,9 @@ func (c *ClientWithResponses) Postfiles202603filesimportFromUrlasyncImportFromUr
 	return ParsePostfiles202603filesimportFromUrlasyncImportFromUrlResponse(rsp)
 }
 
-// Postfiles202603filesimportFromUrlasyncImportFromUrlWithResponse Import file from URL
+// Postfiles202603filesimportFromUrlasyncImportFromUrlWithResponse Import file
 //
-// Asynchronously imports the file at the given URL into the file manager.
+// Import a file asynchronously from a specified URL into the HubSpot file manager. This endpoint is useful for adding files from external sources without manually uploading them. The operation is processed asynchronously, and a task locator is returned to check the status of the import.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -15027,9 +14967,9 @@ func (c *ClientWithResponses) Postfiles202603filesimportFromUrlasyncImportFromUr
 	return ParsePostfiles202603filesimportFromUrlasyncImportFromUrlResponse(rsp)
 }
 
-// Getfiles202603filesimportFromUrlasynctasksTaskIdstatusCheckImportWithResponse Check import status
+// Getfiles202603filesimportFromUrlasynctasksTaskIdstatusCheckImportWithResponse Retrieve status
 //
-// Check the status of requested import.
+// Retrieve the status of an asynchronous file import task by its task ID. This endpoint is useful for checking the progress or completion of a file import operation initiated from a URL.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -15044,7 +14984,7 @@ func (c *ClientWithResponses) Getfiles202603filesimportFromUrlasynctasksTaskIdst
 
 // Getfiles202603filessearchDoSearchWithResponse Search files
 //
-// Search through files in the file manager. Does not display hidden or archived files.
+// Search for files in the HubSpot File Manager using various filters and criteria. This endpoint allows you to retrieve files based on properties such as creation date, size, type, and more. It supports pagination and sorting to help manage large sets of results efficiently.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -15057,9 +14997,9 @@ func (c *ClientWithResponses) Getfiles202603filessearchDoSearchWithResponse(ctx 
 	return ParseGetfiles202603filessearchDoSearchResponse(rsp)
 }
 
-// Getfiles202603filesstatPathGetMetadataWithResponse Retrieve file by path
+// Getfiles202603filesstatPathGetMetadataWithResponse Retrieve file stats
 //
-// Retrieve a file by its path.
+// Retrieve detailed statistics for a specific file or folder in your HubSpot account. This endpoint provides information about the file or folder located at the specified path, including any properties you choose to include in the response. It is useful for obtaining metadata and other relevant details about files and folders stored in your account.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -15072,9 +15012,9 @@ func (c *ClientWithResponses) Getfiles202603filesstatPathGetMetadataWithResponse
 	return ParseGetfiles202603filesstatPathGetMetadataResponse(rsp)
 }
 
-// Deletefiles202603filesFileIdArchiveWithResponse Delete file by ID
+// Deletefiles202603filesFileIdArchiveWithResponse Delete file
 //
-// Delete a file by ID.
+// Delete a specific file from your HubSpot account using its unique identifier. This operation will permanently remove the file and cannot be undone. Ensure that the file is no longer needed before proceeding with this action.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -15087,9 +15027,9 @@ func (c *ClientWithResponses) Deletefiles202603filesFileIdArchiveWithResponse(ct
 	return ParseDeletefiles202603filesFileIdArchiveResponse(rsp)
 }
 
-// Getfiles202603filesFileIdGetByIdWithResponse Retrieve file by ID
+// Getfiles202603filesFileIdGetByIdWithResponse Retrieve file
 //
-// Retrieve a file by its ID.
+// Retrieve details of a specific file in your HubSpot account using its unique file ID. This endpoint allows you to access file metadata and other properties. It is useful for obtaining information about a file stored in the HubSpot file manager.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -15102,9 +15042,9 @@ func (c *ClientWithResponses) Getfiles202603filesFileIdGetByIdWithResponse(ctx c
 	return ParseGetfiles202603filesFileIdGetByIdResponse(rsp)
 }
 
-// Patchfiles202603filesFileIdUpdatePropertiesWithBodyWithResponse Update file properties
+// Patchfiles202603filesFileIdUpdatePropertiesWithBodyWithResponse Update file
 //
-// Update properties of file by ID.
+// Update the details of an existing file in your HubSpot account using its unique identifier. This operation allows you to modify file attributes such as name, parent folder, usability in content, access permissions, and expiration settings. Ensure that you provide the necessary file ID to apply the updates correctly.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -15117,9 +15057,9 @@ func (c *ClientWithResponses) Patchfiles202603filesFileIdUpdatePropertiesWithBod
 	return ParsePatchfiles202603filesFileIdUpdatePropertiesResponse(rsp)
 }
 
-// Patchfiles202603filesFileIdUpdatePropertiesWithResponse Update file properties
+// Patchfiles202603filesFileIdUpdatePropertiesWithResponse Update file
 //
-// Update properties of file by ID.
+// Update the details of an existing file in your HubSpot account using its unique identifier. This operation allows you to modify file attributes such as name, parent folder, usability in content, access permissions, and expiration settings. Ensure that you provide the necessary file ID to apply the updates correctly.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -15132,9 +15072,9 @@ func (c *ClientWithResponses) Patchfiles202603filesFileIdUpdatePropertiesWithRes
 	return ParsePatchfiles202603filesFileIdUpdatePropertiesResponse(rsp)
 }
 
-// Putfiles202603filesFileIdReplaceWithBodyWithResponse Replace file
+// Putfiles202603filesFileIdReplaceWithBodyWithResponse Update file
 //
-// Replace existing file data with new file data. Can be used to change image content without having to upload a new file and update all references.
+// Update an existing file in your HubSpot account using the specified file ID. This endpoint allows you to modify the file's content and properties such as charset and options. It is useful for managing and maintaining up-to-date file information within your account.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -15147,9 +15087,9 @@ func (c *ClientWithResponses) Putfiles202603filesFileIdReplaceWithBodyWithRespon
 	return ParsePutfiles202603filesFileIdReplaceResponse(rsp)
 }
 
-// Deletefiles202603filesFileIdgdprDeleteDeleteWithResponse GDPR-delete file
+// Deletefiles202603filesFileIdgdprDeleteDeleteWithResponse Delete file
 //
-// Delete a file in accordance with GDPR regulations.
+// Permanently delete a file from the HubSpot file manager in compliance with GDPR regulations. This operation ensures that the specified file is completely removed and cannot be recovered. Use this endpoint when you need to ensure data privacy and compliance by removing files that are no longer needed or should not be retained.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -15162,9 +15102,9 @@ func (c *ClientWithResponses) Deletefiles202603filesFileIdgdprDeleteDeleteWithRe
 	return ParseDeletefiles202603filesFileIdgdprDeleteDeleteResponse(rsp)
 }
 
-// Getfiles202603filesFileIdsignedUrlGetSignedUrlWithResponse Get signed URL to access private file
+// Getfiles202603filesFileIdsignedUrlGetSignedUrlWithResponse Retrieve signed URL
 //
-// Generates signed URL that allows temporary access to a private file.
+// Retrieve a signed URL for a specific file in your HubSpot account. This endpoint allows you to specify the size of the file, the expiration time for the URL, and whether the image should be upscaled. It is useful for securely sharing files with controlled access.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -15179,7 +15119,7 @@ func (c *ClientWithResponses) Getfiles202603filesFileIdsignedUrlGetSignedUrlWith
 
 // Postfiles202603foldersCreateWithBodyWithResponse Create folder
 //
-// Creates a folder.
+// Create a new folder in the HubSpot file manager. This endpoint allows you to organize files by creating folders with specified names and optional parent folder IDs. It is useful for managing and structuring files within your HubSpot account.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -15194,7 +15134,7 @@ func (c *ClientWithResponses) Postfiles202603foldersCreateWithBodyWithResponse(c
 
 // Postfiles202603foldersCreateWithResponse Create folder
 //
-// Creates a folder.
+// Create a new folder in the HubSpot file manager. This endpoint allows you to organize files by creating folders with specified names and optional parent folder IDs. It is useful for managing and structuring files within your HubSpot account.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -15209,7 +15149,7 @@ func (c *ClientWithResponses) Postfiles202603foldersCreateWithResponse(ctx conte
 
 // Getfiles202603folderssearchDoSearchWithResponse Search folders
 //
-// Search for folders. Does not contain hidden or archived folders.
+// Search for folders within the HubSpot file manager. This endpoint allows you to filter and sort folders based on various criteria such as creation date, update date, and folder properties. It supports pagination and sorting to help you efficiently navigate through large sets of folder data.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -15222,9 +15162,9 @@ func (c *ClientWithResponses) Getfiles202603folderssearchDoSearchWithResponse(ct
 	return ParseGetfiles202603folderssearchDoSearchResponse(rsp)
 }
 
-// Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWithBodyWithResponse Update folder properties
+// Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWithBodyWithResponse Update folders
 //
-// Update properties of folder by given ID. This action happens asynchronously and will update all of the folder's children as well.
+// Initiate an asynchronous update of folders in your HubSpot account. This endpoint allows you to modify folder details such as name and parent folder ID. The operation is processed asynchronously, and you can check the status of the update task using the task ID returned in the response.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -15237,9 +15177,9 @@ func (c *ClientWithResponses) Postfiles202603foldersupdateasyncUpdatePropertiesR
 	return ParsePostfiles202603foldersupdateasyncUpdatePropertiesRecursivelyResponse(rsp)
 }
 
-// Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWithResponse Update folder properties
+// Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWithResponse Update folders
 //
-// Update properties of folder by given ID. This action happens asynchronously and will update all of the folder's children as well.
+// Initiate an asynchronous update of folders in your HubSpot account. This endpoint allows you to modify folder details such as name and parent folder ID. The operation is processed asynchronously, and you can check the status of the update task using the task ID returned in the response.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -15252,24 +15192,9 @@ func (c *ClientWithResponses) Postfiles202603foldersupdateasyncUpdatePropertiesR
 	return ParsePostfiles202603foldersupdateasyncUpdatePropertiesRecursivelyResponse(rsp)
 }
 
-// Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusWithResponse Check folder update status
+// Deletefiles202603foldersFolderIdArchiveWithResponse Delete folder
 //
-// Check status of folder update. Folder updates happen asynchronously.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /files/2026-03/folders/update/async/tasks/{taskId}/status (the `Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus` operationId).
-func (c *ClientWithResponses) Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusWithResponse(ctx context.Context, taskId string, reqEditors ...RequestEditorFn) (*Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse, error) {
-	rsp, err := c.Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus(ctx, taskId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse(rsp)
-}
-
-// Deletefiles202603foldersFolderIdArchiveWithResponse Delete folder by ID
-//
-// Delete folder by ID.
+// Delete a folder in your HubSpot account using the specified folder ID. This operation will permanently remove the folder and its contents from the file manager. Ensure that the folder is no longer needed before deletion, as this action cannot be undone.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -15282,9 +15207,9 @@ func (c *ClientWithResponses) Deletefiles202603foldersFolderIdArchiveWithRespons
 	return ParseDeletefiles202603foldersFolderIdArchiveResponse(rsp)
 }
 
-// Getfiles202603foldersFolderIdGetByIdWithResponse Retrieve folder by ID
+// Getfiles202603foldersFolderIdGetByIdWithResponse Retrieve folder
 //
-// Retrieve a folder by its ID.
+// Retrieve details of a specific folder in the file manager using its unique folder ID. This endpoint allows you to access folder properties and metadata, which can be useful for managing and organizing your file storage structure.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -15297,9 +15222,9 @@ func (c *ClientWithResponses) Getfiles202603foldersFolderIdGetByIdWithResponse(c
 	return ParseGetfiles202603foldersFolderIdGetByIdResponse(rsp)
 }
 
-// Patchfiles202603foldersFolderIdUpdatePropertiesWithBodyWithResponse Update folder properties by folder ID
+// Patchfiles202603foldersFolderIdUpdatePropertiesWithBodyWithResponse Update folder
 //
-// Update a folder's properties, identified by folder ID.
+// Update the details of a specific folder in your HubSpot account using its unique folder ID. This endpoint allows you to modify folder properties such as the name and parent folder ID. It is useful for organizing and managing your file structure effectively.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -15312,9 +15237,9 @@ func (c *ClientWithResponses) Patchfiles202603foldersFolderIdUpdatePropertiesWit
 	return ParsePatchfiles202603foldersFolderIdUpdatePropertiesResponse(rsp)
 }
 
-// Patchfiles202603foldersFolderIdUpdatePropertiesWithResponse Update folder properties by folder ID
+// Patchfiles202603foldersFolderIdUpdatePropertiesWithResponse Update folder
 //
-// Update a folder's properties, identified by folder ID.
+// Update the details of a specific folder in your HubSpot account using its unique folder ID. This endpoint allows you to modify folder properties such as the name and parent folder ID. It is useful for organizing and managing your file structure effectively.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -15327,9 +15252,9 @@ func (c *ClientWithResponses) Patchfiles202603foldersFolderIdUpdatePropertiesWit
 	return ParsePatchfiles202603foldersFolderIdUpdatePropertiesResponse(rsp)
 }
 
-// Deletefiles202603foldersFolderPathArchiveByPathWithResponse Delete folder by path
+// Deletefiles202603foldersFolderPathArchiveByPathWithResponse Delete folder
 //
-// Delete a folder, identified by its path.
+// Delete a folder in your HubSpot account using its path. This operation will permanently remove the folder and its contents, if any, from the file manager. Ensure you have the necessary permissions to perform this action.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -15342,9 +15267,9 @@ func (c *ClientWithResponses) Deletefiles202603foldersFolderPathArchiveByPathWit
 	return ParseDeletefiles202603foldersFolderPathArchiveByPathResponse(rsp)
 }
 
-// Getfiles202603foldersFolderPathGetByPathWithResponse Retrieve folder by path
+// Getfiles202603foldersFolderPathGetByPathWithResponse Retrieve folder
 //
-// Retrieve a folder, identified by its path.
+// Retrieve details of a specific folder in your HubSpot account using its path. This endpoint allows you to access folder information, which can be useful for organizing and managing files within your account.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20028,6 +19953,74 @@ func ParseGetautomationactions202603AppIdDefinitionIdfunctionsFunctionTypeFuncti
 		}
 		response.JSON200 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParsePutautomationactions202603AppIdDefinitionIdfunctionsFunctionTypeFunctionIdCreateOrReplaceResponse parses an HTTP response from a Putautomationactions202603AppIdDefinitionIdfunctionsFunctionTypeFunctionIdCreateOrReplaceWithResponse call
+func ParsePutautomationactions202603AppIdDefinitionIdfunctionsFunctionTypeFunctionIdCreateOrReplaceResponse(rsp *http.Response) (*Putautomationactions202603AppIdDefinitionIdfunctionsFunctionTypeFunctionIdCreateOrReplaceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Putautomationactions202603AppIdDefinitionIdfunctionsFunctionTypeFunctionIdCreateOrReplaceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicActionFunctionIdentifier
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse parses an HTTP response from a Getautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectWithResponse call
+func ParseGetautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse(rsp *http.Response) (*Getautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicActionDefinitionRequiresObjectResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse parses an HTTP response from a Postautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectWithResponse call
+func ParsePostautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse(rsp *http.Response) (*Postautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
 	}
 
 	return response, nil

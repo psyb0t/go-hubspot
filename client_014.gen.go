@@ -12,74 +12,6 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
-// ParsePutautomationactions202603AppIdDefinitionIdfunctionsFunctionTypeFunctionIdCreateOrReplaceResponse parses an HTTP response from a Putautomationactions202603AppIdDefinitionIdfunctionsFunctionTypeFunctionIdCreateOrReplaceWithResponse call
-func ParsePutautomationactions202603AppIdDefinitionIdfunctionsFunctionTypeFunctionIdCreateOrReplaceResponse(rsp *http.Response) (*Putautomationactions202603AppIdDefinitionIdfunctionsFunctionTypeFunctionIdCreateOrReplaceResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Putautomationactions202603AppIdDefinitionIdfunctionsFunctionTypeFunctionIdCreateOrReplaceResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest PublicActionFunctionIdentifier
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse parses an HTTP response from a Getautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectWithResponse call
-func ParseGetautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse(rsp *http.Response) (*Getautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Getautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest PublicActionDefinitionRequiresObjectResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePostautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse parses an HTTP response from a Postautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectWithResponse call
-func ParsePostautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse(rsp *http.Response) (*Postautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Postautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
 // ParseGetautomationactions202603AppIdDefinitionIdrevisionsGetPageResponse parses an HTTP response from a Getautomationactions202603AppIdDefinitionIdrevisionsGetPageWithResponse call
 func ParseGetautomationactions202603AppIdDefinitionIdrevisionsGetPageResponse(rsp *http.Response) (*Getautomationactions202603AppIdDefinitionIdrevisionsGetPageResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -19943,32 +19875,6 @@ func ParsePostfiles202603foldersupdateasyncUpdatePropertiesRecursivelyResponse(r
 	return response, nil
 }
 
-// ParseGetfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse parses an HTTP response from a Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusWithResponse call
-func ParseGetfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse(rsp *http.Response) (*Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest FolderActionResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseDeletefiles202603foldersFolderIdArchiveResponse parses an HTTP response from a Deletefiles202603foldersFolderIdArchiveWithResponse call
 func ParseDeletefiles202603foldersFolderIdArchiveResponse(rsp *http.Response) (*Deletefiles202603foldersFolderIdArchiveResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -20032,6 +19938,96 @@ func ParsePatchfiles202603foldersFolderIdUpdatePropertiesResponse(rsp *http.Resp
 		}
 		response.JSON200 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseDeletefiles202603foldersFolderPathArchiveByPathResponse parses an HTTP response from a Deletefiles202603foldersFolderPathArchiveByPathWithResponse call
+func ParseDeletefiles202603foldersFolderPathArchiveByPathResponse(rsp *http.Response) (*Deletefiles202603foldersFolderPathArchiveByPathResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Deletefiles202603foldersFolderPathArchiveByPathResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetfiles202603foldersFolderPathGetByPathResponse parses an HTTP response from a Getfiles202603foldersFolderPathGetByPathWithResponse call
+func ParseGetfiles202603foldersFolderPathGetByPathResponse(rsp *http.Response) (*Getfiles202603foldersFolderPathGetByPathResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getfiles202603foldersFolderPathGetByPathResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Folder
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostintegratorstimeline202603eventsCreateResponse parses an HTTP response from a Postintegratorstimeline202603eventsCreateWithResponse call
+func ParsePostintegratorstimeline202603eventsCreateResponse(rsp *http.Response) (*Postintegratorstimeline202603eventsCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postintegratorstimeline202603eventsCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AppEventOccurrence
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	}
+
+	switch {
+	case rsp.StatusCode == 201:
+		var headers Postintegratorstimeline202603eventsCreateResponse201Headers
+		if values := rsp.Header.Values("Location"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Location", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.Location = &value
+		}
+		response.Headers201 = &headers
 	}
 
 	return response, nil

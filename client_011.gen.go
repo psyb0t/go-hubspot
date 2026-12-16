@@ -7,21 +7,6 @@ import (
 	"net/http"
 )
 
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r Postcmsblogs202603postsObjectIddraftresetResetDraftResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type Getcmsblogs202603postsObjectIdrevisionsGetPreviousVersionsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *CollectionResponseWithTotalBlogPostVersion
-}
-
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r Getcmsblogs202603postsObjectIdrevisionsGetPreviousVersionsResponse) GetJSON200() *CollectionResponseWithTotalBlogPostVersion {
 	return r.JSON200
@@ -20007,4 +19992,21 @@ func (r Postcrmobjects202603ordersbatchreadResponse) StatusCode() int {
 		return r.HTTPResponse.StatusCode
 	}
 	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Postcrmobjects202603ordersbatchreadResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Postcrmobjects202603ordersbatchupdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BatchResponseSimplePublicObject
+	// JSON207 the response for an HTTP 207 `application/json` response
+	JSON207 *BatchResponseSimplePublicObjectWithErrors
 }

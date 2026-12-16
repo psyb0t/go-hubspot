@@ -15,57 +15,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// Patchcrmobjects202603contactsContactIdUpdateParams defines parameters for Patchcrmobjects202603contactsContactIdUpdate.
-type Patchcrmobjects202603contactsContactIdUpdateParams struct {
-	// IdProperty The name of a property whose values are unique for this object type
-	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
-}
-
-// Getcrmobjects202603contractsParams defines parameters for Getcrmobjects202603contracts.
-type Getcrmobjects202603contractsParams struct {
-	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
-	After *string `form:"after,omitempty" json:"after,omitempty"`
-
-	// Archived Whether to return only results that have been archived.
-	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-
-	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
-	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
-
-	// Limit The maximum number of results to display per page.
-	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
-
-	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
-	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
-
-	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored. Usage of this parameter will reduce the maximum number of objects that can be read by a single request.
-	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
-}
-
-// Postcrmobjects202603contractsbatchreadReadParams defines parameters for Postcrmobjects202603contractsbatchreadRead.
-type Postcrmobjects202603contractsbatchreadReadParams struct {
-	// Archived Whether to return only results that have been archived.
-	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-}
-
-// Getcrmobjects202603contractsContractIdParams defines parameters for Getcrmobjects202603contractsContractId.
-type Getcrmobjects202603contractsContractIdParams struct {
-	// Archived Whether to return only results that have been archived.
-	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-
-	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
-	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
-
-	// IdProperty The name of a property whose values are unique for this object type
-	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
-
-	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
-	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
-
-	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored.
-	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
-}
-
 // Getcrmobjects202603discountsParams defines parameters for Getcrmobjects202603discounts.
 type Getcrmobjects202603discountsParams struct {
 	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
@@ -1445,54 +1394,124 @@ type Postfiles202603filesUploadMultipartBody struct {
 
 // Getfiles202603filessearchDoSearchParams defines parameters for Getfiles202603filessearchDoSearch.
 type Getfiles202603filessearchDoSearchParams struct {
-	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
-	After                 *string    `form:"after,omitempty" json:"after,omitempty"`
-	AllowsAnonymousAccess *bool      `form:"allowsAnonymousAccess,omitempty" json:"allowsAnonymousAccess,omitempty"`
-	Before                *string    `form:"before,omitempty" json:"before,omitempty"`
-	CreatedAt             *time.Time `form:"createdAt,omitempty" json:"createdAt,omitempty"`
-	CreatedAtGte          *time.Time `form:"createdAtGte,omitempty" json:"createdAtGte,omitempty"`
-	CreatedAtLte          *time.Time `form:"createdAtLte,omitempty" json:"createdAtLte,omitempty"`
-	Encoding              *string    `form:"encoding,omitempty" json:"encoding,omitempty"`
-	ExpiresAt             *time.Time `form:"expiresAt,omitempty" json:"expiresAt,omitempty"`
-	ExpiresAtGte          *time.Time `form:"expiresAtGte,omitempty" json:"expiresAtGte,omitempty"`
-	ExpiresAtLte          *time.Time `form:"expiresAtLte,omitempty" json:"expiresAtLte,omitempty"`
-	Extension             *string    `form:"extension,omitempty" json:"extension,omitempty"`
-	FileMd5               *string    `form:"fileMd5,omitempty" json:"fileMd5,omitempty"`
-	Height                *int32     `form:"height,omitempty" json:"height,omitempty"`
-	HeightGte             *int32     `form:"heightGte,omitempty" json:"heightGte,omitempty"`
-	HeightLte             *int32     `form:"heightLte,omitempty" json:"heightLte,omitempty"`
-	IdGte                 *int64     `form:"idGte,omitempty" json:"idGte,omitempty"`
-	IdLte                 *int64     `form:"idLte,omitempty" json:"idLte,omitempty"`
-	Ids                   *[]int64   `form:"ids,omitempty" json:"ids,omitempty"`
-	IsUsableInContent     *bool      `form:"isUsableInContent,omitempty" json:"isUsableInContent,omitempty"`
+	// After A cursor token for pagination. Use the value from the previous response's paging.next.after field.
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+
+	// AllowsAnonymousAccess Filter files based on whether they allow anonymous access.
+	AllowsAnonymousAccess *bool `form:"allowsAnonymousAccess,omitempty" json:"allowsAnonymousAccess,omitempty"`
+
+	// Before A cursor token to retrieve the previous page of results.
+	Before *string `form:"before,omitempty" json:"before,omitempty"`
+
+	// CreatedAt Filter files created at this date and time.
+	CreatedAt *time.Time `form:"createdAt,omitempty" json:"createdAt,omitempty"`
+
+	// CreatedAtGte Filter files created on or after this date and time.
+	CreatedAtGte *time.Time `form:"createdAtGte,omitempty" json:"createdAtGte,omitempty"`
+
+	// CreatedAtLte Filter files created on or before this date and time.
+	CreatedAtLte *time.Time `form:"createdAtLte,omitempty" json:"createdAtLte,omitempty"`
+
+	// Encoding Filter files by encoding type.
+	Encoding *string `form:"encoding,omitempty" json:"encoding,omitempty"`
+
+	// ExpiresAt Filter files by expiration date and time.
+	ExpiresAt *time.Time `form:"expiresAt,omitempty" json:"expiresAt,omitempty"`
+
+	// ExpiresAtGte Filter files expiring on or after this date and time.
+	ExpiresAtGte *time.Time `form:"expiresAtGte,omitempty" json:"expiresAtGte,omitempty"`
+
+	// ExpiresAtLte Filter files expiring on or before this date and time.
+	ExpiresAtLte *time.Time `form:"expiresAtLte,omitempty" json:"expiresAtLte,omitempty"`
+
+	// Extension Filter files by file extension.
+	Extension *string `form:"extension,omitempty" json:"extension,omitempty"`
+
+	// FileMd5 Filter files by their MD5 hash.
+	FileMd5 *string `form:"fileMd5,omitempty" json:"fileMd5,omitempty"`
+
+	// Height Filter files by height.
+	Height *int32 `form:"height,omitempty" json:"height,omitempty"`
+
+	// HeightGte Filter files with a height greater than or equal to this value.
+	HeightGte *int32 `form:"heightGte,omitempty" json:"heightGte,omitempty"`
+
+	// HeightLte Filter files with a height less than or equal to this value.
+	HeightLte *int32 `form:"heightLte,omitempty" json:"heightLte,omitempty"`
+
+	// IdGte Filter files with an ID greater than or equal to this value.
+	IdGte *int64 `form:"idGte,omitempty" json:"idGte,omitempty"`
+
+	// IdLte Filter files with an ID less than or equal to this value.
+	IdLte *int64 `form:"idLte,omitempty" json:"idLte,omitempty"`
+
+	// Ids A list of file IDs to filter the results.
+	Ids *[]int64 `form:"ids,omitempty" json:"ids,omitempty"`
+
+	// IsUsableInContent Filter files based on whether they are usable in content.
+	IsUsableInContent *bool `form:"isUsableInContent,omitempty" json:"isUsableInContent,omitempty"`
 
 	// Limit The maximum number of results to display per page.
-	Limit           *int32     `form:"limit,omitempty" json:"limit,omitempty"`
-	Name            *string    `form:"name,omitempty" json:"name,omitempty"`
-	ParentFolderIds *[]int64   `form:"parentFolderIds,omitempty" json:"parentFolderIds,omitempty"`
-	Path            *string    `form:"path,omitempty" json:"path,omitempty"`
-	Properties      *[]string  `form:"properties,omitempty" json:"properties,omitempty"`
-	Size            *int64     `form:"size,omitempty" json:"size,omitempty"`
-	SizeGte         *int64     `form:"sizeGte,omitempty" json:"sizeGte,omitempty"`
-	SizeLte         *int64     `form:"sizeLte,omitempty" json:"sizeLte,omitempty"`
-	Sort            *[]string  `form:"sort,omitempty" json:"sort,omitempty"`
-	Type            *string    `form:"type,omitempty" json:"type,omitempty"`
-	UpdatedAt       *time.Time `form:"updatedAt,omitempty" json:"updatedAt,omitempty"`
-	UpdatedAtGte    *time.Time `form:"updatedAtGte,omitempty" json:"updatedAtGte,omitempty"`
-	UpdatedAtLte    *time.Time `form:"updatedAtLte,omitempty" json:"updatedAtLte,omitempty"`
-	Url             *string    `form:"url,omitempty" json:"url,omitempty"`
-	Width           *int32     `form:"width,omitempty" json:"width,omitempty"`
-	WidthGte        *int32     `form:"widthGte,omitempty" json:"widthGte,omitempty"`
-	WidthLte        *int32     `form:"widthLte,omitempty" json:"widthLte,omitempty"`
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Name Filter files by name.
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// ParentFolderIds A list of parent folder IDs to filter the results.
+	ParentFolderIds *[]int64 `form:"parentFolderIds,omitempty" json:"parentFolderIds,omitempty"`
+
+	// Path Filter files by their path.
+	Path *string `form:"path,omitempty" json:"path,omitempty"`
+
+	// Properties A list of property names to include in the response.
+	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
+
+	// Size Filter files by size.
+	Size *int64 `form:"size,omitempty" json:"size,omitempty"`
+
+	// SizeGte Filter files with a size greater than or equal to this value.
+	SizeGte *int64 `form:"sizeGte,omitempty" json:"sizeGte,omitempty"`
+
+	// SizeLte Filter files with a size less than or equal to this value.
+	SizeLte *int64 `form:"sizeLte,omitempty" json:"sizeLte,omitempty"`
+
+	// Sort A list of fields to sort the results by.
+	Sort *[]string `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Type Filter files by MIME type.
+	Type *string `form:"type,omitempty" json:"type,omitempty"`
+
+	// UpdatedAt Filter files updated at this date and time.
+	UpdatedAt *time.Time `form:"updatedAt,omitempty" json:"updatedAt,omitempty"`
+
+	// UpdatedAtGte Filter files updated on or after this date and time.
+	UpdatedAtGte *time.Time `form:"updatedAtGte,omitempty" json:"updatedAtGte,omitempty"`
+
+	// UpdatedAtLte Filter files updated on or before this date and time.
+	UpdatedAtLte *time.Time `form:"updatedAtLte,omitempty" json:"updatedAtLte,omitempty"`
+
+	// Url Filter files by URL.
+	Url *string `form:"url,omitempty" json:"url,omitempty"`
+
+	// Width Filter files by width.
+	Width *int32 `form:"width,omitempty" json:"width,omitempty"`
+
+	// WidthGte Filter files with a width greater than or equal to this value.
+	WidthGte *int32 `form:"widthGte,omitempty" json:"widthGte,omitempty"`
+
+	// WidthLte Filter files with a width less than or equal to this value.
+	WidthLte *int32 `form:"widthLte,omitempty" json:"widthLte,omitempty"`
 }
 
 // Getfiles202603filesstatPathGetMetadataParams defines parameters for Getfiles202603filesstatPathGetMetadata.
 type Getfiles202603filesstatPathGetMetadataParams struct {
+	// Properties A comma-separated list of property names to include in the response.
 	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
 }
 
 // Getfiles202603filesFileIdGetByIdParams defines parameters for Getfiles202603filesFileIdGetById.
 type Getfiles202603filesFileIdGetByIdParams struct {
+	// Properties A comma-separated list of property names to include in the response.
 	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
 }
 
@@ -1505,9 +1524,14 @@ type Putfiles202603filesFileIdReplaceMultipartBody struct {
 
 // Getfiles202603filesFileIdsignedUrlGetSignedUrlParams defines parameters for Getfiles202603filesFileIdsignedUrlGetSignedUrl.
 type Getfiles202603filesFileIdsignedUrlGetSignedUrlParams struct {
-	ExpirationSeconds *int64                                                    `form:"expirationSeconds,omitempty" json:"expirationSeconds,omitempty"`
-	Size              *Getfiles202603filesFileIdsignedUrlGetSignedUrlParamsSize `form:"size,omitempty" json:"size,omitempty"`
-	Upscale           *bool                                                     `form:"upscale,omitempty" json:"upscale,omitempty"`
+	// ExpirationSeconds The number of seconds until the signed URL expires. This controls how long the URL will remain valid.
+	ExpirationSeconds *int64 `form:"expirationSeconds,omitempty" json:"expirationSeconds,omitempty"`
+
+	// Size The desired size of the file. Valid values are 'thumb', 'icon', 'medium', and 'preview'.
+	Size *Getfiles202603filesFileIdsignedUrlGetSignedUrlParamsSize `form:"size,omitempty" json:"size,omitempty"`
+
+	// Upscale A boolean indicating whether the image should be upscaled if the requested size is larger than the original.
+	Upscale *bool `form:"upscale,omitempty" json:"upscale,omitempty"`
 }
 
 // Getfiles202603filesFileIdsignedUrlGetSignedUrlParamsSize defines parameters for Getfiles202603filesFileIdsignedUrlGetSignedUrl.
@@ -1515,35 +1539,67 @@ type Getfiles202603filesFileIdsignedUrlGetSignedUrlParamsSize string
 
 // Getfiles202603folderssearchDoSearchParams defines parameters for Getfiles202603folderssearchDoSearch.
 type Getfiles202603folderssearchDoSearchParams struct {
-	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
-	After        *string    `form:"after,omitempty" json:"after,omitempty"`
-	Before       *string    `form:"before,omitempty" json:"before,omitempty"`
-	CreatedAt    *time.Time `form:"createdAt,omitempty" json:"createdAt,omitempty"`
+	// After A cursor token for pagination. Use the value from the previous response's paging.next.after field.
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+
+	// Before A cursor token for pagination to retrieve results before a specific point.
+	Before *string `form:"before,omitempty" json:"before,omitempty"`
+
+	// CreatedAt Filter to folders created at this specific date and time.
+	CreatedAt *time.Time `form:"createdAt,omitempty" json:"createdAt,omitempty"`
+
+	// CreatedAtGte Filter to folders created on or after this date and time.
 	CreatedAtGte *time.Time `form:"createdAtGte,omitempty" json:"createdAtGte,omitempty"`
+
+	// CreatedAtLte Filter to folders created on or before this date and time.
 	CreatedAtLte *time.Time `form:"createdAtLte,omitempty" json:"createdAtLte,omitempty"`
-	IdGte        *int64     `form:"idGte,omitempty" json:"idGte,omitempty"`
-	IdLte        *int64     `form:"idLte,omitempty" json:"idLte,omitempty"`
-	Ids          *[]int64   `form:"ids,omitempty" json:"ids,omitempty"`
+
+	// IdGte Filter to folders with IDs greater than or equal to this value.
+	IdGte *int64 `form:"idGte,omitempty" json:"idGte,omitempty"`
+
+	// IdLte Filter to folders with IDs less than or equal to this value.
+	IdLte *int64 `form:"idLte,omitempty" json:"idLte,omitempty"`
+
+	// Ids A list of folder IDs to filter the results.
+	Ids *[]int64 `form:"ids,omitempty" json:"ids,omitempty"`
 
 	// Limit The maximum number of results to display per page.
-	Limit           *int32     `form:"limit,omitempty" json:"limit,omitempty"`
-	Name            *string    `form:"name,omitempty" json:"name,omitempty"`
-	ParentFolderIds *[]int64   `form:"parentFolderIds,omitempty" json:"parentFolderIds,omitempty"`
-	Path            *string    `form:"path,omitempty" json:"path,omitempty"`
-	Properties      *[]string  `form:"properties,omitempty" json:"properties,omitempty"`
-	Sort            *[]string  `form:"sort,omitempty" json:"sort,omitempty"`
-	UpdatedAt       *time.Time `form:"updatedAt,omitempty" json:"updatedAt,omitempty"`
-	UpdatedAtGte    *time.Time `form:"updatedAtGte,omitempty" json:"updatedAtGte,omitempty"`
-	UpdatedAtLte    *time.Time `form:"updatedAtLte,omitempty" json:"updatedAtLte,omitempty"`
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Name Filter to folders with this specific name.
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// ParentFolderIds A list of parent folder IDs to filter the results.
+	ParentFolderIds *[]int64 `form:"parentFolderIds,omitempty" json:"parentFolderIds,omitempty"`
+
+	// Path Filter to folders with this specific path.
+	Path *string `form:"path,omitempty" json:"path,omitempty"`
+
+	// Properties A list of folder properties to include in the response.
+	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
+
+	// Sort A list of properties to sort the results by.
+	Sort *[]string `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// UpdatedAt Filter to folders updated at this specific date and time.
+	UpdatedAt *time.Time `form:"updatedAt,omitempty" json:"updatedAt,omitempty"`
+
+	// UpdatedAtGte Filter to folders updated on or after this date and time.
+	UpdatedAtGte *time.Time `form:"updatedAtGte,omitempty" json:"updatedAtGte,omitempty"`
+
+	// UpdatedAtLte Filter to folders updated on or before this date and time.
+	UpdatedAtLte *time.Time `form:"updatedAtLte,omitempty" json:"updatedAtLte,omitempty"`
 }
 
 // Getfiles202603foldersFolderIdGetByIdParams defines parameters for Getfiles202603foldersFolderIdGetById.
 type Getfiles202603foldersFolderIdGetByIdParams struct {
+	// Properties A comma-separated list of property names to include in the response.
 	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
 }
 
 // Getfiles202603foldersFolderPathGetByPathParams defines parameters for Getfiles202603foldersFolderPathGetByPath.
 type Getfiles202603foldersFolderPathGetByPathParams struct {
+	// Properties A comma-separated list of property names to include in the response.
 	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
 }
 
@@ -29147,112 +29203,112 @@ type ClientInterface interface {
 	// Corresponds with PUT /feature-flags/2026-03/{appId}/flags/{flagName}/portals/{portalId} (the `PutfeatureFlags202603AppIdflagsFlagNameportalsPortalId` operationId).
 	PutfeatureFlags202603AppIdflagsFlagNameportalsPortalId(ctx context.Context, appId int32, flagName string, portalId int32, body PutfeatureFlags202603AppIdflagsFlagNameportalsPortalIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postfiles202603filesUploadWithBody Upload file
+	// Postfiles202603filesUploadWithBody Create File
 	//
-	// Upload a single file with content specified in request body.
+	// Upload a new file to the HubSpot file manager. This endpoint allows you to specify the file, its name, and the folder where it should be stored. It supports additional options like character set hints and custom options for file handling.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /files/2026-03/files (the `Postfiles202603filesUpload` operationId).
 	Postfiles202603filesUploadWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postfiles202603filesimportFromUrlasyncImportFromUrlWithBody Import file from URL
+	// Postfiles202603filesimportFromUrlasyncImportFromUrlWithBody Import file
 	//
-	// Asynchronously imports the file at the given URL into the file manager.
+	// Import a file asynchronously from a specified URL into the HubSpot file manager. This endpoint is useful for adding files from external sources without manually uploading them. The operation is processed asynchronously, and a task locator is returned to check the status of the import.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /files/2026-03/files/import-from-url/async (the `Postfiles202603filesimportFromUrlasyncImportFromUrl` operationId).
 	Postfiles202603filesimportFromUrlasyncImportFromUrlWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postfiles202603filesimportFromUrlasyncImportFromUrl Import file from URL
+	// Postfiles202603filesimportFromUrlasyncImportFromUrl Import file
 	//
-	// Asynchronously imports the file at the given URL into the file manager.
+	// Import a file asynchronously from a specified URL into the HubSpot file manager. This endpoint is useful for adding files from external sources without manually uploading them. The operation is processed asynchronously, and a task locator is returned to check the status of the import.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /files/2026-03/files/import-from-url/async (the `Postfiles202603filesimportFromUrlasyncImportFromUrl` operationId).
 	Postfiles202603filesimportFromUrlasyncImportFromUrl(ctx context.Context, body Postfiles202603filesimportFromUrlasyncImportFromUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Getfiles202603filesimportFromUrlasynctasksTaskIdstatusCheckImport Check import status
+	// Getfiles202603filesimportFromUrlasynctasksTaskIdstatusCheckImport Retrieve status
 	//
-	// Check the status of requested import.
+	// Retrieve the status of an asynchronous file import task by its task ID. This endpoint is useful for checking the progress or completion of a file import operation initiated from a URL.
 	//
 	// Corresponds with GET /files/2026-03/files/import-from-url/async/tasks/{taskId}/status (the `Getfiles202603filesimportFromUrlasynctasksTaskIdstatusCheckImport` operationId).
 	Getfiles202603filesimportFromUrlasynctasksTaskIdstatusCheckImport(ctx context.Context, taskId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// Getfiles202603filessearchDoSearch Search files
 	//
-	// Search through files in the file manager. Does not display hidden or archived files.
+	// Search for files in the HubSpot File Manager using various filters and criteria. This endpoint allows you to retrieve files based on properties such as creation date, size, type, and more. It supports pagination and sorting to help manage large sets of results efficiently.
 	//
 	// Corresponds with GET /files/2026-03/files/search (the `Getfiles202603filessearchDoSearch` operationId).
 	Getfiles202603filessearchDoSearch(ctx context.Context, params *Getfiles202603filessearchDoSearchParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Getfiles202603filesstatPathGetMetadata Retrieve file by path
+	// Getfiles202603filesstatPathGetMetadata Retrieve file stats
 	//
-	// Retrieve a file by its path.
+	// Retrieve detailed statistics for a specific file or folder in your HubSpot account. This endpoint provides information about the file or folder located at the specified path, including any properties you choose to include in the response. It is useful for obtaining metadata and other relevant details about files and folders stored in your account.
 	//
 	// Corresponds with GET /files/2026-03/files/stat/{path} (the `Getfiles202603filesstatPathGetMetadata` operationId).
 	Getfiles202603filesstatPathGetMetadata(ctx context.Context, path string, params *Getfiles202603filesstatPathGetMetadataParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Deletefiles202603filesFileIdArchive Delete file by ID
+	// Deletefiles202603filesFileIdArchive Delete file
 	//
-	// Delete a file by ID.
+	// Delete a specific file from your HubSpot account using its unique identifier. This operation will permanently remove the file and cannot be undone. Ensure that the file is no longer needed before proceeding with this action.
 	//
 	// Corresponds with DELETE /files/2026-03/files/{fileId} (the `Deletefiles202603filesFileIdArchive` operationId).
 	Deletefiles202603filesFileIdArchive(ctx context.Context, fileId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Getfiles202603filesFileIdGetById Retrieve file by ID
+	// Getfiles202603filesFileIdGetById Retrieve file
 	//
-	// Retrieve a file by its ID.
+	// Retrieve details of a specific file in your HubSpot account using its unique file ID. This endpoint allows you to access file metadata and other properties. It is useful for obtaining information about a file stored in the HubSpot file manager.
 	//
 	// Corresponds with GET /files/2026-03/files/{fileId} (the `Getfiles202603filesFileIdGetById` operationId).
 	Getfiles202603filesFileIdGetById(ctx context.Context, fileId string, params *Getfiles202603filesFileIdGetByIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Patchfiles202603filesFileIdUpdatePropertiesWithBody Update file properties
+	// Patchfiles202603filesFileIdUpdatePropertiesWithBody Update file
 	//
-	// Update properties of file by ID.
+	// Update the details of an existing file in your HubSpot account using its unique identifier. This operation allows you to modify file attributes such as name, parent folder, usability in content, access permissions, and expiration settings. Ensure that you provide the necessary file ID to apply the updates correctly.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /files/2026-03/files/{fileId} (the `Patchfiles202603filesFileIdUpdateProperties` operationId).
 	Patchfiles202603filesFileIdUpdatePropertiesWithBody(ctx context.Context, fileId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Patchfiles202603filesFileIdUpdateProperties Update file properties
+	// Patchfiles202603filesFileIdUpdateProperties Update file
 	//
-	// Update properties of file by ID.
+	// Update the details of an existing file in your HubSpot account using its unique identifier. This operation allows you to modify file attributes such as name, parent folder, usability in content, access permissions, and expiration settings. Ensure that you provide the necessary file ID to apply the updates correctly.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /files/2026-03/files/{fileId} (the `Patchfiles202603filesFileIdUpdateProperties` operationId).
 	Patchfiles202603filesFileIdUpdateProperties(ctx context.Context, fileId string, body Patchfiles202603filesFileIdUpdatePropertiesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Putfiles202603filesFileIdReplaceWithBody Replace file
+	// Putfiles202603filesFileIdReplaceWithBody Update file
 	//
-	// Replace existing file data with new file data. Can be used to change image content without having to upload a new file and update all references.
+	// Update an existing file in your HubSpot account using the specified file ID. This endpoint allows you to modify the file's content and properties such as charset and options. It is useful for managing and maintaining up-to-date file information within your account.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /files/2026-03/files/{fileId} (the `Putfiles202603filesFileIdReplace` operationId).
 	Putfiles202603filesFileIdReplaceWithBody(ctx context.Context, fileId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Deletefiles202603filesFileIdgdprDeleteDelete GDPR-delete file
+	// Deletefiles202603filesFileIdgdprDeleteDelete Delete file
 	//
-	// Delete a file in accordance with GDPR regulations.
+	// Permanently delete a file from the HubSpot file manager in compliance with GDPR regulations. This operation ensures that the specified file is completely removed and cannot be recovered. Use this endpoint when you need to ensure data privacy and compliance by removing files that are no longer needed or should not be retained.
 	//
 	// Corresponds with DELETE /files/2026-03/files/{fileId}/gdpr-delete (the `Deletefiles202603filesFileIdgdprDeleteDelete` operationId).
 	Deletefiles202603filesFileIdgdprDeleteDelete(ctx context.Context, fileId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Getfiles202603filesFileIdsignedUrlGetSignedUrl Get signed URL to access private file
+	// Getfiles202603filesFileIdsignedUrlGetSignedUrl Retrieve signed URL
 	//
-	// Generates signed URL that allows temporary access to a private file.
+	// Retrieve a signed URL for a specific file in your HubSpot account. This endpoint allows you to specify the size of the file, the expiration time for the URL, and whether the image should be upscaled. It is useful for securely sharing files with controlled access.
 	//
 	// Corresponds with GET /files/2026-03/files/{fileId}/signed-url (the `Getfiles202603filesFileIdsignedUrlGetSignedUrl` operationId).
 	Getfiles202603filesFileIdsignedUrlGetSignedUrl(ctx context.Context, fileId string, params *Getfiles202603filesFileIdsignedUrlGetSignedUrlParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// Postfiles202603foldersCreateWithBody Create folder
 	//
-	// Creates a folder.
+	// Create a new folder in the HubSpot file manager. This endpoint allows you to organize files by creating folders with specified names and optional parent folder IDs. It is useful for managing and structuring files within your HubSpot account.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -29261,7 +29317,7 @@ type ClientInterface interface {
 
 	// Postfiles202603foldersCreate Create folder
 	//
-	// Creates a folder.
+	// Create a new folder in the HubSpot file manager. This endpoint allows you to organize files by creating folders with specified names and optional parent folder IDs. It is useful for managing and structuring files within your HubSpot account.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -29270,78 +29326,71 @@ type ClientInterface interface {
 
 	// Getfiles202603folderssearchDoSearch Search folders
 	//
-	// Search for folders. Does not contain hidden or archived folders.
+	// Search for folders within the HubSpot file manager. This endpoint allows you to filter and sort folders based on various criteria such as creation date, update date, and folder properties. It supports pagination and sorting to help you efficiently navigate through large sets of folder data.
 	//
 	// Corresponds with GET /files/2026-03/folders/search (the `Getfiles202603folderssearchDoSearch` operationId).
 	Getfiles202603folderssearchDoSearch(ctx context.Context, params *Getfiles202603folderssearchDoSearchParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWithBody Update folder properties
+	// Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWithBody Update folders
 	//
-	// Update properties of folder by given ID. This action happens asynchronously and will update all of the folder's children as well.
+	// Initiate an asynchronous update of folders in your HubSpot account. This endpoint allows you to modify folder details such as name and parent folder ID. The operation is processed asynchronously, and you can check the status of the update task using the task ID returned in the response.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /files/2026-03/folders/update/async (the `Postfiles202603foldersupdateasyncUpdatePropertiesRecursively` operationId).
 	Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postfiles202603foldersupdateasyncUpdatePropertiesRecursively Update folder properties
+	// Postfiles202603foldersupdateasyncUpdatePropertiesRecursively Update folders
 	//
-	// Update properties of folder by given ID. This action happens asynchronously and will update all of the folder's children as well.
+	// Initiate an asynchronous update of folders in your HubSpot account. This endpoint allows you to modify folder details such as name and parent folder ID. The operation is processed asynchronously, and you can check the status of the update task using the task ID returned in the response.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /files/2026-03/folders/update/async (the `Postfiles202603foldersupdateasyncUpdatePropertiesRecursively` operationId).
 	Postfiles202603foldersupdateasyncUpdatePropertiesRecursively(ctx context.Context, body Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus Check folder update status
+	// Deletefiles202603foldersFolderIdArchive Delete folder
 	//
-	// Check status of folder update. Folder updates happen asynchronously.
-	//
-	// Corresponds with GET /files/2026-03/folders/update/async/tasks/{taskId}/status (the `Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus` operationId).
-	Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus(ctx context.Context, taskId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// Deletefiles202603foldersFolderIdArchive Delete folder by ID
-	//
-	// Delete folder by ID.
+	// Delete a folder in your HubSpot account using the specified folder ID. This operation will permanently remove the folder and its contents from the file manager. Ensure that the folder is no longer needed before deletion, as this action cannot be undone.
 	//
 	// Corresponds with DELETE /files/2026-03/folders/{folderId} (the `Deletefiles202603foldersFolderIdArchive` operationId).
 	Deletefiles202603foldersFolderIdArchive(ctx context.Context, folderId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Getfiles202603foldersFolderIdGetById Retrieve folder by ID
+	// Getfiles202603foldersFolderIdGetById Retrieve folder
 	//
-	// Retrieve a folder by its ID.
+	// Retrieve details of a specific folder in the file manager using its unique folder ID. This endpoint allows you to access folder properties and metadata, which can be useful for managing and organizing your file storage structure.
 	//
 	// Corresponds with GET /files/2026-03/folders/{folderId} (the `Getfiles202603foldersFolderIdGetById` operationId).
 	Getfiles202603foldersFolderIdGetById(ctx context.Context, folderId string, params *Getfiles202603foldersFolderIdGetByIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Patchfiles202603foldersFolderIdUpdatePropertiesWithBody Update folder properties by folder ID
+	// Patchfiles202603foldersFolderIdUpdatePropertiesWithBody Update folder
 	//
-	// Update a folder's properties, identified by folder ID.
+	// Update the details of a specific folder in your HubSpot account using its unique folder ID. This endpoint allows you to modify folder properties such as the name and parent folder ID. It is useful for organizing and managing your file structure effectively.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /files/2026-03/folders/{folderId} (the `Patchfiles202603foldersFolderIdUpdateProperties` operationId).
 	Patchfiles202603foldersFolderIdUpdatePropertiesWithBody(ctx context.Context, folderId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Patchfiles202603foldersFolderIdUpdateProperties Update folder properties by folder ID
+	// Patchfiles202603foldersFolderIdUpdateProperties Update folder
 	//
-	// Update a folder's properties, identified by folder ID.
+	// Update the details of a specific folder in your HubSpot account using its unique folder ID. This endpoint allows you to modify folder properties such as the name and parent folder ID. It is useful for organizing and managing your file structure effectively.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /files/2026-03/folders/{folderId} (the `Patchfiles202603foldersFolderIdUpdateProperties` operationId).
 	Patchfiles202603foldersFolderIdUpdateProperties(ctx context.Context, folderId string, body Patchfiles202603foldersFolderIdUpdatePropertiesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Deletefiles202603foldersFolderPathArchiveByPath Delete folder by path
+	// Deletefiles202603foldersFolderPathArchiveByPath Delete folder
 	//
-	// Delete a folder, identified by its path.
+	// Delete a folder in your HubSpot account using its path. This operation will permanently remove the folder and its contents, if any, from the file manager. Ensure you have the necessary permissions to perform this action.
 	//
 	// Corresponds with DELETE /files/2026-03/folders/{folderPath} (the `Deletefiles202603foldersFolderPathArchiveByPath` operationId).
 	Deletefiles202603foldersFolderPathArchiveByPath(ctx context.Context, folderPath string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Getfiles202603foldersFolderPathGetByPath Retrieve folder by path
+	// Getfiles202603foldersFolderPathGetByPath Retrieve folder
 	//
-	// Retrieve a folder, identified by its path.
+	// Retrieve details of a specific folder in your HubSpot account using its path. This endpoint allows you to access folder information, which can be useful for organizing and managing files within your account.
 	//
 	// Corresponds with GET /files/2026-03/folders/{folderPath} (the `Getfiles202603foldersFolderPathGetByPath` operationId).
 	Getfiles202603foldersFolderPathGetByPath(ctx context.Context, folderPath string, params *Getfiles202603foldersFolderPathGetByPathParams, reqEditors ...RequestEditorFn) (*http.Response, error)
