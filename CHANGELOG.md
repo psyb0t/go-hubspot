@@ -2,6 +2,40 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.2, 2026-12-17
+
+- Regenerated the generated code (14 files changed, 28929 insertions(+), 29406 deletions(-)).
+- `(*Client).Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectType`: removed.
+- `(*Client).Patchcrmobjects202603partnerClientsPartnerClientId`: removed.
+- `(*Client).Patchcrmobjects202603partnerClientsPartnerClientIdWithBody`: removed.
+- `(*Client).Postcrmobjects202603partnerClientsbatchupdate`: removed.
+- `(*Client).Postcrmobjects202603partnerClientsbatchupdateWithBody`: removed.
+- `(*ClientWithResponses).Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeWithResponse`: removed.
+- `(*ClientWithResponses).Patchcrmobjects202603partnerClientsPartnerClientIdWithBodyWithResponse`: removed.
+- `(*ClientWithResponses).Patchcrmobjects202603partnerClientsPartnerClientIdWithResponse`: removed.
+- `(*ClientWithResponses).Postcrmobjects202603partnerClientsbatchupdateWithBodyWithResponse`: removed.
+- `(*ClientWithResponses).Postcrmobjects202603partnerClientsbatchupdateWithResponse`: removed.
+- `ClientInterface.Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectType, method set of *ClientWithResponses`: removed.
+- `ClientInterface.Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectType`: removed.
+- `ClientInterface.Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus`: added.
+- `ClientInterface.Patchcrmobjects202603partnerClientsPartnerClientId, method set of *ClientWithResponses`: removed.
+- `ClientInterface.Patchcrmobjects202603partnerClientsPartnerClientId`: removed.
+- `ClientInterface.Patchcrmobjects202603partnerClientsPartnerClientIdWithBody, method set of *ClientWithResponses`: removed.
+- `ClientInterface.Patchcrmobjects202603partnerClientsPartnerClientIdWithBody`: removed.
+- `ClientInterface.Postcrmobjects202603partnerClientsbatchupdate, method set of *ClientWithResponses`: removed.
+- `ClientInterface.Postcrmobjects202603partnerClientsbatchupdate`: removed.
+- `ClientInterface.Postcrmobjects202603partnerClientsbatchupdateWithBody, method set of *ClientWithResponses`: removed.
+- `ClientInterface.Postcrmobjects202603partnerClientsbatchupdateWithBody`: removed.
+- `ClientWithResponsesInterface.Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeWithResponse`: removed.
+- `ClientWithResponsesInterface.Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusWithResponse`: added.
+- `ClientWithResponsesInterface.Patchcrmobjects202603partnerClientsPartnerClientIdWithBodyWithResponse`: removed.
+- `ClientWithResponsesInterface.Patchcrmobjects202603partnerClientsPartnerClientIdWithResponse`: removed.
+- `ClientWithResponsesInterface.Postcrmobjects202603partnerClientsbatchupdateWithBodyWithResponse`: removed.
+- `ClientWithResponsesInterface.Postcrmobjects202603partnerClientsbatchupdateWithResponse`: removed.
+- `Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeParams`: removed.
+- `Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeResponse`: removed.
+- `NewGetcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeRequest`: removed.
+
 ## v0.8.1, 2026-12-16
 
 - Regenerated the generated code (12 files changed, 804 insertions(+), 885 deletions(-)).

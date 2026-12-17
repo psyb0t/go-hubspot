@@ -12576,6 +12576,30 @@ func (e FlagResponseOverrideState) Valid() bool {
 	}
 }
 
+// Defines values for FolderActionResponseStatus.
+const (
+	FolderActionResponseStatusCANCELED   FolderActionResponseStatus = "CANCELED"
+	FolderActionResponseStatusCOMPLETE   FolderActionResponseStatus = "COMPLETE"
+	FolderActionResponseStatusPENDING    FolderActionResponseStatus = "PENDING"
+	FolderActionResponseStatusPROCESSING FolderActionResponseStatus = "PROCESSING"
+)
+
+// Valid indicates whether the value is a known member of the FolderActionResponseStatus enum.
+func (e FolderActionResponseStatus) Valid() bool {
+	switch e {
+	case FolderActionResponseStatusCANCELED:
+		return true
+	case FolderActionResponseStatusCOMPLETE:
+		return true
+	case FolderActionResponseStatusPENDING:
+		return true
+	case FolderActionResponseStatusPROCESSING:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FormattedPhoneNumberPhoneNumberType.
 const (
 	FormattedPhoneNumberPhoneNumberTypeFIXEDLINE         FormattedPhoneNumberPhoneNumberType = "FIXED_LINE"
@@ -17862,6 +17886,9 @@ const (
 	PreResolvedContactContactPropertiesLeadingToMatchHsJobChangeDetectedDate                            PreResolvedContactContactPropertiesLeadingToMatch = "hs_job_change_detected_date"
 	PreResolvedContactContactPropertiesLeadingToMatchHsJourneyStage                                     PreResolvedContactContactPropertiesLeadingToMatch = "hs_journey_stage"
 	PreResolvedContactContactPropertiesLeadingToMatchHsLanguage                                         PreResolvedContactContactPropertiesLeadingToMatch = "hs_language"
+	PreResolvedContactContactPropertiesLeadingToMatchHsLastContactedPhoneNumber                         PreResolvedContactContactPropertiesLeadingToMatch = "hs_last_contacted_phone_number"
+	PreResolvedContactContactPropertiesLeadingToMatchHsLastContactedPhoneNumberNickname                 PreResolvedContactContactPropertiesLeadingToMatch = "hs_last_contacted_phone_number_nickname"
+	PreResolvedContactContactPropertiesLeadingToMatchHsLastContactedPhoneNumberTimestamp                PreResolvedContactContactPropertiesLeadingToMatch = "hs_last_contacted_phone_number_timestamp"
 	PreResolvedContactContactPropertiesLeadingToMatchHsLastMeteredEnrichmentTimestamp                   PreResolvedContactContactPropertiesLeadingToMatch = "hs_last_metered_enrichment_timestamp"
 	PreResolvedContactContactPropertiesLeadingToMatchHsLastSalesActivityDate                            PreResolvedContactContactPropertiesLeadingToMatch = "hs_last_sales_activity_date"
 	PreResolvedContactContactPropertiesLeadingToMatchHsLastSalesActivityTimestamp                       PreResolvedContactContactPropertiesLeadingToMatch = "hs_last_sales_activity_timestamp"
@@ -18491,6 +18518,12 @@ func (e PreResolvedContactContactPropertiesLeadingToMatch) Valid() bool {
 	case PreResolvedContactContactPropertiesLeadingToMatchHsJourneyStage:
 		return true
 	case PreResolvedContactContactPropertiesLeadingToMatchHsLanguage:
+		return true
+	case PreResolvedContactContactPropertiesLeadingToMatchHsLastContactedPhoneNumber:
+		return true
+	case PreResolvedContactContactPropertiesLeadingToMatchHsLastContactedPhoneNumberNickname:
+		return true
+	case PreResolvedContactContactPropertiesLeadingToMatchHsLastContactedPhoneNumberTimestamp:
 		return true
 	case PreResolvedContactContactPropertiesLeadingToMatchHsLastMeteredEnrichmentTimestamp:
 		return true
@@ -19977,36 +20010,6 @@ func (e Property1DateDisplayHint) Valid() bool {
 	case Property1DateDisplayHintTimeSince:
 		return true
 	case Property1DateDisplayHintTimeUntil:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for Property1NumberDisplayHint.
-const (
-	Property1NumberDisplayHintCurrency    Property1NumberDisplayHint = "currency"
-	Property1NumberDisplayHintDuration    Property1NumberDisplayHint = "duration"
-	Property1NumberDisplayHintFormatted   Property1NumberDisplayHint = "formatted"
-	Property1NumberDisplayHintPercentage  Property1NumberDisplayHint = "percentage"
-	Property1NumberDisplayHintProbability Property1NumberDisplayHint = "probability"
-	Property1NumberDisplayHintUnformatted Property1NumberDisplayHint = "unformatted"
-)
-
-// Valid indicates whether the value is a known member of the Property1NumberDisplayHint enum.
-func (e Property1NumberDisplayHint) Valid() bool {
-	switch e {
-	case Property1NumberDisplayHintCurrency:
-		return true
-	case Property1NumberDisplayHintDuration:
-		return true
-	case Property1NumberDisplayHintFormatted:
-		return true
-	case Property1NumberDisplayHintPercentage:
-		return true
-	case Property1NumberDisplayHintProbability:
-		return true
-	case Property1NumberDisplayHintUnformatted:
 		return true
 	default:
 		return false

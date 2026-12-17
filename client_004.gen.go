@@ -10,6 +10,39 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ActionOverrideRequest defines model for ActionOverrideRequest.
+type ActionOverrideRequest struct {
+	// AssociatedObjectTypeIds An array of strings, each representing an associated object type ID relevant to the action override.
+	AssociatedObjectTypeIds *[]string `json:"associatedObjectTypeIds,omitempty"`
+
+	// ListIds An array of integers representing list IDs that are associated with the action override. The integers are in int64 format.
+	ListIds *[]int64 `json:"listIds,omitempty"`
+
+	// ObjectIds An array of integers, each representing an object ID for which the action override is applicable. The integers are in int64 format.
+	ObjectIds *[]int64 `json:"objectIds,omitempty"`
+
+	// Properties An array of strings representing the properties to be overridden in the action. Each string corresponds to a property name.
+	Properties *[]string `json:"properties,omitempty"`
+}
+
+// ActionResponse defines model for ActionResponse.
+type ActionResponse struct {
+	// CompletedAt The timestamp when the action was completed, in ISO 8601 format.
+	CompletedAt time.Time `json:"completedAt"`
+
+	// Links A map of link names to associated URIs containing documentation about the error or recommended remediation steps
+	Links *map[string]string `json:"links,omitempty"`
+
+	// RequestedAt The timestamp when the export request was made, in ISO 8601 format.
+	RequestedAt *time.Time `json:"requestedAt,omitempty"`
+
+	// StartedAt The timestamp when the action was started, in ISO 8601 format.
+	StartedAt time.Time `json:"startedAt"`
+
+	// Status An enum representing the lifecycle state of the action.
+	Status ActionResponseStatus `json:"status"`
+}
+
 // ActionResponseStatus An enum representing the lifecycle state of the action.
 type ActionResponseStatus string
 
@@ -7185,6 +7218,37 @@ type Folder struct {
 	// UpdatedAt The date and time when this folder was last updated, in ISO 8601 format.
 	UpdatedAt time.Time `json:"updatedAt"`
 }
+
+// FolderActionResponse defines model for FolderActionResponse.
+type FolderActionResponse struct {
+	// CompletedAt A string representing the date and time when the operation was completed, in ISO 8601 format.
+	CompletedAt time.Time `json:"completedAt"`
+
+	// Errors An array of StandardError objects detailing any errors that occurred during the operation.
+	Errors *[]StandardError `json:"errors,omitempty"`
+
+	// Links An object containing key-value pairs of link names to their associated URIs, providing additional resources or documentation.
+	Links *map[string]string `json:"links,omitempty"`
+
+	// NumErrors An integer representing the number of errors encountered during the operation.
+	NumErrors *int32 `json:"numErrors,omitempty"`
+
+	// RequestedAt A string representing the date and time when the operation was requested, in ISO 8601 format.
+	RequestedAt *time.Time `json:"requestedAt,omitempty"`
+	Result      *Folder    `json:"result,omitempty"`
+
+	// StartedAt A string representing the date and time when the operation started, in ISO 8601 format.
+	StartedAt time.Time `json:"startedAt"`
+
+	// Status A string indicating the current status of the operation. Valid values include 'PENDING', 'PROCESSING', 'CANCELED', and 'COMPLETE'.
+	Status FolderActionResponseStatus `json:"status"`
+
+	// TaskId A string representing the unique identifier for the task associated with this operation.
+	TaskId string `json:"taskId"`
+}
+
+// FolderActionResponseStatus A string indicating the current status of the operation. Valid values include 'PENDING', 'PROCESSING', 'CANCELED', and 'COMPLETE'.
+type FolderActionResponseStatus string
 
 // FolderInput defines model for FolderInput.
 type FolderInput struct {
@@ -19947,73 +20011,4 @@ type Getcrmobjects202603contactsGetPageParams struct {
 type Postcrmobjects202603contactsbatchreadReadParams struct {
 	// Archived Whether to return only results that have been archived.
 	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-}
-
-// Getcrmobjects202603contactsContactIdGetByIdParams defines parameters for Getcrmobjects202603contactsContactIdGetById.
-type Getcrmobjects202603contactsContactIdGetByIdParams struct {
-	// Archived Whether to return only results that have been archived.
-	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-
-	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
-	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
-
-	// IdProperty The name of a property whose values are unique for this object type
-	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
-
-	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
-	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
-
-	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored.
-	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
-}
-
-// Patchcrmobjects202603contactsContactIdUpdateParams defines parameters for Patchcrmobjects202603contactsContactIdUpdate.
-type Patchcrmobjects202603contactsContactIdUpdateParams struct {
-	// IdProperty The name of a property whose values are unique for this object type
-	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
-}
-
-// Getcrmobjects202603contractsParams defines parameters for Getcrmobjects202603contracts.
-type Getcrmobjects202603contractsParams struct {
-	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
-	After *string `form:"after,omitempty" json:"after,omitempty"`
-
-	// Archived Whether to return only results that have been archived.
-	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-
-	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
-	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
-
-	// Limit The maximum number of results to display per page.
-	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
-
-	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
-	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
-
-	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored. Usage of this parameter will reduce the maximum number of objects that can be read by a single request.
-	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
-}
-
-// Postcrmobjects202603contractsbatchreadReadParams defines parameters for Postcrmobjects202603contractsbatchreadRead.
-type Postcrmobjects202603contractsbatchreadReadParams struct {
-	// Archived Whether to return only results that have been archived.
-	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-}
-
-// Getcrmobjects202603contractsContractIdParams defines parameters for Getcrmobjects202603contractsContractId.
-type Getcrmobjects202603contractsContractIdParams struct {
-	// Archived Whether to return only results that have been archived.
-	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
-
-	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
-	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
-
-	// IdProperty The name of a property whose values are unique for this object type
-	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
-
-	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
-	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
-
-	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored.
-	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
 }

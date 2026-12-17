@@ -14,621 +14,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// Postcmspages202603landingPagesabTestendEndActiveABTestWithResponse End an active A/B test
-//
-// End an active A/B test and designate a winner.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/ab-test/end (the `Postcmspages202603landingPagesabTestendEndActiveABTest` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesabTestendEndActiveABTestWithResponse(ctx context.Context, body Postcmspages202603landingPagesabTestendEndActiveABTestJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesabTestendEndActiveABTestResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesabTestendEndActiveABTest(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesabTestendEndActiveABTestResponse(rsp)
-}
-
-// Postcmspages202603landingPagesabTestrerunRerunPreviousABTestWithBodyWithResponse Rerun a previous A/B test
-//
-// Rerun a previous A/B test.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/ab-test/rerun (the `Postcmspages202603landingPagesabTestrerunRerunPreviousABTest` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesabTestrerunRerunPreviousABTestWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesabTestrerunRerunPreviousABTestResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesabTestrerunRerunPreviousABTestWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesabTestrerunRerunPreviousABTestResponse(rsp)
-}
-
-// Postcmspages202603landingPagesabTestrerunRerunPreviousABTestWithResponse Rerun a previous A/B test
-//
-// Rerun a previous A/B test.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/ab-test/rerun (the `Postcmspages202603landingPagesabTestrerunRerunPreviousABTest` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesabTestrerunRerunPreviousABTestWithResponse(ctx context.Context, body Postcmspages202603landingPagesabTestrerunRerunPreviousABTestJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesabTestrerunRerunPreviousABTestResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesabTestrerunRerunPreviousABTest(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesabTestrerunRerunPreviousABTestResponse(rsp)
-}
-
-// Postcmspages202603landingPagesbatcharchiveArchiveBatchWithBodyWithResponse Delete landing pages
-//
-// Delete landing pages specified by ID in the request body. Note: this is not the same as the dashboard `archive` function. To perform a dashboard `archive` send an normal update with the `archivedInDashboard` field set to `true`.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/batch/archive (the `Postcmspages202603landingPagesbatcharchiveArchiveBatch` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesbatcharchiveArchiveBatchWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesbatcharchiveArchiveBatchResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesbatcharchiveArchiveBatchWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesbatcharchiveArchiveBatchResponse(rsp)
-}
-
-// Postcmspages202603landingPagesbatcharchiveArchiveBatchWithResponse Delete landing pages
-//
-// Delete landing pages specified by ID in the request body. Note: this is not the same as the dashboard `archive` function. To perform a dashboard `archive` send an normal update with the `archivedInDashboard` field set to `true`.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/batch/archive (the `Postcmspages202603landingPagesbatcharchiveArchiveBatch` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesbatcharchiveArchiveBatchWithResponse(ctx context.Context, body Postcmspages202603landingPagesbatcharchiveArchiveBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesbatcharchiveArchiveBatchResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesbatcharchiveArchiveBatch(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesbatcharchiveArchiveBatchResponse(rsp)
-}
-
-// Postcmspages202603landingPagesbatchcreateCreateBatchWithBodyWithResponse Create landing pages
-//
-// Create a batch of landing pages as detailed in the request body.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/batch/create (the `Postcmspages202603landingPagesbatchcreateCreateBatch` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesbatchcreateCreateBatchWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesbatchcreateCreateBatchResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesbatchcreateCreateBatchWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesbatchcreateCreateBatchResponse(rsp)
-}
-
-// Postcmspages202603landingPagesbatchcreateCreateBatchWithResponse Create landing pages
-//
-// Create a batch of landing pages as detailed in the request body.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/batch/create (the `Postcmspages202603landingPagesbatchcreateCreateBatch` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesbatchcreateCreateBatchWithResponse(ctx context.Context, body Postcmspages202603landingPagesbatchcreateCreateBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesbatchcreateCreateBatchResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesbatchcreateCreateBatch(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesbatchcreateCreateBatchResponse(rsp)
-}
-
-// Postcmspages202603landingPagesbatchreadReadBatchWithBodyWithResponse Retrieve landing pages
-//
-// Retrieve a batch of landing pages as specified in the request body.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/batch/read (the `Postcmspages202603landingPagesbatchreadReadBatch` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesbatchreadReadBatchWithBodyWithResponse(ctx context.Context, params *Postcmspages202603landingPagesbatchreadReadBatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesbatchreadReadBatchResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesbatchreadReadBatchWithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesbatchreadReadBatchResponse(rsp)
-}
-
-// Postcmspages202603landingPagesbatchreadReadBatchWithResponse Retrieve landing pages
-//
-// Retrieve a batch of landing pages as specified in the request body.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/batch/read (the `Postcmspages202603landingPagesbatchreadReadBatch` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesbatchreadReadBatchWithResponse(ctx context.Context, params *Postcmspages202603landingPagesbatchreadReadBatchParams, body Postcmspages202603landingPagesbatchreadReadBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesbatchreadReadBatchResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesbatchreadReadBatch(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesbatchreadReadBatchResponse(rsp)
-}
-
-// Postcmspages202603landingPagesbatchupdateUpdateBatchWithBodyWithResponse Update landing pages
-//
-// Update a batch of landing pages as specified in the request body.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/batch/update (the `Postcmspages202603landingPagesbatchupdateUpdateBatch` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesbatchupdateUpdateBatchWithBodyWithResponse(ctx context.Context, params *Postcmspages202603landingPagesbatchupdateUpdateBatchParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesbatchupdateUpdateBatchResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesbatchupdateUpdateBatchWithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesbatchupdateUpdateBatchResponse(rsp)
-}
-
-// Postcmspages202603landingPagesbatchupdateUpdateBatchWithResponse Update landing pages
-//
-// Update a batch of landing pages as specified in the request body.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/batch/update (the `Postcmspages202603landingPagesbatchupdateUpdateBatch` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesbatchupdateUpdateBatchWithResponse(ctx context.Context, params *Postcmspages202603landingPagesbatchupdateUpdateBatchParams, body Postcmspages202603landingPagesbatchupdateUpdateBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesbatchupdateUpdateBatchResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesbatchupdateUpdateBatch(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesbatchupdateUpdateBatchResponse(rsp)
-}
-
-// Postcmspages202603landingPagescloneCloneWithBodyWithResponse Clone a landing page
-//
-// Create a copy of an existing landing page.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/clone (the `Postcmspages202603landingPagescloneClone` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagescloneCloneWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagescloneCloneResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagescloneCloneWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagescloneCloneResponse(rsp)
-}
-
-// Postcmspages202603landingPagescloneCloneWithResponse Clone a landing page
-//
-// Create a copy of an existing landing page.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/clone (the `Postcmspages202603landingPagescloneClone` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagescloneCloneWithResponse(ctx context.Context, body Postcmspages202603landingPagescloneCloneJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagescloneCloneResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagescloneClone(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagescloneCloneResponse(rsp)
-}
-
-// Getcmspages202603landingPagesfoldersGetFoldersPageWithResponse Get all landing page folders
-//
-// Get the list of Landing Page Folders. Supports paging and filtering. This method would be useful for an integration that examined these models and used an external service to suggest edits.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /cms/pages/2026-03/landing-pages/folders (the `Getcmspages202603landingPagesfoldersGetFoldersPage` operationId).
-func (c *ClientWithResponses) Getcmspages202603landingPagesfoldersGetFoldersPageWithResponse(ctx context.Context, params *Getcmspages202603landingPagesfoldersGetFoldersPageParams, reqEditors ...RequestEditorFn) (*Getcmspages202603landingPagesfoldersGetFoldersPageResponse, error) {
-	rsp, err := c.Getcmspages202603landingPagesfoldersGetFoldersPage(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetcmspages202603landingPagesfoldersGetFoldersPageResponse(rsp)
-}
-
-// Postcmspages202603landingPagesfoldersCreateFolderWithBodyWithResponse Create a landing page folder
-//
-// Create a new folder for landing pages.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/folders (the `Postcmspages202603landingPagesfoldersCreateFolder` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesfoldersCreateFolderWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesfoldersCreateFolderResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesfoldersCreateFolderWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesfoldersCreateFolderResponse(rsp)
-}
-
-// Postcmspages202603landingPagesfoldersCreateFolderWithResponse Create a landing page folder
-//
-// Create a new folder for landing pages.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/folders (the `Postcmspages202603landingPagesfoldersCreateFolder` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesfoldersCreateFolderWithResponse(ctx context.Context, body Postcmspages202603landingPagesfoldersCreateFolderJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesfoldersCreateFolderResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesfoldersCreateFolder(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesfoldersCreateFolderResponse(rsp)
-}
-
-// Postcmspages202603landingPagesfoldersbatcharchiveArchiveFoldersWithBodyWithResponse Delete folders
-//
-// Delete a batch of folders as specified in the request body.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/folders/batch/archive (the `Postcmspages202603landingPagesfoldersbatcharchiveArchiveFolders` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesfoldersbatcharchiveArchiveFoldersWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesfoldersbatcharchiveArchiveFoldersResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesfoldersbatcharchiveArchiveFoldersWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesfoldersbatcharchiveArchiveFoldersResponse(rsp)
-}
-
-// Postcmspages202603landingPagesfoldersbatcharchiveArchiveFoldersWithResponse Delete folders
-//
-// Delete a batch of folders as specified in the request body.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/folders/batch/archive (the `Postcmspages202603landingPagesfoldersbatcharchiveArchiveFolders` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesfoldersbatcharchiveArchiveFoldersWithResponse(ctx context.Context, body Postcmspages202603landingPagesfoldersbatcharchiveArchiveFoldersJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesfoldersbatcharchiveArchiveFoldersResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesfoldersbatcharchiveArchiveFolders(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesfoldersbatcharchiveArchiveFoldersResponse(rsp)
-}
-
-// Postcmspages202603landingPagesfoldersbatchcreateCreateFoldersWithBodyWithResponse Create folders
-//
-// Create a batch of folders as detailed in the request body.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/folders/batch/create (the `Postcmspages202603landingPagesfoldersbatchcreateCreateFolders` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesfoldersbatchcreateCreateFoldersWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesfoldersbatchcreateCreateFoldersResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesfoldersbatchcreateCreateFoldersWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesfoldersbatchcreateCreateFoldersResponse(rsp)
-}
-
-// Postcmspages202603landingPagesfoldersbatchcreateCreateFoldersWithResponse Create folders
-//
-// Create a batch of folders as detailed in the request body.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/folders/batch/create (the `Postcmspages202603landingPagesfoldersbatchcreateCreateFolders` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesfoldersbatchcreateCreateFoldersWithResponse(ctx context.Context, body Postcmspages202603landingPagesfoldersbatchcreateCreateFoldersJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesfoldersbatchcreateCreateFoldersResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesfoldersbatchcreateCreateFolders(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesfoldersbatchcreateCreateFoldersResponse(rsp)
-}
-
-// Postcmspages202603landingPagesfoldersbatchreadReadFoldersWithBodyWithResponse Retrieve folders
-//
-// Retrieve a batch of landing page folders as identified in the request body.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/folders/batch/read (the `Postcmspages202603landingPagesfoldersbatchreadReadFolders` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesfoldersbatchreadReadFoldersWithBodyWithResponse(ctx context.Context, params *Postcmspages202603landingPagesfoldersbatchreadReadFoldersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesfoldersbatchreadReadFoldersResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesfoldersbatchreadReadFoldersWithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesfoldersbatchreadReadFoldersResponse(rsp)
-}
-
-// Postcmspages202603landingPagesfoldersbatchreadReadFoldersWithResponse Retrieve folders
-//
-// Retrieve a batch of landing page folders as identified in the request body.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/folders/batch/read (the `Postcmspages202603landingPagesfoldersbatchreadReadFolders` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesfoldersbatchreadReadFoldersWithResponse(ctx context.Context, params *Postcmspages202603landingPagesfoldersbatchreadReadFoldersParams, body Postcmspages202603landingPagesfoldersbatchreadReadFoldersJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesfoldersbatchreadReadFoldersResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesfoldersbatchreadReadFolders(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesfoldersbatchreadReadFoldersResponse(rsp)
-}
-
-// Postcmspages202603landingPagesfoldersbatchupdateUpdateFoldersWithBodyWithResponse Update folders
-//
-// Update a batch of landing page folders as specified in the request body.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/folders/batch/update (the `Postcmspages202603landingPagesfoldersbatchupdateUpdateFolders` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesfoldersbatchupdateUpdateFoldersWithBodyWithResponse(ctx context.Context, params *Postcmspages202603landingPagesfoldersbatchupdateUpdateFoldersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesfoldersbatchupdateUpdateFoldersResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesfoldersbatchupdateUpdateFoldersWithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesfoldersbatchupdateUpdateFoldersResponse(rsp)
-}
-
-// Postcmspages202603landingPagesfoldersbatchupdateUpdateFoldersWithResponse Update folders
-//
-// Update a batch of landing page folders as specified in the request body.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/folders/batch/update (the `Postcmspages202603landingPagesfoldersbatchupdateUpdateFolders` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesfoldersbatchupdateUpdateFoldersWithResponse(ctx context.Context, params *Postcmspages202603landingPagesfoldersbatchupdateUpdateFoldersParams, body Postcmspages202603landingPagesfoldersbatchupdateUpdateFoldersJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesfoldersbatchupdateUpdateFoldersResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesfoldersbatchupdateUpdateFolders(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesfoldersbatchupdateUpdateFoldersResponse(rsp)
-}
-
-// Deletecmspages202603landingPagesfoldersObjectIdArchiveFolderWithResponse Delete a landing page folder
-//
-// Delete a landing page folder, specified by its ID.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /cms/pages/2026-03/landing-pages/folders/{objectId} (the `Deletecmspages202603landingPagesfoldersObjectIdArchiveFolder` operationId).
-func (c *ClientWithResponses) Deletecmspages202603landingPagesfoldersObjectIdArchiveFolderWithResponse(ctx context.Context, objectId string, params *Deletecmspages202603landingPagesfoldersObjectIdArchiveFolderParams, reqEditors ...RequestEditorFn) (*Deletecmspages202603landingPagesfoldersObjectIdArchiveFolderResponse, error) {
-	rsp, err := c.Deletecmspages202603landingPagesfoldersObjectIdArchiveFolder(ctx, objectId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeletecmspages202603landingPagesfoldersObjectIdArchiveFolderResponse(rsp)
-}
-
-// Getcmspages202603landingPagesfoldersObjectIdGetFolderByIdWithResponse Retrieve a landing page folder
-//
-// Retrieve a landing page folder, specified by its ID.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /cms/pages/2026-03/landing-pages/folders/{objectId} (the `Getcmspages202603landingPagesfoldersObjectIdGetFolderById` operationId).
-func (c *ClientWithResponses) Getcmspages202603landingPagesfoldersObjectIdGetFolderByIdWithResponse(ctx context.Context, objectId string, params *Getcmspages202603landingPagesfoldersObjectIdGetFolderByIdParams, reqEditors ...RequestEditorFn) (*Getcmspages202603landingPagesfoldersObjectIdGetFolderByIdResponse, error) {
-	rsp, err := c.Getcmspages202603landingPagesfoldersObjectIdGetFolderById(ctx, objectId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetcmspages202603landingPagesfoldersObjectIdGetFolderByIdResponse(rsp)
-}
-
-// Patchcmspages202603landingPagesfoldersObjectIdUpdateFolderWithBodyWithResponse Update a landing page folder
-//
-// Partially update a landing page folder, specified by the folder ID. You only need to specify the details values that you are modifying.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /cms/pages/2026-03/landing-pages/folders/{objectId} (the `Patchcmspages202603landingPagesfoldersObjectIdUpdateFolder` operationId).
-func (c *ClientWithResponses) Patchcmspages202603landingPagesfoldersObjectIdUpdateFolderWithBodyWithResponse(ctx context.Context, objectId string, params *Patchcmspages202603landingPagesfoldersObjectIdUpdateFolderParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Patchcmspages202603landingPagesfoldersObjectIdUpdateFolderResponse, error) {
-	rsp, err := c.Patchcmspages202603landingPagesfoldersObjectIdUpdateFolderWithBody(ctx, objectId, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchcmspages202603landingPagesfoldersObjectIdUpdateFolderResponse(rsp)
-}
-
-// Patchcmspages202603landingPagesfoldersObjectIdUpdateFolderWithResponse Update a landing page folder
-//
-// Partially update a landing page folder, specified by the folder ID. You only need to specify the details values that you are modifying.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /cms/pages/2026-03/landing-pages/folders/{objectId} (the `Patchcmspages202603landingPagesfoldersObjectIdUpdateFolder` operationId).
-func (c *ClientWithResponses) Patchcmspages202603landingPagesfoldersObjectIdUpdateFolderWithResponse(ctx context.Context, objectId string, params *Patchcmspages202603landingPagesfoldersObjectIdUpdateFolderParams, body Patchcmspages202603landingPagesfoldersObjectIdUpdateFolderJSONRequestBody, reqEditors ...RequestEditorFn) (*Patchcmspages202603landingPagesfoldersObjectIdUpdateFolderResponse, error) {
-	rsp, err := c.Patchcmspages202603landingPagesfoldersObjectIdUpdateFolder(ctx, objectId, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchcmspages202603landingPagesfoldersObjectIdUpdateFolderResponse(rsp)
-}
-
-// Getcmspages202603landingPagesfoldersObjectIdrevisionsGetFolderPreviousVersionsWithResponse Retrieves previous versions of a folder
-//
-// Retrieves all the previous versions of a landing page folder.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /cms/pages/2026-03/landing-pages/folders/{objectId}/revisions (the `Getcmspages202603landingPagesfoldersObjectIdrevisionsGetFolderPreviousVersions` operationId).
-func (c *ClientWithResponses) Getcmspages202603landingPagesfoldersObjectIdrevisionsGetFolderPreviousVersionsWithResponse(ctx context.Context, objectId string, params *Getcmspages202603landingPagesfoldersObjectIdrevisionsGetFolderPreviousVersionsParams, reqEditors ...RequestEditorFn) (*Getcmspages202603landingPagesfoldersObjectIdrevisionsGetFolderPreviousVersionsResponse, error) {
-	rsp, err := c.Getcmspages202603landingPagesfoldersObjectIdrevisionsGetFolderPreviousVersions(ctx, objectId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetcmspages202603landingPagesfoldersObjectIdrevisionsGetFolderPreviousVersionsResponse(rsp)
-}
-
-// Getcmspages202603landingPagesfoldersObjectIdrevisionsRevisionIdGetFolderPreviousVersionWithResponse Retrieve a previous version of a folder
-//
-// Retrieve a previous version of a folder, specified by the folder ID and revision ID.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /cms/pages/2026-03/landing-pages/folders/{objectId}/revisions/{revisionId} (the `Getcmspages202603landingPagesfoldersObjectIdrevisionsRevisionIdGetFolderPreviousVersion` operationId).
-func (c *ClientWithResponses) Getcmspages202603landingPagesfoldersObjectIdrevisionsRevisionIdGetFolderPreviousVersionWithResponse(ctx context.Context, objectId string, revisionId string, reqEditors ...RequestEditorFn) (*Getcmspages202603landingPagesfoldersObjectIdrevisionsRevisionIdGetFolderPreviousVersionResponse, error) {
-	rsp, err := c.Getcmspages202603landingPagesfoldersObjectIdrevisionsRevisionIdGetFolderPreviousVersion(ctx, objectId, revisionId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetcmspages202603landingPagesfoldersObjectIdrevisionsRevisionIdGetFolderPreviousVersionResponse(rsp)
-}
-
-// Postcmspages202603landingPagesfoldersObjectIdrevisionsRevisionIdrestoreRestoreFolderPreviousVersionWithResponse Restore a previous version of a folder
-//
-// Takes a specified version of a landing page folder and restores it.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/folders/{objectId}/revisions/{revisionId}/restore (the `Postcmspages202603landingPagesfoldersObjectIdrevisionsRevisionIdrestoreRestoreFolderPreviousVersion` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesfoldersObjectIdrevisionsRevisionIdrestoreRestoreFolderPreviousVersionWithResponse(ctx context.Context, objectId string, revisionId string, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesfoldersObjectIdrevisionsRevisionIdrestoreRestoreFolderPreviousVersionResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesfoldersObjectIdrevisionsRevisionIdrestoreRestoreFolderPreviousVersion(ctx, objectId, revisionId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesfoldersObjectIdrevisionsRevisionIdrestoreRestoreFolderPreviousVersionResponse(rsp)
-}
-
-// Postcmspages202603landingPagesmultiLanguageattachToLangGroupAttachToLangGroupWithBodyWithResponse Add a landing page to a multi-language group
-//
-// Attach a landing page to a multi-language group.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/multi-language/attach-to-lang-group (the `Postcmspages202603landingPagesmultiLanguageattachToLangGroupAttachToLangGroup` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesmultiLanguageattachToLangGroupAttachToLangGroupWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesmultiLanguageattachToLangGroupAttachToLangGroupResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesmultiLanguageattachToLangGroupAttachToLangGroupWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesmultiLanguageattachToLangGroupAttachToLangGroupResponse(rsp)
-}
-
-// Postcmspages202603landingPagesmultiLanguageattachToLangGroupAttachToLangGroupWithResponse Add a landing page to a multi-language group
-//
-// Attach a landing page to a multi-language group.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/multi-language/attach-to-lang-group (the `Postcmspages202603landingPagesmultiLanguageattachToLangGroupAttachToLangGroup` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesmultiLanguageattachToLangGroupAttachToLangGroupWithResponse(ctx context.Context, body Postcmspages202603landingPagesmultiLanguageattachToLangGroupAttachToLangGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesmultiLanguageattachToLangGroupAttachToLangGroupResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesmultiLanguageattachToLangGroupAttachToLangGroup(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesmultiLanguageattachToLangGroupAttachToLangGroupResponse(rsp)
-}
-
-// Postcmspages202603landingPagesmultiLanguagecreateLanguageVariationCreateLangVariationWithBodyWithResponse Create a new language variation
-//
-// Create a new language variation from an existing landing page. The variation will be a copy of the draft state of the source page. To preview the content, you can [retrieve the draft of the source landing page](/api-reference/latest/cms/pages/landing-pages/drafts/get-landing-page-draft).
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/multi-language/create-language-variation (the `Postcmspages202603landingPagesmultiLanguagecreateLanguageVariationCreateLangVariation` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesmultiLanguagecreateLanguageVariationCreateLangVariationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesmultiLanguagecreateLanguageVariationCreateLangVariationResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesmultiLanguagecreateLanguageVariationCreateLangVariationWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesmultiLanguagecreateLanguageVariationCreateLangVariationResponse(rsp)
-}
-
-// Postcmspages202603landingPagesmultiLanguagecreateLanguageVariationCreateLangVariationWithResponse Create a new language variation
-//
-// Create a new language variation from an existing landing page. The variation will be a copy of the draft state of the source page. To preview the content, you can [retrieve the draft of the source landing page](/api-reference/latest/cms/pages/landing-pages/drafts/get-landing-page-draft).
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/multi-language/create-language-variation (the `Postcmspages202603landingPagesmultiLanguagecreateLanguageVariationCreateLangVariation` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesmultiLanguagecreateLanguageVariationCreateLangVariationWithResponse(ctx context.Context, body Postcmspages202603landingPagesmultiLanguagecreateLanguageVariationCreateLangVariationJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesmultiLanguagecreateLanguageVariationCreateLangVariationResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesmultiLanguagecreateLanguageVariationCreateLangVariation(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesmultiLanguagecreateLanguageVariationCreateLangVariationResponse(rsp)
-}
-
-// Postcmspages202603landingPagesmultiLanguagedetachFromLangGroupDetachFromLangGroupWithBodyWithResponse Remove a landing page from a multi-language group
-//
-// Detach a landing page from a multi-language group.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/multi-language/detach-from-lang-group (the `Postcmspages202603landingPagesmultiLanguagedetachFromLangGroupDetachFromLangGroup` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesmultiLanguagedetachFromLangGroupDetachFromLangGroupWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesmultiLanguagedetachFromLangGroupDetachFromLangGroupResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesmultiLanguagedetachFromLangGroupDetachFromLangGroupWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesmultiLanguagedetachFromLangGroupDetachFromLangGroupResponse(rsp)
-}
-
-// Postcmspages202603landingPagesmultiLanguagedetachFromLangGroupDetachFromLangGroupWithResponse Remove a landing page from a multi-language group
-//
-// Detach a landing page from a multi-language group.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/multi-language/detach-from-lang-group (the `Postcmspages202603landingPagesmultiLanguagedetachFromLangGroupDetachFromLangGroup` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesmultiLanguagedetachFromLangGroupDetachFromLangGroupWithResponse(ctx context.Context, body Postcmspages202603landingPagesmultiLanguagedetachFromLangGroupDetachFromLangGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesmultiLanguagedetachFromLangGroupDetachFromLangGroupResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesmultiLanguagedetachFromLangGroupDetachFromLangGroup(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesmultiLanguagedetachFromLangGroupDetachFromLangGroupResponse(rsp)
-}
-
-// Putcmspages202603landingPagesmultiLanguagesetNewLangPrimarySetLangPrimaryWithBodyWithResponse Set a new primary language
-//
-// Set a landing page as the primary language of a multi-language group.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /cms/pages/2026-03/landing-pages/multi-language/set-new-lang-primary (the `Putcmspages202603landingPagesmultiLanguagesetNewLangPrimarySetLangPrimary` operationId).
-func (c *ClientWithResponses) Putcmspages202603landingPagesmultiLanguagesetNewLangPrimarySetLangPrimaryWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Putcmspages202603landingPagesmultiLanguagesetNewLangPrimarySetLangPrimaryResponse, error) {
-	rsp, err := c.Putcmspages202603landingPagesmultiLanguagesetNewLangPrimarySetLangPrimaryWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePutcmspages202603landingPagesmultiLanguagesetNewLangPrimarySetLangPrimaryResponse(rsp)
-}
-
-// Putcmspages202603landingPagesmultiLanguagesetNewLangPrimarySetLangPrimaryWithResponse Set a new primary language
-//
-// Set a landing page as the primary language of a multi-language group.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /cms/pages/2026-03/landing-pages/multi-language/set-new-lang-primary (the `Putcmspages202603landingPagesmultiLanguagesetNewLangPrimarySetLangPrimary` operationId).
-func (c *ClientWithResponses) Putcmspages202603landingPagesmultiLanguagesetNewLangPrimarySetLangPrimaryWithResponse(ctx context.Context, body Putcmspages202603landingPagesmultiLanguagesetNewLangPrimarySetLangPrimaryJSONRequestBody, reqEditors ...RequestEditorFn) (*Putcmspages202603landingPagesmultiLanguagesetNewLangPrimarySetLangPrimaryResponse, error) {
-	rsp, err := c.Putcmspages202603landingPagesmultiLanguagesetNewLangPrimarySetLangPrimary(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePutcmspages202603landingPagesmultiLanguagesetNewLangPrimarySetLangPrimaryResponse(rsp)
-}
-
-// Postcmspages202603landingPagesmultiLanguageupdateLanguagesUpdateLangsWithBodyWithResponse Update languages of multi-language group
-//
-// Explicitly set new languages for each landing page in a multi-language group.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/multi-language/update-languages (the `Postcmspages202603landingPagesmultiLanguageupdateLanguagesUpdateLangs` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesmultiLanguageupdateLanguagesUpdateLangsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesmultiLanguageupdateLanguagesUpdateLangsResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesmultiLanguageupdateLanguagesUpdateLangsWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesmultiLanguageupdateLanguagesUpdateLangsResponse(rsp)
-}
-
-// Postcmspages202603landingPagesmultiLanguageupdateLanguagesUpdateLangsWithResponse Update languages of multi-language group
-//
-// Explicitly set new languages for each landing page in a multi-language group.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /cms/pages/2026-03/landing-pages/multi-language/update-languages (the `Postcmspages202603landingPagesmultiLanguageupdateLanguagesUpdateLangs` operationId).
-func (c *ClientWithResponses) Postcmspages202603landingPagesmultiLanguageupdateLanguagesUpdateLangsWithResponse(ctx context.Context, body Postcmspages202603landingPagesmultiLanguageupdateLanguagesUpdateLangsJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcmspages202603landingPagesmultiLanguageupdateLanguagesUpdateLangsResponse, error) {
-	rsp, err := c.Postcmspages202603landingPagesmultiLanguageupdateLanguagesUpdateLangs(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcmspages202603landingPagesmultiLanguageupdateLanguagesUpdateLangsResponse(rsp)
-}
-
 // Postcmspages202603landingPagesscheduleScheduleWithBodyWithResponse Schedule landing page publishing
 //
 // Schedule a landing page to be published.
@@ -10367,7 +9752,7 @@ func (c *ClientWithResponses) Patchcrmobjects202603ordersOrderIdWithResponse(ctx
 	return ParsePatchcrmobjects202603ordersOrderIdResponse(rsp)
 }
 
-// Getcrmobjects202603partnerClientsWithResponse Retrieve a list of partner clients.
+// Getcrmobjects202603partnerClientsWithResponse Retrieve partner clients
 //
 // Retrieve a list of partner clients with optional filtering by deleted status, associations, and specific properties. The response can be paginated using the 'after' parameter.
 //
@@ -10382,9 +9767,9 @@ func (c *ClientWithResponses) Getcrmobjects202603partnerClientsWithResponse(ctx 
 	return ParseGetcrmobjects202603partnerClientsResponse(rsp)
 }
 
-// Postcrmobjects202603partnerClientsbatchreadWithBodyWithResponse Retrieve a batch of partner client objects.
+// Postcrmobjects202603partnerClientsbatchreadWithBodyWithResponse Batch retrieve partner clients
 //
-// Retrieve multiple partner client objects in a single request by specifying their IDs. This endpoint is useful for efficiently accessing data for multiple clients at once, particularly when integrating with third-party systems.
+// Retrieve multiple partner clients in a single request by specifying their IDs. This endpoint is useful for efficiently accessing data for multiple clients at once, particularly when integrating with third-party systems.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10397,9 +9782,9 @@ func (c *ClientWithResponses) Postcrmobjects202603partnerClientsbatchreadWithBod
 	return ParsePostcrmobjects202603partnerClientsbatchreadResponse(rsp)
 }
 
-// Postcrmobjects202603partnerClientsbatchreadWithResponse Retrieve a batch of partner client objects.
+// Postcrmobjects202603partnerClientsbatchreadWithResponse Batch retrieve partner clients
 //
-// Retrieve multiple partner client objects in a single request by specifying their IDs. This endpoint is useful for efficiently accessing data for multiple clients at once, particularly when integrating with third-party systems.
+// Retrieve multiple partner clients in a single request by specifying their IDs. This endpoint is useful for efficiently accessing data for multiple clients at once, particularly when integrating with third-party systems.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10412,37 +9797,7 @@ func (c *ClientWithResponses) Postcrmobjects202603partnerClientsbatchreadWithRes
 	return ParsePostcrmobjects202603partnerClientsbatchreadResponse(rsp)
 }
 
-// Postcrmobjects202603partnerClientsbatchupdateWithBodyWithResponse Update multiple partner client records in a single request.
-//
-// This endpoint allows you to update several partner client records at once by providing a batch of CRM object records with their respective IDs and properties. It is useful for synchronizing data across systems or making bulk updates efficiently.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /crm/objects/2026-03/partner_clients/batch/update (the `Postcrmobjects202603partnerClientsbatchupdate` operationId).
-func (c *ClientWithResponses) Postcrmobjects202603partnerClientsbatchupdateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcrmobjects202603partnerClientsbatchupdateResponse, error) {
-	rsp, err := c.Postcrmobjects202603partnerClientsbatchupdateWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcrmobjects202603partnerClientsbatchupdateResponse(rsp)
-}
-
-// Postcrmobjects202603partnerClientsbatchupdateWithResponse Update multiple partner client records in a single request.
-//
-// This endpoint allows you to update several partner client records at once by providing a batch of CRM object records with their respective IDs and properties. It is useful for synchronizing data across systems or making bulk updates efficiently.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /crm/objects/2026-03/partner_clients/batch/update (the `Postcrmobjects202603partnerClientsbatchupdate` operationId).
-func (c *ClientWithResponses) Postcrmobjects202603partnerClientsbatchupdateWithResponse(ctx context.Context, body Postcrmobjects202603partnerClientsbatchupdateJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcrmobjects202603partnerClientsbatchupdateResponse, error) {
-	rsp, err := c.Postcrmobjects202603partnerClientsbatchupdate(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostcrmobjects202603partnerClientsbatchupdateResponse(rsp)
-}
-
-// Postcrmobjects202603partnerClientssearchWithBodyWithResponse Search for partner clients using specified criteria.
+// Postcrmobjects202603partnerClientssearchWithBodyWithResponse Search partner clients
 //
 // Execute a search for partner clients based on defined filters, properties, and sorting options. This endpoint allows you to retrieve partner client data that matches the search criteria, facilitating integration and data synchronization with third-party systems.
 //
@@ -10457,7 +9812,7 @@ func (c *ClientWithResponses) Postcrmobjects202603partnerClientssearchWithBodyWi
 	return ParsePostcrmobjects202603partnerClientssearchResponse(rsp)
 }
 
-// Postcrmobjects202603partnerClientssearchWithResponse Search for partner clients using specified criteria.
+// Postcrmobjects202603partnerClientssearchWithResponse Search partner clients
 //
 // Execute a search for partner clients based on defined filters, properties, and sorting options. This endpoint allows you to retrieve partner client data that matches the search criteria, facilitating integration and data synchronization with third-party systems.
 //
@@ -10472,7 +9827,7 @@ func (c *ClientWithResponses) Postcrmobjects202603partnerClientssearchWithRespon
 	return ParsePostcrmobjects202603partnerClientssearchResponse(rsp)
 }
 
-// Getcrmobjects202603partnerClientsPartnerClientIdWithResponse Retrieve details of a specific partner client.
+// Getcrmobjects202603partnerClientsPartnerClientIdWithResponse Retrieve a partner client
 //
 // Retrieve detailed information about a specific partner client, including selected properties and associations. This endpoint is useful for accessing comprehensive client data for analysis or integration purposes.
 //
@@ -10485,51 +9840,6 @@ func (c *ClientWithResponses) Getcrmobjects202603partnerClientsPartnerClientIdWi
 		return nil, err
 	}
 	return ParseGetcrmobjects202603partnerClientsPartnerClientIdResponse(rsp)
-}
-
-// Patchcrmobjects202603partnerClientsPartnerClientIdWithBodyWithResponse Update properties of a specific partner client.
-//
-// Update the specified properties of an existing partner client.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /crm/objects/2026-03/partner_clients/{partnerClientId} (the `Patchcrmobjects202603partnerClientsPartnerClientId` operationId).
-func (c *ClientWithResponses) Patchcrmobjects202603partnerClientsPartnerClientIdWithBodyWithResponse(ctx context.Context, partnerClientId string, params *Patchcrmobjects202603partnerClientsPartnerClientIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Patchcrmobjects202603partnerClientsPartnerClientIdResponse, error) {
-	rsp, err := c.Patchcrmobjects202603partnerClientsPartnerClientIdWithBody(ctx, partnerClientId, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchcrmobjects202603partnerClientsPartnerClientIdResponse(rsp)
-}
-
-// Patchcrmobjects202603partnerClientsPartnerClientIdWithResponse Update properties of a specific partner client.
-//
-// Update the specified properties of an existing partner client.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /crm/objects/2026-03/partner_clients/{partnerClientId} (the `Patchcrmobjects202603partnerClientsPartnerClientId` operationId).
-func (c *ClientWithResponses) Patchcrmobjects202603partnerClientsPartnerClientIdWithResponse(ctx context.Context, partnerClientId string, params *Patchcrmobjects202603partnerClientsPartnerClientIdParams, body Patchcrmobjects202603partnerClientsPartnerClientIdJSONRequestBody, reqEditors ...RequestEditorFn) (*Patchcrmobjects202603partnerClientsPartnerClientIdResponse, error) {
-	rsp, err := c.Patchcrmobjects202603partnerClientsPartnerClientId(ctx, partnerClientId, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchcrmobjects202603partnerClientsPartnerClientIdResponse(rsp)
-}
-
-// Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeWithResponse List associations of a partner client by type
-//
-// Retrieve a list of associations for a specific partner client based on the specified object type.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /crm/objects/2026-03/partner_clients/{partnerClientId}/associations/{toObjectType} (the `Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectType` operationId).
-func (c *ClientWithResponses) Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeWithResponse(ctx context.Context, partnerClientId string, toObjectType string, params *Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeParams, reqEditors ...RequestEditorFn) (*Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeResponse, error) {
-	rsp, err := c.Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectType(ctx, partnerClientId, toObjectType, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeResponse(rsp)
 }
 
 // Getcrmobjects202603partnerServicesWithResponse Retrieve partner services
@@ -11543,7 +10853,7 @@ func (c *ClientWithResponses) Patchcrmobjects202603projectsProjectIdWithResponse
 	return ParsePatchcrmobjects202603projectsProjectIdResponse(rsp)
 }
 
-// Getcrmobjects202603quotesGetPageWithResponse List
+// Getcrmobjects202603quotesGetPageWithResponse Retrieve quotes
 //
 // Read a page of quotes. Control what is returned via the `properties` query param.
 //
@@ -11558,7 +10868,7 @@ func (c *ClientWithResponses) Getcrmobjects202603quotesGetPageWithResponse(ctx c
 	return ParseGetcrmobjects202603quotesGetPageResponse(rsp)
 }
 
-// Postcrmobjects202603quotesCreateWithBodyWithResponse Create
+// Postcrmobjects202603quotesCreateWithBodyWithResponse Create quote
 //
 // Create a quote with the given properties and return a copy of the object, including the ID. Documentation and examples for creating standard quotes is provided.
 //
@@ -11573,7 +10883,7 @@ func (c *ClientWithResponses) Postcrmobjects202603quotesCreateWithBodyWithRespon
 	return ParsePostcrmobjects202603quotesCreateResponse(rsp)
 }
 
-// Postcrmobjects202603quotesCreateWithResponse Create
+// Postcrmobjects202603quotesCreateWithResponse Create quote
 //
 // Create a quote with the given properties and return a copy of the object, including the ID. Documentation and examples for creating standard quotes is provided.
 //
@@ -11588,7 +10898,7 @@ func (c *ClientWithResponses) Postcrmobjects202603quotesCreateWithResponse(ctx c
 	return ParsePostcrmobjects202603quotesCreateResponse(rsp)
 }
 
-// Postcrmobjects202603quotesbatcharchiveArchiveWithBodyWithResponse Archive a batch of quotes by ID
+// Postcrmobjects202603quotesbatcharchiveArchiveWithBodyWithResponse Batch delete quotes
 //
 // Archive multiple quotes by their IDs in a single request, effectively moving them to the recycling bin.
 //
@@ -11603,7 +10913,7 @@ func (c *ClientWithResponses) Postcrmobjects202603quotesbatcharchiveArchiveWithB
 	return ParsePostcrmobjects202603quotesbatcharchiveArchiveResponse(rsp)
 }
 
-// Postcrmobjects202603quotesbatcharchiveArchiveWithResponse Archive a batch of quotes by ID
+// Postcrmobjects202603quotesbatcharchiveArchiveWithResponse Batch delete quotes
 //
 // Archive multiple quotes by their IDs in a single request, effectively moving them to the recycling bin.
 //
@@ -11618,7 +10928,7 @@ func (c *ClientWithResponses) Postcrmobjects202603quotesbatcharchiveArchiveWithR
 	return ParsePostcrmobjects202603quotesbatcharchiveArchiveResponse(rsp)
 }
 
-// Postcrmobjects202603quotesbatchcreateCreateWithBodyWithResponse Create a batch of quotes
+// Postcrmobjects202603quotesbatchcreateCreateWithBodyWithResponse Batch create quotes
 //
 // Create multiple quotes in a single request by providing a batch of quote objects, each with its own properties and optional associations.
 //
@@ -11633,7 +10943,7 @@ func (c *ClientWithResponses) Postcrmobjects202603quotesbatchcreateCreateWithBod
 	return ParsePostcrmobjects202603quotesbatchcreateCreateResponse(rsp)
 }
 
-// Postcrmobjects202603quotesbatchcreateCreateWithResponse Create a batch of quotes
+// Postcrmobjects202603quotesbatchcreateCreateWithResponse Batch create quotes
 //
 // Create multiple quotes in a single request by providing a batch of quote objects, each with its own properties and optional associations.
 //
@@ -11648,7 +10958,7 @@ func (c *ClientWithResponses) Postcrmobjects202603quotesbatchcreateCreateWithRes
 	return ParsePostcrmobjects202603quotesbatchcreateCreateResponse(rsp)
 }
 
-// Postcrmobjects202603quotesbatchreadReadWithBodyWithResponse Read a batch of quotes by internal ID, or unique property values
+// Postcrmobjects202603quotesbatchreadReadWithBodyWithResponse Batch retrieve quotes
 //
 // Retrieve records by record ID or include the `idProperty` parameter to retrieve records by a custom unique value property.
 //
@@ -11663,7 +10973,7 @@ func (c *ClientWithResponses) Postcrmobjects202603quotesbatchreadReadWithBodyWit
 	return ParsePostcrmobjects202603quotesbatchreadReadResponse(rsp)
 }
 
-// Postcrmobjects202603quotesbatchreadReadWithResponse Read a batch of quotes by internal ID, or unique property values
+// Postcrmobjects202603quotesbatchreadReadWithResponse Batch retrieve quotes
 //
 // Retrieve records by record ID or include the `idProperty` parameter to retrieve records by a custom unique value property.
 //
@@ -11678,7 +10988,7 @@ func (c *ClientWithResponses) Postcrmobjects202603quotesbatchreadReadWithRespons
 	return ParsePostcrmobjects202603quotesbatchreadReadResponse(rsp)
 }
 
-// Postcrmobjects202603quotesbatchupdateUpdateWithBodyWithResponse Update a batch of quotes by internal ID, or unique property values
+// Postcrmobjects202603quotesbatchupdateUpdateWithBodyWithResponse Batch update quotes
 //
 // Update multiple quotes using their internal IDs or unique property values. This endpoint allows batch processing of quote updates, ensuring efficient management of multiple records in a single request.
 //
@@ -11693,7 +11003,7 @@ func (c *ClientWithResponses) Postcrmobjects202603quotesbatchupdateUpdateWithBod
 	return ParsePostcrmobjects202603quotesbatchupdateUpdateResponse(rsp)
 }
 
-// Postcrmobjects202603quotesbatchupdateUpdateWithResponse Update a batch of quotes by internal ID, or unique property values
+// Postcrmobjects202603quotesbatchupdateUpdateWithResponse Batch update quotes
 //
 // Update multiple quotes using their internal IDs or unique property values. This endpoint allows batch processing of quote updates, ensuring efficient management of multiple records in a single request.
 //
@@ -11708,7 +11018,7 @@ func (c *ClientWithResponses) Postcrmobjects202603quotesbatchupdateUpdateWithRes
 	return ParsePostcrmobjects202603quotesbatchupdateUpdateResponse(rsp)
 }
 
-// Postcrmobjects202603quotesbatchupsertUpsertWithBodyWithResponse Create or update a batch of quotes by unique property values
+// Postcrmobjects202603quotesbatchupsertUpsertWithBodyWithResponse Upsert quotes
 //
 // Create or update records identified by a unique property value as specified by the `idProperty` query param. `idProperty` query param refers to a property whose values are unique for the object.
 //
@@ -11723,7 +11033,7 @@ func (c *ClientWithResponses) Postcrmobjects202603quotesbatchupsertUpsertWithBod
 	return ParsePostcrmobjects202603quotesbatchupsertUpsertResponse(rsp)
 }
 
-// Postcrmobjects202603quotesbatchupsertUpsertWithResponse Create or update a batch of quotes by unique property values
+// Postcrmobjects202603quotesbatchupsertUpsertWithResponse Upsert quotes
 //
 // Create or update records identified by a unique property value as specified by the `idProperty` query param. `idProperty` query param refers to a property whose values are unique for the object.
 //
@@ -11738,7 +11048,7 @@ func (c *ClientWithResponses) Postcrmobjects202603quotesbatchupsertUpsertWithRes
 	return ParsePostcrmobjects202603quotesbatchupsertUpsertResponse(rsp)
 }
 
-// Postcrmobjects202603quotessearchDoSearchWithBodyWithResponse Search for quotes using specified criteria.
+// Postcrmobjects202603quotessearchDoSearchWithBodyWithResponse Search quotes
 //
 // Execute a search for quotes based on the criteria defined in the request body, such as filters, properties, and sorting options. This endpoint allows for detailed querying of quote records to retrieve specific data sets.
 //
@@ -11753,7 +11063,7 @@ func (c *ClientWithResponses) Postcrmobjects202603quotessearchDoSearchWithBodyWi
 	return ParsePostcrmobjects202603quotessearchDoSearchResponse(rsp)
 }
 
-// Postcrmobjects202603quotessearchDoSearchWithResponse Search for quotes using specified criteria.
+// Postcrmobjects202603quotessearchDoSearchWithResponse Search quotes
 //
 // Execute a search for quotes based on the criteria defined in the request body, such as filters, properties, and sorting options. This endpoint allows for detailed querying of quote records to retrieve specific data sets.
 //
@@ -11768,7 +11078,7 @@ func (c *ClientWithResponses) Postcrmobjects202603quotessearchDoSearchWithRespon
 	return ParsePostcrmobjects202603quotessearchDoSearchResponse(rsp)
 }
 
-// Deletecrmobjects202603quotesQuoteIdArchiveWithResponse Archive
+// Deletecrmobjects202603quotesQuoteIdArchiveWithResponse Delete quote
 //
 // Move an Object identified by `{quoteId}` to the recycling bin.
 //
@@ -11783,7 +11093,7 @@ func (c *ClientWithResponses) Deletecrmobjects202603quotesQuoteIdArchiveWithResp
 	return ParseDeletecrmobjects202603quotesQuoteIdArchiveResponse(rsp)
 }
 
-// Getcrmobjects202603quotesQuoteIdGetByIdWithResponse Read
+// Getcrmobjects202603quotesQuoteIdGetByIdWithResponse Retrieve quote
 //
 // Read an Object identified by `{quoteId}`. `{quoteId}` refers to the internal object ID by default, or optionally any unique property value as specified by the `idProperty` query param.  Control what is returned via the `properties` query param.
 //
@@ -11798,7 +11108,7 @@ func (c *ClientWithResponses) Getcrmobjects202603quotesQuoteIdGetByIdWithRespons
 	return ParseGetcrmobjects202603quotesQuoteIdGetByIdResponse(rsp)
 }
 
-// Patchcrmobjects202603quotesQuoteIdUpdateWithBodyWithResponse Update
+// Patchcrmobjects202603quotesQuoteIdUpdateWithBodyWithResponse Update quote
 //
 // Perform a partial update of an Object identified by `{quoteId}`or optionally a unique property value as specified by the `idProperty` query param. `{quoteId}` refers to the internal object ID by default, and the `idProperty` query param refers to a property whose values are unique for the object. Provided property values will be overwritten. Read-only and non-existent properties will result in an error. Properties values can be cleared by passing an empty string.
 //
@@ -11813,7 +11123,7 @@ func (c *ClientWithResponses) Patchcrmobjects202603quotesQuoteIdUpdateWithBodyWi
 	return ParsePatchcrmobjects202603quotesQuoteIdUpdateResponse(rsp)
 }
 
-// Patchcrmobjects202603quotesQuoteIdUpdateWithResponse Update
+// Patchcrmobjects202603quotesQuoteIdUpdateWithResponse Update quote
 //
 // Perform a partial update of an Object identified by `{quoteId}`or optionally a unique property value as specified by the `idProperty` query param. `{quoteId}` refers to the internal object ID by default, and the `idProperty` query param refers to a property whose values are unique for the object. Provided property values will be overwritten. Read-only and non-existent properties will result in an error. Properties values can be cleared by passing an empty string.
 //
@@ -15190,6 +14500,21 @@ func (c *ClientWithResponses) Postfiles202603foldersupdateasyncUpdatePropertiesR
 		return nil, err
 	}
 	return ParsePostfiles202603foldersupdateasyncUpdatePropertiesRecursivelyResponse(rsp)
+}
+
+// Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusWithResponse Retrieve status
+//
+// Retrieve the status of an asynchronous folder update task in HubSpot. This endpoint allows you to check the progress of a folder update operation by providing the task ID. It returns details about the task's status, including whether it is pending, processing, canceled, or complete.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /files/2026-03/folders/update/async/tasks/{taskId}/status (the `Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus` operationId).
+func (c *ClientWithResponses) Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusWithResponse(ctx context.Context, taskId string, reqEditors ...RequestEditorFn) (*Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse, error) {
+	rsp, err := c.Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus(ctx, taskId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse(rsp)
 }
 
 // Deletefiles202603foldersFolderIdArchiveWithResponse Delete folder
@@ -20021,6 +19346,675 @@ func ParsePostautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4
 	response := &Postautomationactions202603AppIdDefinitionIdrequiresObjectautomationv4actionsAppIdDefinitionIdrequiresObjectResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetautomationactions202603AppIdDefinitionIdrevisionsGetPageResponse parses an HTTP response from a Getautomationactions202603AppIdDefinitionIdrevisionsGetPageWithResponse call
+func ParseGetautomationactions202603AppIdDefinitionIdrevisionsGetPageResponse(rsp *http.Response) (*Getautomationactions202603AppIdDefinitionIdrevisionsGetPageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getautomationactions202603AppIdDefinitionIdrevisionsGetPageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CollectionResponsePublicActionRevisionForwardPaging
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetautomationactions202603AppIdDefinitionIdrevisionsRevisionIdGetByIdResponse parses an HTTP response from a Getautomationactions202603AppIdDefinitionIdrevisionsRevisionIdGetByIdWithResponse call
+func ParseGetautomationactions202603AppIdDefinitionIdrevisionsRevisionIdGetByIdResponse(rsp *http.Response) (*Getautomationactions202603AppIdDefinitionIdrevisionsRevisionIdGetByIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getautomationactions202603AppIdDefinitionIdrevisionsRevisionIdGetByIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicActionRevision
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostautomationactionscallbacks202603completeCompleteBatchResponse parses an HTTP response from a Postautomationactionscallbacks202603completeCompleteBatchWithResponse call
+func ParsePostautomationactionscallbacks202603completeCompleteBatchResponse(rsp *http.Response) (*Postautomationactionscallbacks202603completeCompleteBatchResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postautomationactionscallbacks202603completeCompleteBatchResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParsePostautomationactionscallbacks202603CallbackIdcompleteCompleteResponse parses an HTTP response from a Postautomationactionscallbacks202603CallbackIdcompleteCompleteWithResponse call
+func ParsePostautomationactionscallbacks202603CallbackIdcompleteCompleteResponse(rsp *http.Response) (*Postautomationactionscallbacks202603CallbackIdcompleteCompleteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postautomationactionscallbacks202603CallbackIdcompleteCompleteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetautomationsequences202603automationsequences202603Response parses an HTTP response from a Getautomationsequences202603automationsequences202603WithResponse call
+func ParseGetautomationsequences202603automationsequences202603Response(rsp *http.Response) (*Getautomationsequences202603automationsequences202603Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getautomationsequences202603automationsequences202603Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CollectionResponseWithTotalPublicSequenceLiteResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostautomationsequences202603enrollmentsResponse parses an HTTP response from a Postautomationsequences202603enrollmentsWithResponse call
+func ParsePostautomationsequences202603enrollmentsResponse(rsp *http.Response) (*Postautomationsequences202603enrollmentsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postautomationsequences202603enrollmentsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicSequenceEnrollmentLiteResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetautomationsequences202603enrollmentscontactContactIdResponse parses an HTTP response from a Getautomationsequences202603enrollmentscontactContactIdWithResponse call
+func ParseGetautomationsequences202603enrollmentscontactContactIdResponse(rsp *http.Response) (*Getautomationsequences202603enrollmentscontactContactIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getautomationsequences202603enrollmentscontactContactIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicSequenceEnrollmentResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetautomationsequences202603SequenceIdResponse parses an HTTP response from a Getautomationsequences202603SequenceIdWithResponse call
+func ParseGetautomationsequences202603SequenceIdResponse(rsp *http.Response) (*Getautomationsequences202603SequenceIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getautomationsequences202603SequenceIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicSequenceResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetbusinessUnitspublic202603businessUnitsuserUserIdGetByUserIDResponse parses an HTTP response from a GetbusinessUnitspublic202603businessUnitsuserUserIdGetByUserIDWithResponse call
+func ParseGetbusinessUnitspublic202603businessUnitsuserUserIdGetByUserIDResponse(rsp *http.Response) (*GetbusinessUnitspublic202603businessUnitsuserUserIdGetByUserIDResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetbusinessUnitspublic202603businessUnitsuserUserIdGetByUserIDResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CollectionResponsePublicBusinessUnitNoPaging
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetcmsauditLogs202603cmsauditLogsv3Response parses an HTTP response from a GetcmsauditLogs202603cmsauditLogsv3WithResponse call
+func ParseGetcmsauditLogs202603cmsauditLogsv3Response(rsp *http.Response) (*GetcmsauditLogs202603cmsauditLogsv3Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetcmsauditLogs202603cmsauditLogsv3Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CollectionResponsePublicAuditLog
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostcmsauditLogs202603exportcmsauditLogs202603exportResponse parses an HTTP response from a PostcmsauditLogs202603exportcmsauditLogs202603exportWithResponse call
+func ParsePostcmsauditLogs202603exportcmsauditLogs202603exportResponse(rsp *http.Response) (*PostcmsauditLogs202603exportcmsauditLogs202603exportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostcmsauditLogs202603exportcmsauditLogs202603exportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetcmsblogSettings202603settingsResponse parses an HTTP response from a GetcmsblogSettings202603settingsWithResponse call
+func ParseGetcmsblogSettings202603settingsResponse(rsp *http.Response) (*GetcmsblogSettings202603settingsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetcmsblogSettings202603settingsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CollectionResponseWithTotalBlog
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostcmsblogSettings202603settingsmultiLanguageattachToLangGroupResponse parses an HTTP response from a PostcmsblogSettings202603settingsmultiLanguageattachToLangGroupWithResponse call
+func ParsePostcmsblogSettings202603settingsmultiLanguageattachToLangGroupResponse(rsp *http.Response) (*PostcmsblogSettings202603settingsmultiLanguageattachToLangGroupResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostcmsblogSettings202603settingsmultiLanguageattachToLangGroupResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParsePostcmsblogSettings202603settingsmultiLanguagecreateLanguageVariationResponse parses an HTTP response from a PostcmsblogSettings202603settingsmultiLanguagecreateLanguageVariationWithResponse call
+func ParsePostcmsblogSettings202603settingsmultiLanguagecreateLanguageVariationResponse(rsp *http.Response) (*PostcmsblogSettings202603settingsmultiLanguagecreateLanguageVariationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostcmsblogSettings202603settingsmultiLanguagecreateLanguageVariationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Blog
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostcmsblogSettings202603settingsmultiLanguagedetachFromLangGroupResponse parses an HTTP response from a PostcmsblogSettings202603settingsmultiLanguagedetachFromLangGroupWithResponse call
+func ParsePostcmsblogSettings202603settingsmultiLanguagedetachFromLangGroupResponse(rsp *http.Response) (*PostcmsblogSettings202603settingsmultiLanguagedetachFromLangGroupResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostcmsblogSettings202603settingsmultiLanguagedetachFromLangGroupResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParsePutcmsblogSettings202603settingsmultiLanguagesetNewLangPrimaryResponse parses an HTTP response from a PutcmsblogSettings202603settingsmultiLanguagesetNewLangPrimaryWithResponse call
+func ParsePutcmsblogSettings202603settingsmultiLanguagesetNewLangPrimaryResponse(rsp *http.Response) (*PutcmsblogSettings202603settingsmultiLanguagesetNewLangPrimaryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutcmsblogSettings202603settingsmultiLanguagesetNewLangPrimaryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParsePostcmsblogSettings202603settingsmultiLanguageupdateLanguagesResponse parses an HTTP response from a PostcmsblogSettings202603settingsmultiLanguageupdateLanguagesWithResponse call
+func ParsePostcmsblogSettings202603settingsmultiLanguageupdateLanguagesResponse(rsp *http.Response) (*PostcmsblogSettings202603settingsmultiLanguageupdateLanguagesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostcmsblogSettings202603settingsmultiLanguageupdateLanguagesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetcmsblogSettings202603settingsBlogIdResponse parses an HTTP response from a GetcmsblogSettings202603settingsBlogIdWithResponse call
+func ParseGetcmsblogSettings202603settingsBlogIdResponse(rsp *http.Response) (*GetcmsblogSettings202603settingsBlogIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetcmsblogSettings202603settingsBlogIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Blog
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetcmsblogSettings202603settingsBlogIdrevisionsResponse parses an HTTP response from a GetcmsblogSettings202603settingsBlogIdrevisionsWithResponse call
+func ParseGetcmsblogSettings202603settingsBlogIdrevisionsResponse(rsp *http.Response) (*GetcmsblogSettings202603settingsBlogIdrevisionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetcmsblogSettings202603settingsBlogIdrevisionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CollectionResponseWithTotalBlogVersion
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetcmsblogSettings202603settingsBlogIdrevisionsRevisionIdResponse parses an HTTP response from a GetcmsblogSettings202603settingsBlogIdrevisionsRevisionIdWithResponse call
+func ParseGetcmsblogSettings202603settingsBlogIdrevisionsRevisionIdResponse(rsp *http.Response) (*GetcmsblogSettings202603settingsBlogIdrevisionsRevisionIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetcmsblogSettings202603settingsBlogIdrevisionsRevisionIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BlogVersion
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetcmsblogs202603authorsGetPageResponse parses an HTTP response from a Getcmsblogs202603authorsGetPageWithResponse call
+func ParseGetcmsblogs202603authorsGetPageResponse(rsp *http.Response) (*Getcmsblogs202603authorsGetPageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getcmsblogs202603authorsGetPageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CollectionResponseWithTotalBlogAuthorForwardPaging
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostcmsblogs202603authorsCreateResponse parses an HTTP response from a Postcmsblogs202603authorsCreateWithResponse call
+func ParsePostcmsblogs202603authorsCreateResponse(rsp *http.Response) (*Postcmsblogs202603authorsCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postcmsblogs202603authorsCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest BlogAuthor
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 201:
+		var headers Postcmsblogs202603authorsCreateResponse201Headers
+		if values := rsp.Header.Values("Location"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Location", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.Location = &value
+		}
+		response.Headers201 = &headers
+	}
+
+	return response, nil
+}
+
+// ParsePostcmsblogs202603authorsbatcharchiveArchiveBatchResponse parses an HTTP response from a Postcmsblogs202603authorsbatcharchiveArchiveBatchWithResponse call
+func ParsePostcmsblogs202603authorsbatcharchiveArchiveBatchResponse(rsp *http.Response) (*Postcmsblogs202603authorsbatcharchiveArchiveBatchResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postcmsblogs202603authorsbatcharchiveArchiveBatchResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 207:
+		var dest BatchResponseBlogAuthorWithErrors
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON207 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostcmsblogs202603authorsbatchcreateCreateBatchResponse parses an HTTP response from a Postcmsblogs202603authorsbatchcreateCreateBatchWithResponse call
+func ParsePostcmsblogs202603authorsbatchcreateCreateBatchResponse(rsp *http.Response) (*Postcmsblogs202603authorsbatchcreateCreateBatchResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postcmsblogs202603authorsbatchcreateCreateBatchResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest BatchResponseBlogAuthor
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 207:
+		var dest BatchResponseBlogAuthorWithErrors
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON207 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostcmsblogs202603authorsbatchreadReadBatchResponse parses an HTTP response from a Postcmsblogs202603authorsbatchreadReadBatchWithResponse call
+func ParsePostcmsblogs202603authorsbatchreadReadBatchResponse(rsp *http.Response) (*Postcmsblogs202603authorsbatchreadReadBatchResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postcmsblogs202603authorsbatchreadReadBatchResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BatchResponseBlogAuthor
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 207:
+		var dest BatchResponseBlogAuthorWithErrors
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON207 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostcmsblogs202603authorsbatchupdateUpdateBatchResponse parses an HTTP response from a Postcmsblogs202603authorsbatchupdateUpdateBatchWithResponse call
+func ParsePostcmsblogs202603authorsbatchupdateUpdateBatchResponse(rsp *http.Response) (*Postcmsblogs202603authorsbatchupdateUpdateBatchResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postcmsblogs202603authorsbatchupdateUpdateBatchResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BatchResponseBlogAuthor
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 207:
+		var dest BatchResponseBlogAuthorWithErrors
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON207 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetcmsblogs202603authorscursorcmsblogsv3authorscursorResponse parses an HTTP response from a Getcmsblogs202603authorscursorcmsblogsv3authorscursorWithResponse call
+func ParseGetcmsblogs202603authorscursorcmsblogsv3authorscursorResponse(rsp *http.Response) (*Getcmsblogs202603authorscursorcmsblogsv3authorscursorResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getcmsblogs202603authorscursorcmsblogsv3authorscursorResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CursorPagedResultBlogAuthorLong
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil

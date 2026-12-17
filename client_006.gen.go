@@ -16472,7 +16472,7 @@ func (c *Client) Patchcrmobjects202603ordersOrderId(ctx context.Context, orderId
 	return c.Client.Do(req)
 }
 
-// Getcrmobjects202603partnerClients Retrieve a list of partner clients.
+// Getcrmobjects202603partnerClients Retrieve partner clients
 //
 // Retrieve a list of partner clients with optional filtering by deleted status, associations, and specific properties. The response can be paginated using the 'after' parameter.
 //
@@ -16489,9 +16489,9 @@ func (c *Client) Getcrmobjects202603partnerClients(ctx context.Context, params *
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603partnerClientsbatchreadWithBody Retrieve a batch of partner client objects.
+// Postcrmobjects202603partnerClientsbatchreadWithBody Batch retrieve partner clients
 //
-// Retrieve multiple partner client objects in a single request by specifying their IDs. This endpoint is useful for efficiently accessing data for multiple clients at once, particularly when integrating with third-party systems.
+// Retrieve multiple partner clients in a single request by specifying their IDs. This endpoint is useful for efficiently accessing data for multiple clients at once, particularly when integrating with third-party systems.
 //
 // Takes any type of body and a specified content type.
 //
@@ -16508,9 +16508,9 @@ func (c *Client) Postcrmobjects202603partnerClientsbatchreadWithBody(ctx context
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603partnerClientsbatchread Retrieve a batch of partner client objects.
+// Postcrmobjects202603partnerClientsbatchread Batch retrieve partner clients
 //
-// Retrieve multiple partner client objects in a single request by specifying their IDs. This endpoint is useful for efficiently accessing data for multiple clients at once, particularly when integrating with third-party systems.
+// Retrieve multiple partner clients in a single request by specifying their IDs. This endpoint is useful for efficiently accessing data for multiple clients at once, particularly when integrating with third-party systems.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -16527,45 +16527,7 @@ func (c *Client) Postcrmobjects202603partnerClientsbatchread(ctx context.Context
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603partnerClientsbatchupdateWithBody Update multiple partner client records in a single request.
-//
-// This endpoint allows you to update several partner client records at once by providing a batch of CRM object records with their respective IDs and properties. It is useful for synchronizing data across systems or making bulk updates efficiently.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /crm/objects/2026-03/partner_clients/batch/update (the `Postcrmobjects202603partnerClientsbatchupdate` operationId).
-func (c *Client) Postcrmobjects202603partnerClientsbatchupdateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostcrmobjects202603partnerClientsbatchupdateRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// Postcrmobjects202603partnerClientsbatchupdate Update multiple partner client records in a single request.
-//
-// This endpoint allows you to update several partner client records at once by providing a batch of CRM object records with their respective IDs and properties. It is useful for synchronizing data across systems or making bulk updates efficiently.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /crm/objects/2026-03/partner_clients/batch/update (the `Postcrmobjects202603partnerClientsbatchupdate` operationId).
-func (c *Client) Postcrmobjects202603partnerClientsbatchupdate(ctx context.Context, body Postcrmobjects202603partnerClientsbatchupdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostcrmobjects202603partnerClientsbatchupdateRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// Postcrmobjects202603partnerClientssearchWithBody Search for partner clients using specified criteria.
+// Postcrmobjects202603partnerClientssearchWithBody Search partner clients
 //
 // Execute a search for partner clients based on defined filters, properties, and sorting options. This endpoint allows you to retrieve partner client data that matches the search criteria, facilitating integration and data synchronization with third-party systems.
 //
@@ -16584,7 +16546,7 @@ func (c *Client) Postcrmobjects202603partnerClientssearchWithBody(ctx context.Co
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603partnerClientssearch Search for partner clients using specified criteria.
+// Postcrmobjects202603partnerClientssearch Search partner clients
 //
 // Execute a search for partner clients based on defined filters, properties, and sorting options. This endpoint allows you to retrieve partner client data that matches the search criteria, facilitating integration and data synchronization with third-party systems.
 //
@@ -16603,68 +16565,13 @@ func (c *Client) Postcrmobjects202603partnerClientssearch(ctx context.Context, b
 	return c.Client.Do(req)
 }
 
-// Getcrmobjects202603partnerClientsPartnerClientId Retrieve details of a specific partner client.
+// Getcrmobjects202603partnerClientsPartnerClientId Retrieve a partner client
 //
 // Retrieve detailed information about a specific partner client, including selected properties and associations. This endpoint is useful for accessing comprehensive client data for analysis or integration purposes.
 //
 // Corresponds with GET /crm/objects/2026-03/partner_clients/{partnerClientId} (the `Getcrmobjects202603partnerClientsPartnerClientId` operationId).
 func (c *Client) Getcrmobjects202603partnerClientsPartnerClientId(ctx context.Context, partnerClientId string, params *Getcrmobjects202603partnerClientsPartnerClientIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetcrmobjects202603partnerClientsPartnerClientIdRequest(c.Server, partnerClientId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// Patchcrmobjects202603partnerClientsPartnerClientIdWithBody Update properties of a specific partner client.
-//
-// Update the specified properties of an existing partner client.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /crm/objects/2026-03/partner_clients/{partnerClientId} (the `Patchcrmobjects202603partnerClientsPartnerClientId` operationId).
-func (c *Client) Patchcrmobjects202603partnerClientsPartnerClientIdWithBody(ctx context.Context, partnerClientId string, params *Patchcrmobjects202603partnerClientsPartnerClientIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchcrmobjects202603partnerClientsPartnerClientIdRequestWithBody(c.Server, partnerClientId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// Patchcrmobjects202603partnerClientsPartnerClientId Update properties of a specific partner client.
-//
-// Update the specified properties of an existing partner client.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /crm/objects/2026-03/partner_clients/{partnerClientId} (the `Patchcrmobjects202603partnerClientsPartnerClientId` operationId).
-func (c *Client) Patchcrmobjects202603partnerClientsPartnerClientId(ctx context.Context, partnerClientId string, params *Patchcrmobjects202603partnerClientsPartnerClientIdParams, body Patchcrmobjects202603partnerClientsPartnerClientIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchcrmobjects202603partnerClientsPartnerClientIdRequest(c.Server, partnerClientId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectType List associations of a partner client by type
-//
-// Retrieve a list of associations for a specific partner client based on the specified object type.
-//
-// Corresponds with GET /crm/objects/2026-03/partner_clients/{partnerClientId}/associations/{toObjectType} (the `Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectType` operationId).
-func (c *Client) Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectType(ctx context.Context, partnerClientId string, toObjectType string, params *Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeRequest(c.Server, partnerClientId, toObjectType, params)
 	if err != nil {
 		return nil, err
 	}
@@ -17934,7 +17841,7 @@ func (c *Client) Patchcrmobjects202603projectsProjectId(ctx context.Context, pro
 	return c.Client.Do(req)
 }
 
-// Getcrmobjects202603quotesGetPage List
+// Getcrmobjects202603quotesGetPage Retrieve quotes
 //
 // Read a page of quotes. Control what is returned via the `properties` query param.
 //
@@ -17951,7 +17858,7 @@ func (c *Client) Getcrmobjects202603quotesGetPage(ctx context.Context, params *G
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603quotesCreateWithBody Create
+// Postcrmobjects202603quotesCreateWithBody Create quote
 //
 // Create a quote with the given properties and return a copy of the object, including the ID. Documentation and examples for creating standard quotes is provided.
 //
@@ -17970,7 +17877,7 @@ func (c *Client) Postcrmobjects202603quotesCreateWithBody(ctx context.Context, c
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603quotesCreate Create
+// Postcrmobjects202603quotesCreate Create quote
 //
 // Create a quote with the given properties and return a copy of the object, including the ID. Documentation and examples for creating standard quotes is provided.
 //
@@ -17989,7 +17896,7 @@ func (c *Client) Postcrmobjects202603quotesCreate(ctx context.Context, body Post
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603quotesbatcharchiveArchiveWithBody Archive a batch of quotes by ID
+// Postcrmobjects202603quotesbatcharchiveArchiveWithBody Batch delete quotes
 //
 // Archive multiple quotes by their IDs in a single request, effectively moving them to the recycling bin.
 //
@@ -18008,7 +17915,7 @@ func (c *Client) Postcrmobjects202603quotesbatcharchiveArchiveWithBody(ctx conte
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603quotesbatcharchiveArchive Archive a batch of quotes by ID
+// Postcrmobjects202603quotesbatcharchiveArchive Batch delete quotes
 //
 // Archive multiple quotes by their IDs in a single request, effectively moving them to the recycling bin.
 //
@@ -18027,7 +17934,7 @@ func (c *Client) Postcrmobjects202603quotesbatcharchiveArchive(ctx context.Conte
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603quotesbatchcreateCreateWithBody Create a batch of quotes
+// Postcrmobjects202603quotesbatchcreateCreateWithBody Batch create quotes
 //
 // Create multiple quotes in a single request by providing a batch of quote objects, each with its own properties and optional associations.
 //
@@ -18046,7 +17953,7 @@ func (c *Client) Postcrmobjects202603quotesbatchcreateCreateWithBody(ctx context
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603quotesbatchcreateCreate Create a batch of quotes
+// Postcrmobjects202603quotesbatchcreateCreate Batch create quotes
 //
 // Create multiple quotes in a single request by providing a batch of quote objects, each with its own properties and optional associations.
 //
@@ -18065,7 +17972,7 @@ func (c *Client) Postcrmobjects202603quotesbatchcreateCreate(ctx context.Context
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603quotesbatchreadReadWithBody Read a batch of quotes by internal ID, or unique property values
+// Postcrmobjects202603quotesbatchreadReadWithBody Batch retrieve quotes
 //
 // Retrieve records by record ID or include the `idProperty` parameter to retrieve records by a custom unique value property.
 //
@@ -18084,7 +17991,7 @@ func (c *Client) Postcrmobjects202603quotesbatchreadReadWithBody(ctx context.Con
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603quotesbatchreadRead Read a batch of quotes by internal ID, or unique property values
+// Postcrmobjects202603quotesbatchreadRead Batch retrieve quotes
 //
 // Retrieve records by record ID or include the `idProperty` parameter to retrieve records by a custom unique value property.
 //
@@ -18103,7 +18010,7 @@ func (c *Client) Postcrmobjects202603quotesbatchreadRead(ctx context.Context, pa
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603quotesbatchupdateUpdateWithBody Update a batch of quotes by internal ID, or unique property values
+// Postcrmobjects202603quotesbatchupdateUpdateWithBody Batch update quotes
 //
 // Update multiple quotes using their internal IDs or unique property values. This endpoint allows batch processing of quote updates, ensuring efficient management of multiple records in a single request.
 //
@@ -18122,7 +18029,7 @@ func (c *Client) Postcrmobjects202603quotesbatchupdateUpdateWithBody(ctx context
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603quotesbatchupdateUpdate Update a batch of quotes by internal ID, or unique property values
+// Postcrmobjects202603quotesbatchupdateUpdate Batch update quotes
 //
 // Update multiple quotes using their internal IDs or unique property values. This endpoint allows batch processing of quote updates, ensuring efficient management of multiple records in a single request.
 //
@@ -18141,7 +18048,7 @@ func (c *Client) Postcrmobjects202603quotesbatchupdateUpdate(ctx context.Context
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603quotesbatchupsertUpsertWithBody Create or update a batch of quotes by unique property values
+// Postcrmobjects202603quotesbatchupsertUpsertWithBody Upsert quotes
 //
 // Create or update records identified by a unique property value as specified by the `idProperty` query param. `idProperty` query param refers to a property whose values are unique for the object.
 //
@@ -18160,7 +18067,7 @@ func (c *Client) Postcrmobjects202603quotesbatchupsertUpsertWithBody(ctx context
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603quotesbatchupsertUpsert Create or update a batch of quotes by unique property values
+// Postcrmobjects202603quotesbatchupsertUpsert Upsert quotes
 //
 // Create or update records identified by a unique property value as specified by the `idProperty` query param. `idProperty` query param refers to a property whose values are unique for the object.
 //
@@ -18179,7 +18086,7 @@ func (c *Client) Postcrmobjects202603quotesbatchupsertUpsert(ctx context.Context
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603quotessearchDoSearchWithBody Search for quotes using specified criteria.
+// Postcrmobjects202603quotessearchDoSearchWithBody Search quotes
 //
 // Execute a search for quotes based on the criteria defined in the request body, such as filters, properties, and sorting options. This endpoint allows for detailed querying of quote records to retrieve specific data sets.
 //
@@ -18198,7 +18105,7 @@ func (c *Client) Postcrmobjects202603quotessearchDoSearchWithBody(ctx context.Co
 	return c.Client.Do(req)
 }
 
-// Postcrmobjects202603quotessearchDoSearch Search for quotes using specified criteria.
+// Postcrmobjects202603quotessearchDoSearch Search quotes
 //
 // Execute a search for quotes based on the criteria defined in the request body, such as filters, properties, and sorting options. This endpoint allows for detailed querying of quote records to retrieve specific data sets.
 //
@@ -18217,7 +18124,7 @@ func (c *Client) Postcrmobjects202603quotessearchDoSearch(ctx context.Context, b
 	return c.Client.Do(req)
 }
 
-// Deletecrmobjects202603quotesQuoteIdArchive Archive
+// Deletecrmobjects202603quotesQuoteIdArchive Delete quote
 //
 // Move an Object identified by `{quoteId}` to the recycling bin.
 //
@@ -18234,7 +18141,7 @@ func (c *Client) Deletecrmobjects202603quotesQuoteIdArchive(ctx context.Context,
 	return c.Client.Do(req)
 }
 
-// Getcrmobjects202603quotesQuoteIdGetById Read
+// Getcrmobjects202603quotesQuoteIdGetById Retrieve quote
 //
 // Read an Object identified by `{quoteId}`. `{quoteId}` refers to the internal object ID by default, or optionally any unique property value as specified by the `idProperty` query param.  Control what is returned via the `properties` query param.
 //
@@ -18251,7 +18158,7 @@ func (c *Client) Getcrmobjects202603quotesQuoteIdGetById(ctx context.Context, qu
 	return c.Client.Do(req)
 }
 
-// Patchcrmobjects202603quotesQuoteIdUpdateWithBody Update
+// Patchcrmobjects202603quotesQuoteIdUpdateWithBody Update quote
 //
 // Perform a partial update of an Object identified by `{quoteId}`or optionally a unique property value as specified by the `idProperty` query param. `{quoteId}` refers to the internal object ID by default, and the `idProperty` query param refers to a property whose values are unique for the object. Provided property values will be overwritten. Read-only and non-existent properties will result in an error. Properties values can be cleared by passing an empty string.
 //
@@ -18270,7 +18177,7 @@ func (c *Client) Patchcrmobjects202603quotesQuoteIdUpdateWithBody(ctx context.Co
 	return c.Client.Do(req)
 }
 
-// Patchcrmobjects202603quotesQuoteIdUpdate Update
+// Patchcrmobjects202603quotesQuoteIdUpdate Update quote
 //
 // Perform a partial update of an Object identified by `{quoteId}`or optionally a unique property value as specified by the `idProperty` query param. `{quoteId}` refers to the internal object ID by default, and the `idProperty` query param refers to a property whose values are unique for the object. Provided property values will be overwritten. Read-only and non-existent properties will result in an error. Properties values can be cleared by passing an empty string.
 //
@@ -20001,6 +19908,97 @@ func (c *Client) Postcrmobjects202603usersbatchupdate(ctx context.Context, body 
 // Corresponds with POST /crm/objects/2026-03/users/batch/upsert (the `Postcrmobjects202603usersbatchupsert` operationId).
 func (c *Client) Postcrmobjects202603usersbatchupsertWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostcrmobjects202603usersbatchupsertRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// Postcrmobjects202603usersbatchupsert Create or update a batch of users by unique property values
+//
+// Create or update records identified by a unique property value as specified by the `idProperty` query param. `idProperty` query param refers to a property whose values are unique for the object.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /crm/objects/2026-03/users/batch/upsert (the `Postcrmobjects202603usersbatchupsert` operationId).
+func (c *Client) Postcrmobjects202603usersbatchupsert(ctx context.Context, body Postcrmobjects202603usersbatchupsertJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostcrmobjects202603usersbatchupsertRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// Postcrmobjects202603userssearchWithBody Search for users based on specified criteria.
+//
+// Execute a search for users using defined filters, properties, and sorting options. The request must include a search query and can return up to 200 results per request.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /crm/objects/2026-03/users/search (the `Postcrmobjects202603userssearch` operationId).
+func (c *Client) Postcrmobjects202603userssearchWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostcrmobjects202603userssearchRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// Postcrmobjects202603userssearch Search for users based on specified criteria.
+//
+// Execute a search for users using defined filters, properties, and sorting options. The request must include a search query and can return up to 200 results per request.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /crm/objects/2026-03/users/search (the `Postcrmobjects202603userssearch` operationId).
+func (c *Client) Postcrmobjects202603userssearch(ctx context.Context, body Postcrmobjects202603userssearchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostcrmobjects202603userssearchRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// Deletecrmobjects202603usersUserId Archive
+//
+// Move an Object identified by `{userId}` to the recycling bin.
+//
+// Corresponds with DELETE /crm/objects/2026-03/users/{userId} (the `Deletecrmobjects202603usersUserId` operationId).
+func (c *Client) Deletecrmobjects202603usersUserId(ctx context.Context, userId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeletecrmobjects202603usersUserIdRequest(c.Server, userId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// Getcrmobjects202603usersUserId Read
+//
+// Read an Object identified by `{userId}`. `{userId}` refers to the internal object ID by default, or optionally any unique property value as specified by the `idProperty` query param.  Control what is returned via the `properties` query param.
+//
+// Corresponds with GET /crm/objects/2026-03/users/{userId} (the `Getcrmobjects202603usersUserId` operationId).
+func (c *Client) Getcrmobjects202603usersUserId(ctx context.Context, userId string, params *Getcrmobjects202603usersUserIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetcrmobjects202603usersUserIdRequest(c.Server, userId, params)
 	if err != nil {
 		return nil, err
 	}

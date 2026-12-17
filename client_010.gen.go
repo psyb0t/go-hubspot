@@ -17,486 +17,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// NewPostoauth202603tokenoauthv3tokenRequestWithBody constructs an http.Request for the Postoauth202603tokenoauthv3token method, with any body, and a specified content type
-func NewPostoauth202603tokenoauthv3tokenRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/oauth/2026-03/token")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewPostoauth202603tokenintrospectoauthv3tokenintrospectRequestWithFormdataBody calls the generic Postoauth202603tokenintrospectoauthv3tokenintrospect builder with application/x-www-form-urlencoded body
-func NewPostoauth202603tokenintrospectoauthv3tokenintrospectRequestWithFormdataBody(server string, body Postoauth202603tokenintrospectoauthv3tokenintrospectFormdataRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	bodyStr, err := runtime.MarshalForm(body, nil)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = strings.NewReader(bodyStr.Encode())
-	return NewPostoauth202603tokenintrospectoauthv3tokenintrospectRequestWithBody(server, "application/x-www-form-urlencoded", bodyReader)
-}
-
-// NewPostoauth202603tokenintrospectoauthv3tokenintrospectRequestWithBody constructs an http.Request for the Postoauth202603tokenintrospectoauthv3tokenintrospect method, with any body, and a specified content type
-func NewPostoauth202603tokenintrospectoauthv3tokenintrospectRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/oauth/2026-03/token/introspect")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewPostoauth202603tokenrevokeoauthv3tokenrevokeRequestWithFormdataBody calls the generic Postoauth202603tokenrevokeoauthv3tokenrevoke builder with application/x-www-form-urlencoded body
-func NewPostoauth202603tokenrevokeoauthv3tokenrevokeRequestWithFormdataBody(server string, body Postoauth202603tokenrevokeoauthv3tokenrevokeFormdataRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	bodyStr, err := runtime.MarshalForm(body, nil)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = strings.NewReader(bodyStr.Encode())
-	return NewPostoauth202603tokenrevokeoauthv3tokenrevokeRequestWithBody(server, "application/x-www-form-urlencoded", bodyReader)
-}
-
-// NewPostoauth202603tokenrevokeoauthv3tokenrevokeRequestWithBody constructs an http.Request for the Postoauth202603tokenrevokeoauthv3tokenrevoke method, with any body, and a specified content type
-func NewPostoauth202603tokenrevokeoauthv3tokenrevokeRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/oauth/2026-03/token/revoke")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewPostscheduler202603meetingscalendarRequest calls the generic Postscheduler202603meetingscalendar builder with application/json body
-func NewPostscheduler202603meetingscalendarRequest(server string, params *Postscheduler202603meetingscalendarParams, body Postscheduler202603meetingscalendarJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPostscheduler202603meetingscalendarRequestWithBody(server, params, "application/json", bodyReader)
-}
-
-// NewPostscheduler202603meetingscalendarRequestWithBody constructs an http.Request for the Postscheduler202603meetingscalendar method, with any body, and a specified content type
-func NewPostscheduler202603meetingscalendarRequestWithBody(server string, params *Postscheduler202603meetingscalendarParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/scheduler/2026-03/meetings/calendar")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organizerUserId", params.OrganizerUserId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetscheduler202603meetingsmeetingLinksRequest constructs an http.Request for the Getscheduler202603meetingsmeetingLinks method
-func NewGetscheduler202603meetingsmeetingLinksRequest(server string, params *Getscheduler202603meetingsmeetingLinksParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/scheduler/2026-03/meetings/meeting-links")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.After != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", *params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Name != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.OrganizerUserId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organizerUserId", *params.OrganizerUserId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Type != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "type", *params.Type, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewPostscheduler202603meetingsmeetingLinksbookRequest calls the generic Postscheduler202603meetingsmeetingLinksbook builder with application/json body
-func NewPostscheduler202603meetingsmeetingLinksbookRequest(server string, body Postscheduler202603meetingsmeetingLinksbookJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPostscheduler202603meetingsmeetingLinksbookRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewPostscheduler202603meetingsmeetingLinksbookRequestWithBody constructs an http.Request for the Postscheduler202603meetingsmeetingLinksbook method, with any body, and a specified content type
-func NewPostscheduler202603meetingsmeetingLinksbookRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/scheduler/2026-03/meetings/meeting-links/book")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetscheduler202603meetingsmeetingLinksbookavailabilityPageSlugRequest constructs an http.Request for the Getscheduler202603meetingsmeetingLinksbookavailabilityPageSlug method
-func NewGetscheduler202603meetingsmeetingLinksbookavailabilityPageSlugRequest(server string, slug string, params *Getscheduler202603meetingsmeetingLinksbookavailabilityPageSlugParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/scheduler/2026-03/meetings/meeting-links/book/availability-page/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timezone", params.Timezone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if params.MonthOffset != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "monthOffset", *params.MonthOffset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetscheduler202603meetingsmeetingLinksbookSlugRequest constructs an http.Request for the Getscheduler202603meetingsmeetingLinksbookSlug method
-func NewGetscheduler202603meetingsmeetingLinksbookSlugRequest(server string, slug string, params *Getscheduler202603meetingsmeetingLinksbookSlugParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/scheduler/2026-03/meetings/meeting-links/book/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timezone", params.Timezone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewPostsettingscurrencies202603centralFxRatesaddCurrencysettingsv3currenciescentralFxRatesaddCurrencyRequest calls the generic Postsettingscurrencies202603centralFxRatesaddCurrencysettingsv3currenciescentralFxRatesaddCurrency builder with application/json body
-func NewPostsettingscurrencies202603centralFxRatesaddCurrencysettingsv3currenciescentralFxRatesaddCurrencyRequest(server string, body Postsettingscurrencies202603centralFxRatesaddCurrencysettingsv3currenciescentralFxRatesaddCurrencyJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPostsettingscurrencies202603centralFxRatesaddCurrencysettingsv3currenciescentralFxRatesaddCurrencyRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewPostsettingscurrencies202603centralFxRatesaddCurrencysettingsv3currenciescentralFxRatesaddCurrencyRequestWithBody constructs an http.Request for the Postsettingscurrencies202603centralFxRatesaddCurrencysettingsv3currenciescentralFxRatesaddCurrency method, with any body, and a specified content type
-func NewPostsettingscurrencies202603centralFxRatesaddCurrencysettingsv3currenciescentralFxRatesaddCurrencyRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/settings/currencies/2026-03/central-fx-rates/add-currency")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
 // NewGetsettingscurrencies202603centralFxRatesinformationsettingsv3currenciescentralFxRatesinformationRequest constructs an http.Request for the Getsettingscurrencies202603centralFxRatesinformationsettingsv3currenciescentralFxRatesinformation method
 func NewGetsettingscurrencies202603centralFxRatesinformationsettingsv3currenciescentralFxRatesinformationRequest(server string) (*http.Request, error) {
 	var err error
@@ -11408,7 +10928,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /crm/objects/2026-03/orders/{orderId} (the `Patchcrmobjects202603ordersOrderId` operationId).
 	Patchcrmobjects202603ordersOrderIdWithResponse(ctx context.Context, orderId string, params *Patchcrmobjects202603ordersOrderIdParams, body Patchcrmobjects202603ordersOrderIdJSONRequestBody, reqEditors ...RequestEditorFn) (*Patchcrmobjects202603ordersOrderIdResponse, error)
 
-	// Getcrmobjects202603partnerClientsWithResponse Retrieve a list of partner clients.
+	// Getcrmobjects202603partnerClientsWithResponse Retrieve partner clients
 	//
 	// Retrieve a list of partner clients with optional filtering by deleted status, associations, and specific properties. The response can be paginated using the 'after' parameter.
 	//
@@ -11417,43 +10937,25 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /crm/objects/2026-03/partner_clients (the `Getcrmobjects202603partnerClients` operationId).
 	Getcrmobjects202603partnerClientsWithResponse(ctx context.Context, params *Getcrmobjects202603partnerClientsParams, reqEditors ...RequestEditorFn) (*Getcrmobjects202603partnerClientsResponse, error)
 
-	// Postcrmobjects202603partnerClientsbatchreadWithBodyWithResponse Retrieve a batch of partner client objects.
+	// Postcrmobjects202603partnerClientsbatchreadWithBodyWithResponse Batch retrieve partner clients
 	//
-	// Retrieve multiple partner client objects in a single request by specifying their IDs. This endpoint is useful for efficiently accessing data for multiple clients at once, particularly when integrating with third-party systems.
+	// Retrieve multiple partner clients in a single request by specifying their IDs. This endpoint is useful for efficiently accessing data for multiple clients at once, particularly when integrating with third-party systems.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /crm/objects/2026-03/partner_clients/batch/read (the `Postcrmobjects202603partnerClientsbatchread` operationId).
 	Postcrmobjects202603partnerClientsbatchreadWithBodyWithResponse(ctx context.Context, params *Postcrmobjects202603partnerClientsbatchreadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcrmobjects202603partnerClientsbatchreadResponse, error)
 
-	// Postcrmobjects202603partnerClientsbatchreadWithResponse Retrieve a batch of partner client objects.
+	// Postcrmobjects202603partnerClientsbatchreadWithResponse Batch retrieve partner clients
 	//
-	// Retrieve multiple partner client objects in a single request by specifying their IDs. This endpoint is useful for efficiently accessing data for multiple clients at once, particularly when integrating with third-party systems.
+	// Retrieve multiple partner clients in a single request by specifying their IDs. This endpoint is useful for efficiently accessing data for multiple clients at once, particularly when integrating with third-party systems.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /crm/objects/2026-03/partner_clients/batch/read (the `Postcrmobjects202603partnerClientsbatchread` operationId).
 	Postcrmobjects202603partnerClientsbatchreadWithResponse(ctx context.Context, params *Postcrmobjects202603partnerClientsbatchreadParams, body Postcrmobjects202603partnerClientsbatchreadJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcrmobjects202603partnerClientsbatchreadResponse, error)
 
-	// Postcrmobjects202603partnerClientsbatchupdateWithBodyWithResponse Update multiple partner client records in a single request.
-	//
-	// This endpoint allows you to update several partner client records at once by providing a batch of CRM object records with their respective IDs and properties. It is useful for synchronizing data across systems or making bulk updates efficiently.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /crm/objects/2026-03/partner_clients/batch/update (the `Postcrmobjects202603partnerClientsbatchupdate` operationId).
-	Postcrmobjects202603partnerClientsbatchupdateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcrmobjects202603partnerClientsbatchupdateResponse, error)
-
-	// Postcrmobjects202603partnerClientsbatchupdateWithResponse Update multiple partner client records in a single request.
-	//
-	// This endpoint allows you to update several partner client records at once by providing a batch of CRM object records with their respective IDs and properties. It is useful for synchronizing data across systems or making bulk updates efficiently.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /crm/objects/2026-03/partner_clients/batch/update (the `Postcrmobjects202603partnerClientsbatchupdate` operationId).
-	Postcrmobjects202603partnerClientsbatchupdateWithResponse(ctx context.Context, body Postcrmobjects202603partnerClientsbatchupdateJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcrmobjects202603partnerClientsbatchupdateResponse, error)
-
-	// Postcrmobjects202603partnerClientssearchWithBodyWithResponse Search for partner clients using specified criteria.
+	// Postcrmobjects202603partnerClientssearchWithBodyWithResponse Search partner clients
 	//
 	// Execute a search for partner clients based on defined filters, properties, and sorting options. This endpoint allows you to retrieve partner client data that matches the search criteria, facilitating integration and data synchronization with third-party systems.
 	//
@@ -11462,7 +10964,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/partner_clients/search (the `Postcrmobjects202603partnerClientssearch` operationId).
 	Postcrmobjects202603partnerClientssearchWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcrmobjects202603partnerClientssearchResponse, error)
 
-	// Postcrmobjects202603partnerClientssearchWithResponse Search for partner clients using specified criteria.
+	// Postcrmobjects202603partnerClientssearchWithResponse Search partner clients
 	//
 	// Execute a search for partner clients based on defined filters, properties, and sorting options. This endpoint allows you to retrieve partner client data that matches the search criteria, facilitating integration and data synchronization with third-party systems.
 	//
@@ -11471,7 +10973,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/partner_clients/search (the `Postcrmobjects202603partnerClientssearch` operationId).
 	Postcrmobjects202603partnerClientssearchWithResponse(ctx context.Context, body Postcrmobjects202603partnerClientssearchJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcrmobjects202603partnerClientssearchResponse, error)
 
-	// Getcrmobjects202603partnerClientsPartnerClientIdWithResponse Retrieve details of a specific partner client.
+	// Getcrmobjects202603partnerClientsPartnerClientIdWithResponse Retrieve a partner client
 	//
 	// Retrieve detailed information about a specific partner client, including selected properties and associations. This endpoint is useful for accessing comprehensive client data for analysis or integration purposes.
 	//
@@ -11479,33 +10981,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /crm/objects/2026-03/partner_clients/{partnerClientId} (the `Getcrmobjects202603partnerClientsPartnerClientId` operationId).
 	Getcrmobjects202603partnerClientsPartnerClientIdWithResponse(ctx context.Context, partnerClientId string, params *Getcrmobjects202603partnerClientsPartnerClientIdParams, reqEditors ...RequestEditorFn) (*Getcrmobjects202603partnerClientsPartnerClientIdResponse, error)
-
-	// Patchcrmobjects202603partnerClientsPartnerClientIdWithBodyWithResponse Update properties of a specific partner client.
-	//
-	// Update the specified properties of an existing partner client.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /crm/objects/2026-03/partner_clients/{partnerClientId} (the `Patchcrmobjects202603partnerClientsPartnerClientId` operationId).
-	Patchcrmobjects202603partnerClientsPartnerClientIdWithBodyWithResponse(ctx context.Context, partnerClientId string, params *Patchcrmobjects202603partnerClientsPartnerClientIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Patchcrmobjects202603partnerClientsPartnerClientIdResponse, error)
-
-	// Patchcrmobjects202603partnerClientsPartnerClientIdWithResponse Update properties of a specific partner client.
-	//
-	// Update the specified properties of an existing partner client.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /crm/objects/2026-03/partner_clients/{partnerClientId} (the `Patchcrmobjects202603partnerClientsPartnerClientId` operationId).
-	Patchcrmobjects202603partnerClientsPartnerClientIdWithResponse(ctx context.Context, partnerClientId string, params *Patchcrmobjects202603partnerClientsPartnerClientIdParams, body Patchcrmobjects202603partnerClientsPartnerClientIdJSONRequestBody, reqEditors ...RequestEditorFn) (*Patchcrmobjects202603partnerClientsPartnerClientIdResponse, error)
-
-	// Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeWithResponse List associations of a partner client by type
-	//
-	// Retrieve a list of associations for a specific partner client based on the specified object type.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /crm/objects/2026-03/partner_clients/{partnerClientId}/associations/{toObjectType} (the `Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectType` operationId).
-	Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeWithResponse(ctx context.Context, partnerClientId string, toObjectType string, params *Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeParams, reqEditors ...RequestEditorFn) (*Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeResponse, error)
 
 	// Getcrmobjects202603partnerServicesWithResponse Retrieve partner services
 	//
@@ -12104,7 +11579,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /crm/objects/2026-03/projects/{projectId} (the `Patchcrmobjects202603projectsProjectId` operationId).
 	Patchcrmobjects202603projectsProjectIdWithResponse(ctx context.Context, projectId string, params *Patchcrmobjects202603projectsProjectIdParams, body Patchcrmobjects202603projectsProjectIdJSONRequestBody, reqEditors ...RequestEditorFn) (*Patchcrmobjects202603projectsProjectIdResponse, error)
 
-	// Getcrmobjects202603quotesGetPageWithResponse List
+	// Getcrmobjects202603quotesGetPageWithResponse Retrieve quotes
 	//
 	// Read a page of quotes. Control what is returned via the `properties` query param.
 	//
@@ -12113,7 +11588,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /crm/objects/2026-03/quotes (the `Getcrmobjects202603quotesGetPage` operationId).
 	Getcrmobjects202603quotesGetPageWithResponse(ctx context.Context, params *Getcrmobjects202603quotesGetPageParams, reqEditors ...RequestEditorFn) (*Getcrmobjects202603quotesGetPageResponse, error)
 
-	// Postcrmobjects202603quotesCreateWithBodyWithResponse Create
+	// Postcrmobjects202603quotesCreateWithBodyWithResponse Create quote
 	//
 	// Create a quote with the given properties and return a copy of the object, including the ID. Documentation and examples for creating standard quotes is provided.
 	//
@@ -12122,7 +11597,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes (the `Postcrmobjects202603quotesCreate` operationId).
 	Postcrmobjects202603quotesCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcrmobjects202603quotesCreateResponse, error)
 
-	// Postcrmobjects202603quotesCreateWithResponse Create
+	// Postcrmobjects202603quotesCreateWithResponse Create quote
 	//
 	// Create a quote with the given properties and return a copy of the object, including the ID. Documentation and examples for creating standard quotes is provided.
 	//
@@ -12131,7 +11606,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes (the `Postcrmobjects202603quotesCreate` operationId).
 	Postcrmobjects202603quotesCreateWithResponse(ctx context.Context, body Postcrmobjects202603quotesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcrmobjects202603quotesCreateResponse, error)
 
-	// Postcrmobjects202603quotesbatcharchiveArchiveWithBodyWithResponse Archive a batch of quotes by ID
+	// Postcrmobjects202603quotesbatcharchiveArchiveWithBodyWithResponse Batch delete quotes
 	//
 	// Archive multiple quotes by their IDs in a single request, effectively moving them to the recycling bin.
 	//
@@ -12140,7 +11615,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/archive (the `Postcrmobjects202603quotesbatcharchiveArchive` operationId).
 	Postcrmobjects202603quotesbatcharchiveArchiveWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcrmobjects202603quotesbatcharchiveArchiveResponse, error)
 
-	// Postcrmobjects202603quotesbatcharchiveArchiveWithResponse Archive a batch of quotes by ID
+	// Postcrmobjects202603quotesbatcharchiveArchiveWithResponse Batch delete quotes
 	//
 	// Archive multiple quotes by their IDs in a single request, effectively moving them to the recycling bin.
 	//
@@ -12149,7 +11624,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/archive (the `Postcrmobjects202603quotesbatcharchiveArchive` operationId).
 	Postcrmobjects202603quotesbatcharchiveArchiveWithResponse(ctx context.Context, body Postcrmobjects202603quotesbatcharchiveArchiveJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcrmobjects202603quotesbatcharchiveArchiveResponse, error)
 
-	// Postcrmobjects202603quotesbatchcreateCreateWithBodyWithResponse Create a batch of quotes
+	// Postcrmobjects202603quotesbatchcreateCreateWithBodyWithResponse Batch create quotes
 	//
 	// Create multiple quotes in a single request by providing a batch of quote objects, each with its own properties and optional associations.
 	//
@@ -12158,7 +11633,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/create (the `Postcrmobjects202603quotesbatchcreateCreate` operationId).
 	Postcrmobjects202603quotesbatchcreateCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcrmobjects202603quotesbatchcreateCreateResponse, error)
 
-	// Postcrmobjects202603quotesbatchcreateCreateWithResponse Create a batch of quotes
+	// Postcrmobjects202603quotesbatchcreateCreateWithResponse Batch create quotes
 	//
 	// Create multiple quotes in a single request by providing a batch of quote objects, each with its own properties and optional associations.
 	//
@@ -12167,7 +11642,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/create (the `Postcrmobjects202603quotesbatchcreateCreate` operationId).
 	Postcrmobjects202603quotesbatchcreateCreateWithResponse(ctx context.Context, body Postcrmobjects202603quotesbatchcreateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcrmobjects202603quotesbatchcreateCreateResponse, error)
 
-	// Postcrmobjects202603quotesbatchreadReadWithBodyWithResponse Read a batch of quotes by internal ID, or unique property values
+	// Postcrmobjects202603quotesbatchreadReadWithBodyWithResponse Batch retrieve quotes
 	//
 	// Retrieve records by record ID or include the `idProperty` parameter to retrieve records by a custom unique value property.
 	//
@@ -12176,7 +11651,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/read (the `Postcrmobjects202603quotesbatchreadRead` operationId).
 	Postcrmobjects202603quotesbatchreadReadWithBodyWithResponse(ctx context.Context, params *Postcrmobjects202603quotesbatchreadReadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcrmobjects202603quotesbatchreadReadResponse, error)
 
-	// Postcrmobjects202603quotesbatchreadReadWithResponse Read a batch of quotes by internal ID, or unique property values
+	// Postcrmobjects202603quotesbatchreadReadWithResponse Batch retrieve quotes
 	//
 	// Retrieve records by record ID or include the `idProperty` parameter to retrieve records by a custom unique value property.
 	//
@@ -12185,7 +11660,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/read (the `Postcrmobjects202603quotesbatchreadRead` operationId).
 	Postcrmobjects202603quotesbatchreadReadWithResponse(ctx context.Context, params *Postcrmobjects202603quotesbatchreadReadParams, body Postcrmobjects202603quotesbatchreadReadJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcrmobjects202603quotesbatchreadReadResponse, error)
 
-	// Postcrmobjects202603quotesbatchupdateUpdateWithBodyWithResponse Update a batch of quotes by internal ID, or unique property values
+	// Postcrmobjects202603quotesbatchupdateUpdateWithBodyWithResponse Batch update quotes
 	//
 	// Update multiple quotes using their internal IDs or unique property values. This endpoint allows batch processing of quote updates, ensuring efficient management of multiple records in a single request.
 	//
@@ -12194,7 +11669,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/update (the `Postcrmobjects202603quotesbatchupdateUpdate` operationId).
 	Postcrmobjects202603quotesbatchupdateUpdateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcrmobjects202603quotesbatchupdateUpdateResponse, error)
 
-	// Postcrmobjects202603quotesbatchupdateUpdateWithResponse Update a batch of quotes by internal ID, or unique property values
+	// Postcrmobjects202603quotesbatchupdateUpdateWithResponse Batch update quotes
 	//
 	// Update multiple quotes using their internal IDs or unique property values. This endpoint allows batch processing of quote updates, ensuring efficient management of multiple records in a single request.
 	//
@@ -12203,7 +11678,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/update (the `Postcrmobjects202603quotesbatchupdateUpdate` operationId).
 	Postcrmobjects202603quotesbatchupdateUpdateWithResponse(ctx context.Context, body Postcrmobjects202603quotesbatchupdateUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcrmobjects202603quotesbatchupdateUpdateResponse, error)
 
-	// Postcrmobjects202603quotesbatchupsertUpsertWithBodyWithResponse Create or update a batch of quotes by unique property values
+	// Postcrmobjects202603quotesbatchupsertUpsertWithBodyWithResponse Upsert quotes
 	//
 	// Create or update records identified by a unique property value as specified by the `idProperty` query param. `idProperty` query param refers to a property whose values are unique for the object.
 	//
@@ -12212,7 +11687,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/upsert (the `Postcrmobjects202603quotesbatchupsertUpsert` operationId).
 	Postcrmobjects202603quotesbatchupsertUpsertWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcrmobjects202603quotesbatchupsertUpsertResponse, error)
 
-	// Postcrmobjects202603quotesbatchupsertUpsertWithResponse Create or update a batch of quotes by unique property values
+	// Postcrmobjects202603quotesbatchupsertUpsertWithResponse Upsert quotes
 	//
 	// Create or update records identified by a unique property value as specified by the `idProperty` query param. `idProperty` query param refers to a property whose values are unique for the object.
 	//
@@ -12221,7 +11696,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/upsert (the `Postcrmobjects202603quotesbatchupsertUpsert` operationId).
 	Postcrmobjects202603quotesbatchupsertUpsertWithResponse(ctx context.Context, body Postcrmobjects202603quotesbatchupsertUpsertJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcrmobjects202603quotesbatchupsertUpsertResponse, error)
 
-	// Postcrmobjects202603quotessearchDoSearchWithBodyWithResponse Search for quotes using specified criteria.
+	// Postcrmobjects202603quotessearchDoSearchWithBodyWithResponse Search quotes
 	//
 	// Execute a search for quotes based on the criteria defined in the request body, such as filters, properties, and sorting options. This endpoint allows for detailed querying of quote records to retrieve specific data sets.
 	//
@@ -12230,7 +11705,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/search (the `Postcrmobjects202603quotessearchDoSearch` operationId).
 	Postcrmobjects202603quotessearchDoSearchWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Postcrmobjects202603quotessearchDoSearchResponse, error)
 
-	// Postcrmobjects202603quotessearchDoSearchWithResponse Search for quotes using specified criteria.
+	// Postcrmobjects202603quotessearchDoSearchWithResponse Search quotes
 	//
 	// Execute a search for quotes based on the criteria defined in the request body, such as filters, properties, and sorting options. This endpoint allows for detailed querying of quote records to retrieve specific data sets.
 	//
@@ -12239,7 +11714,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/search (the `Postcrmobjects202603quotessearchDoSearch` operationId).
 	Postcrmobjects202603quotessearchDoSearchWithResponse(ctx context.Context, body Postcrmobjects202603quotessearchDoSearchJSONRequestBody, reqEditors ...RequestEditorFn) (*Postcrmobjects202603quotessearchDoSearchResponse, error)
 
-	// Deletecrmobjects202603quotesQuoteIdArchiveWithResponse Archive
+	// Deletecrmobjects202603quotesQuoteIdArchiveWithResponse Delete quote
 	//
 	// Move an Object identified by `{quoteId}` to the recycling bin.
 	//
@@ -12248,7 +11723,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with DELETE /crm/objects/2026-03/quotes/{quoteId} (the `Deletecrmobjects202603quotesQuoteIdArchive` operationId).
 	Deletecrmobjects202603quotesQuoteIdArchiveWithResponse(ctx context.Context, quoteId string, reqEditors ...RequestEditorFn) (*Deletecrmobjects202603quotesQuoteIdArchiveResponse, error)
 
-	// Getcrmobjects202603quotesQuoteIdGetByIdWithResponse Read
+	// Getcrmobjects202603quotesQuoteIdGetByIdWithResponse Retrieve quote
 	//
 	// Read an Object identified by `{quoteId}`. `{quoteId}` refers to the internal object ID by default, or optionally any unique property value as specified by the `idProperty` query param.  Control what is returned via the `properties` query param.
 	//
@@ -12257,7 +11732,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /crm/objects/2026-03/quotes/{quoteId} (the `Getcrmobjects202603quotesQuoteIdGetById` operationId).
 	Getcrmobjects202603quotesQuoteIdGetByIdWithResponse(ctx context.Context, quoteId string, params *Getcrmobjects202603quotesQuoteIdGetByIdParams, reqEditors ...RequestEditorFn) (*Getcrmobjects202603quotesQuoteIdGetByIdResponse, error)
 
-	// Patchcrmobjects202603quotesQuoteIdUpdateWithBodyWithResponse Update
+	// Patchcrmobjects202603quotesQuoteIdUpdateWithBodyWithResponse Update quote
 	//
 	// Perform a partial update of an Object identified by `{quoteId}`or optionally a unique property value as specified by the `idProperty` query param. `{quoteId}` refers to the internal object ID by default, and the `idProperty` query param refers to a property whose values are unique for the object. Provided property values will be overwritten. Read-only and non-existent properties will result in an error. Properties values can be cleared by passing an empty string.
 	//
@@ -12266,7 +11741,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /crm/objects/2026-03/quotes/{quoteId} (the `Patchcrmobjects202603quotesQuoteIdUpdate` operationId).
 	Patchcrmobjects202603quotesQuoteIdUpdateWithBodyWithResponse(ctx context.Context, quoteId string, params *Patchcrmobjects202603quotesQuoteIdUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*Patchcrmobjects202603quotesQuoteIdUpdateResponse, error)
 
-	// Patchcrmobjects202603quotesQuoteIdUpdateWithResponse Update
+	// Patchcrmobjects202603quotesQuoteIdUpdateWithResponse Update quote
 	//
 	// Perform a partial update of an Object identified by `{quoteId}`or optionally a unique property value as specified by the `idProperty` query param. `{quoteId}` refers to the internal object ID by default, and the `idProperty` query param refers to a property whose values are unique for the object. Provided property values will be overwritten. Read-only and non-existent properties will result in an error. Properties values can be cleared by passing an empty string.
 	//
@@ -14270,6 +13745,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /files/2026-03/folders/update/async (the `Postfiles202603foldersupdateasyncUpdatePropertiesRecursively` operationId).
 	Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyWithResponse(ctx context.Context, body Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyJSONRequestBody, reqEditors ...RequestEditorFn) (*Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyResponse, error)
+
+	// Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusWithResponse Retrieve status
+	//
+	// Retrieve the status of an asynchronous folder update task in HubSpot. This endpoint allows you to check the progress of a folder update operation by providing the task ID. It returns details about the task's status, including whether it is pending, processing, canceled, or complete.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /files/2026-03/folders/update/async/tasks/{taskId}/status (the `Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus` operationId).
+	Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusWithResponse(ctx context.Context, taskId string, reqEditors ...RequestEditorFn) (*Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse, error)
 
 	// Deletefiles202603foldersFolderIdArchiveWithResponse Delete folder
 	//
@@ -20017,4 +19501,522 @@ type Getcmsblogs202603postsObjectIdrevisionsGetPreviousVersionsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *CollectionResponseWithTotalBlogPostVersion
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r Getcmsblogs202603postsObjectIdrevisionsGetPreviousVersionsResponse) GetJSON200() *CollectionResponseWithTotalBlogPostVersion {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r Getcmsblogs202603postsObjectIdrevisionsGetPreviousVersionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Getcmsblogs202603postsObjectIdrevisionsGetPreviousVersionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Getcmsblogs202603postsObjectIdrevisionsGetPreviousVersionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Getcmsblogs202603postsObjectIdrevisionsGetPreviousVersionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Getcmsblogs202603postsObjectIdrevisionsRevisionIdGetPreviousVersionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BlogPostVersion
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r Getcmsblogs202603postsObjectIdrevisionsRevisionIdGetPreviousVersionResponse) GetJSON200() *BlogPostVersion {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r Getcmsblogs202603postsObjectIdrevisionsRevisionIdGetPreviousVersionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Getcmsblogs202603postsObjectIdrevisionsRevisionIdGetPreviousVersionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Getcmsblogs202603postsObjectIdrevisionsRevisionIdGetPreviousVersionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Getcmsblogs202603postsObjectIdrevisionsRevisionIdGetPreviousVersionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Postcmsblogs202603postsObjectIdrevisionsRevisionIdrestoreRestorePreviousVersionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BlogPost
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r Postcmsblogs202603postsObjectIdrevisionsRevisionIdrestoreRestorePreviousVersionResponse) GetJSON200() *BlogPost {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r Postcmsblogs202603postsObjectIdrevisionsRevisionIdrestoreRestorePreviousVersionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Postcmsblogs202603postsObjectIdrevisionsRevisionIdrestoreRestorePreviousVersionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Postcmsblogs202603postsObjectIdrevisionsRevisionIdrestoreRestorePreviousVersionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Postcmsblogs202603postsObjectIdrevisionsRevisionIdrestoreRestorePreviousVersionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Postcmsblogs202603postsObjectIdrevisionsRevisionIdrestoreToDraftRestorePreviousVersionToDraftResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BlogPost
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r Postcmsblogs202603postsObjectIdrevisionsRevisionIdrestoreToDraftRestorePreviousVersionToDraftResponse) GetJSON200() *BlogPost {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r Postcmsblogs202603postsObjectIdrevisionsRevisionIdrestoreToDraftRestorePreviousVersionToDraftResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Postcmsblogs202603postsObjectIdrevisionsRevisionIdrestoreToDraftRestorePreviousVersionToDraftResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Postcmsblogs202603postsObjectIdrevisionsRevisionIdrestoreToDraftRestorePreviousVersionToDraftResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Postcmsblogs202603postsObjectIdrevisionsRevisionIdrestoreToDraftRestorePreviousVersionToDraftResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Getcmsblogs202603tagsGetPageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CollectionResponseWithTotalTagForwardPaging
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r Getcmsblogs202603tagsGetPageResponse) GetJSON200() *CollectionResponseWithTotalTagForwardPaging {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r Getcmsblogs202603tagsGetPageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Getcmsblogs202603tagsGetPageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Getcmsblogs202603tagsGetPageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Getcmsblogs202603tagsGetPageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// Postcmsblogs202603tagsCreateResponse201Headers the declared response headers of an HTTP 201 response for Postcmsblogs202603tagsCreate
+type Postcmsblogs202603tagsCreateResponse201Headers struct {
+	Location *string
+}
+
+type Postcmsblogs202603tagsCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Tag
+	// Headers201 the parsed response headers for an HTTP 201 response
+	Headers201 *Postcmsblogs202603tagsCreateResponse201Headers
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r Postcmsblogs202603tagsCreateResponse) GetJSON201() *Tag {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r Postcmsblogs202603tagsCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Postcmsblogs202603tagsCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Postcmsblogs202603tagsCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Postcmsblogs202603tagsCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Postcmsblogs202603tagsbatcharchiveArchiveBatchResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON207 the response for an HTTP 207 `application/json` response
+	JSON207 *BatchResponseTagWithErrors
+}
+
+// GetJSON207 returns the response for an HTTP 207 `application/json` response
+func (r Postcmsblogs202603tagsbatcharchiveArchiveBatchResponse) GetJSON207() *BatchResponseTagWithErrors {
+	return r.JSON207
+}
+
+// GetBody returns the raw response body bytes
+func (r Postcmsblogs202603tagsbatcharchiveArchiveBatchResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Postcmsblogs202603tagsbatcharchiveArchiveBatchResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Postcmsblogs202603tagsbatcharchiveArchiveBatchResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Postcmsblogs202603tagsbatcharchiveArchiveBatchResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Postcmsblogs202603tagsbatchcreateCreateBatchResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *BatchResponseTag
+	// JSON207 the response for an HTTP 207 `application/json` response
+	JSON207 *BatchResponseTagWithErrors
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r Postcmsblogs202603tagsbatchcreateCreateBatchResponse) GetJSON201() *BatchResponseTag {
+	return r.JSON201
+}
+
+// GetJSON207 returns the response for an HTTP 207 `application/json` response
+func (r Postcmsblogs202603tagsbatchcreateCreateBatchResponse) GetJSON207() *BatchResponseTagWithErrors {
+	return r.JSON207
+}
+
+// GetBody returns the raw response body bytes
+func (r Postcmsblogs202603tagsbatchcreateCreateBatchResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Postcmsblogs202603tagsbatchcreateCreateBatchResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Postcmsblogs202603tagsbatchcreateCreateBatchResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Postcmsblogs202603tagsbatchcreateCreateBatchResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Postcmsblogs202603tagsbatchreadReadBatchResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BatchResponseTag
+	// JSON207 the response for an HTTP 207 `application/json` response
+	JSON207 *BatchResponseTagWithErrors
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r Postcmsblogs202603tagsbatchreadReadBatchResponse) GetJSON200() *BatchResponseTag {
+	return r.JSON200
+}
+
+// GetJSON207 returns the response for an HTTP 207 `application/json` response
+func (r Postcmsblogs202603tagsbatchreadReadBatchResponse) GetJSON207() *BatchResponseTagWithErrors {
+	return r.JSON207
+}
+
+// GetBody returns the raw response body bytes
+func (r Postcmsblogs202603tagsbatchreadReadBatchResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Postcmsblogs202603tagsbatchreadReadBatchResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Postcmsblogs202603tagsbatchreadReadBatchResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Postcmsblogs202603tagsbatchreadReadBatchResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Postcmsblogs202603tagsbatchupdateUpdateBatchResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BatchResponseTag
+	// JSON207 the response for an HTTP 207 `application/json` response
+	JSON207 *BatchResponseTagWithErrors
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r Postcmsblogs202603tagsbatchupdateUpdateBatchResponse) GetJSON200() *BatchResponseTag {
+	return r.JSON200
+}
+
+// GetJSON207 returns the response for an HTTP 207 `application/json` response
+func (r Postcmsblogs202603tagsbatchupdateUpdateBatchResponse) GetJSON207() *BatchResponseTagWithErrors {
+	return r.JSON207
+}
+
+// GetBody returns the raw response body bytes
+func (r Postcmsblogs202603tagsbatchupdateUpdateBatchResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Postcmsblogs202603tagsbatchupdateUpdateBatchResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Postcmsblogs202603tagsbatchupdateUpdateBatchResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Postcmsblogs202603tagsbatchupdateUpdateBatchResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Getcmsblogs202603tagscursorcmsblogsv3tagscursorResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CursorPagedResultTagLong
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r Getcmsblogs202603tagscursorcmsblogsv3tagscursorResponse) GetJSON200() *CursorPagedResultTagLong {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r Getcmsblogs202603tagscursorcmsblogsv3tagscursorResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Getcmsblogs202603tagscursorcmsblogsv3tagscursorResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Getcmsblogs202603tagscursorcmsblogsv3tagscursorResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Getcmsblogs202603tagscursorcmsblogsv3tagscursorResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Getcmsblogs202603tagscursorquerycmsblogsv3tagscursorqueryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CursorPagedResultTagLong
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r Getcmsblogs202603tagscursorquerycmsblogsv3tagscursorqueryResponse) GetJSON200() *CursorPagedResultTagLong {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r Getcmsblogs202603tagscursorquerycmsblogsv3tagscursorqueryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r Getcmsblogs202603tagscursorquerycmsblogsv3tagscursorqueryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r Getcmsblogs202603tagscursorquerycmsblogsv3tagscursorqueryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r Getcmsblogs202603tagscursorquerycmsblogsv3tagscursorqueryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type Postcmsblogs202603tagsmultiLanguageattachToLangGroupAttachToLangGroupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
 }

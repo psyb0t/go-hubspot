@@ -15,6 +15,75 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// Getcrmobjects202603contactsContactIdGetByIdParams defines parameters for Getcrmobjects202603contactsContactIdGetById.
+type Getcrmobjects202603contactsContactIdGetByIdParams struct {
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+
+	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
+	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
+
+	// IdProperty The name of a property whose values are unique for this object type
+	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
+
+	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
+
+	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
+}
+
+// Patchcrmobjects202603contactsContactIdUpdateParams defines parameters for Patchcrmobjects202603contactsContactIdUpdate.
+type Patchcrmobjects202603contactsContactIdUpdateParams struct {
+	// IdProperty The name of a property whose values are unique for this object type
+	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
+}
+
+// Getcrmobjects202603contractsParams defines parameters for Getcrmobjects202603contracts.
+type Getcrmobjects202603contractsParams struct {
+	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+
+	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
+	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
+
+	// Limit The maximum number of results to display per page.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
+
+	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored. Usage of this parameter will reduce the maximum number of objects that can be read by a single request.
+	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
+}
+
+// Postcrmobjects202603contractsbatchreadReadParams defines parameters for Postcrmobjects202603contractsbatchreadRead.
+type Postcrmobjects202603contractsbatchreadReadParams struct {
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+}
+
+// Getcrmobjects202603contractsContractIdParams defines parameters for Getcrmobjects202603contractsContractId.
+type Getcrmobjects202603contractsContractIdParams struct {
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+
+	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
+	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
+
+	// IdProperty The name of a property whose values are unique for this object type
+	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
+
+	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
+
+	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
+}
+
 // Getcrmobjects202603discountsParams defines parameters for Getcrmobjects202603discounts.
 type Getcrmobjects202603discountsParams struct {
 	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
@@ -605,7 +674,7 @@ type Getcrmobjects202603partnerClientsPartnerClientIdParams struct {
 	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
 	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
 
-	// IdProperty The name of a property whose values are unique for this object type
+	// IdProperty The name of a property whose values are unique for this object type.
 	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
 
 	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
@@ -613,21 +682,6 @@ type Getcrmobjects202603partnerClientsPartnerClientIdParams struct {
 
 	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored.
 	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
-}
-
-// Patchcrmobjects202603partnerClientsPartnerClientIdParams defines parameters for Patchcrmobjects202603partnerClientsPartnerClientId.
-type Patchcrmobjects202603partnerClientsPartnerClientIdParams struct {
-	// IdProperty The name of a property whose values are unique for this object type
-	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
-}
-
-// Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeParams defines parameters for Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectType.
-type Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeParams struct {
-	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
-	After *string `form:"after,omitempty" json:"after,omitempty"`
-
-	// Limit The maximum number of results to display per page.
-	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
 // Getcrmobjects202603partnerServicesParams defines parameters for Getcrmobjects202603partnerServices.
@@ -3289,14 +3343,8 @@ type Patchcrmobjects202603ordersOrderIdJSONRequestBody = SimplePublicObjectInput
 // Postcrmobjects202603partnerClientsbatchreadJSONRequestBody defines body for Postcrmobjects202603partnerClientsbatchread for application/json ContentType.
 type Postcrmobjects202603partnerClientsbatchreadJSONRequestBody = BatchReadInputSimplePublicObjectId
 
-// Postcrmobjects202603partnerClientsbatchupdateJSONRequestBody defines body for Postcrmobjects202603partnerClientsbatchupdate for application/json ContentType.
-type Postcrmobjects202603partnerClientsbatchupdateJSONRequestBody = BatchInputSimplePublicObjectBatchInput
-
 // Postcrmobjects202603partnerClientssearchJSONRequestBody defines body for Postcrmobjects202603partnerClientssearch for application/json ContentType.
 type Postcrmobjects202603partnerClientssearchJSONRequestBody = PublicObjectSearchRequest
-
-// Patchcrmobjects202603partnerClientsPartnerClientIdJSONRequestBody defines body for Patchcrmobjects202603partnerClientsPartnerClientId for application/json ContentType.
-type Patchcrmobjects202603partnerClientsPartnerClientIdJSONRequestBody = SimplePublicObjectInput
 
 // Postcrmobjects202603partnerServicesbatchreadJSONRequestBody defines body for Postcrmobjects202603partnerServicesbatchread for application/json ContentType.
 type Postcrmobjects202603partnerServicesbatchreadJSONRequestBody = BatchReadInputSimplePublicObjectId
@@ -26650,50 +26698,32 @@ type ClientInterface interface {
 	// Corresponds with PATCH /crm/objects/2026-03/orders/{orderId} (the `Patchcrmobjects202603ordersOrderId` operationId).
 	Patchcrmobjects202603ordersOrderId(ctx context.Context, orderId string, params *Patchcrmobjects202603ordersOrderIdParams, body Patchcrmobjects202603ordersOrderIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Getcrmobjects202603partnerClients Retrieve a list of partner clients.
+	// Getcrmobjects202603partnerClients Retrieve partner clients
 	//
 	// Retrieve a list of partner clients with optional filtering by deleted status, associations, and specific properties. The response can be paginated using the 'after' parameter.
 	//
 	// Corresponds with GET /crm/objects/2026-03/partner_clients (the `Getcrmobjects202603partnerClients` operationId).
 	Getcrmobjects202603partnerClients(ctx context.Context, params *Getcrmobjects202603partnerClientsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603partnerClientsbatchreadWithBody Retrieve a batch of partner client objects.
+	// Postcrmobjects202603partnerClientsbatchreadWithBody Batch retrieve partner clients
 	//
-	// Retrieve multiple partner client objects in a single request by specifying their IDs. This endpoint is useful for efficiently accessing data for multiple clients at once, particularly when integrating with third-party systems.
+	// Retrieve multiple partner clients in a single request by specifying their IDs. This endpoint is useful for efficiently accessing data for multiple clients at once, particularly when integrating with third-party systems.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /crm/objects/2026-03/partner_clients/batch/read (the `Postcrmobjects202603partnerClientsbatchread` operationId).
 	Postcrmobjects202603partnerClientsbatchreadWithBody(ctx context.Context, params *Postcrmobjects202603partnerClientsbatchreadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603partnerClientsbatchread Retrieve a batch of partner client objects.
+	// Postcrmobjects202603partnerClientsbatchread Batch retrieve partner clients
 	//
-	// Retrieve multiple partner client objects in a single request by specifying their IDs. This endpoint is useful for efficiently accessing data for multiple clients at once, particularly when integrating with third-party systems.
+	// Retrieve multiple partner clients in a single request by specifying their IDs. This endpoint is useful for efficiently accessing data for multiple clients at once, particularly when integrating with third-party systems.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /crm/objects/2026-03/partner_clients/batch/read (the `Postcrmobjects202603partnerClientsbatchread` operationId).
 	Postcrmobjects202603partnerClientsbatchread(ctx context.Context, params *Postcrmobjects202603partnerClientsbatchreadParams, body Postcrmobjects202603partnerClientsbatchreadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603partnerClientsbatchupdateWithBody Update multiple partner client records in a single request.
-	//
-	// This endpoint allows you to update several partner client records at once by providing a batch of CRM object records with their respective IDs and properties. It is useful for synchronizing data across systems or making bulk updates efficiently.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /crm/objects/2026-03/partner_clients/batch/update (the `Postcrmobjects202603partnerClientsbatchupdate` operationId).
-	Postcrmobjects202603partnerClientsbatchupdateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// Postcrmobjects202603partnerClientsbatchupdate Update multiple partner client records in a single request.
-	//
-	// This endpoint allows you to update several partner client records at once by providing a batch of CRM object records with their respective IDs and properties. It is useful for synchronizing data across systems or making bulk updates efficiently.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /crm/objects/2026-03/partner_clients/batch/update (the `Postcrmobjects202603partnerClientsbatchupdate` operationId).
-	Postcrmobjects202603partnerClientsbatchupdate(ctx context.Context, body Postcrmobjects202603partnerClientsbatchupdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// Postcrmobjects202603partnerClientssearchWithBody Search for partner clients using specified criteria.
+	// Postcrmobjects202603partnerClientssearchWithBody Search partner clients
 	//
 	// Execute a search for partner clients based on defined filters, properties, and sorting options. This endpoint allows you to retrieve partner client data that matches the search criteria, facilitating integration and data synchronization with third-party systems.
 	//
@@ -26702,7 +26732,7 @@ type ClientInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/partner_clients/search (the `Postcrmobjects202603partnerClientssearch` operationId).
 	Postcrmobjects202603partnerClientssearchWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603partnerClientssearch Search for partner clients using specified criteria.
+	// Postcrmobjects202603partnerClientssearch Search partner clients
 	//
 	// Execute a search for partner clients based on defined filters, properties, and sorting options. This endpoint allows you to retrieve partner client data that matches the search criteria, facilitating integration and data synchronization with third-party systems.
 	//
@@ -26711,37 +26741,12 @@ type ClientInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/partner_clients/search (the `Postcrmobjects202603partnerClientssearch` operationId).
 	Postcrmobjects202603partnerClientssearch(ctx context.Context, body Postcrmobjects202603partnerClientssearchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Getcrmobjects202603partnerClientsPartnerClientId Retrieve details of a specific partner client.
+	// Getcrmobjects202603partnerClientsPartnerClientId Retrieve a partner client
 	//
 	// Retrieve detailed information about a specific partner client, including selected properties and associations. This endpoint is useful for accessing comprehensive client data for analysis or integration purposes.
 	//
 	// Corresponds with GET /crm/objects/2026-03/partner_clients/{partnerClientId} (the `Getcrmobjects202603partnerClientsPartnerClientId` operationId).
 	Getcrmobjects202603partnerClientsPartnerClientId(ctx context.Context, partnerClientId string, params *Getcrmobjects202603partnerClientsPartnerClientIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// Patchcrmobjects202603partnerClientsPartnerClientIdWithBody Update properties of a specific partner client.
-	//
-	// Update the specified properties of an existing partner client.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PATCH /crm/objects/2026-03/partner_clients/{partnerClientId} (the `Patchcrmobjects202603partnerClientsPartnerClientId` operationId).
-	Patchcrmobjects202603partnerClientsPartnerClientIdWithBody(ctx context.Context, partnerClientId string, params *Patchcrmobjects202603partnerClientsPartnerClientIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// Patchcrmobjects202603partnerClientsPartnerClientId Update properties of a specific partner client.
-	//
-	// Update the specified properties of an existing partner client.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PATCH /crm/objects/2026-03/partner_clients/{partnerClientId} (the `Patchcrmobjects202603partnerClientsPartnerClientId` operationId).
-	Patchcrmobjects202603partnerClientsPartnerClientId(ctx context.Context, partnerClientId string, params *Patchcrmobjects202603partnerClientsPartnerClientIdParams, body Patchcrmobjects202603partnerClientsPartnerClientIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectType List associations of a partner client by type
-	//
-	// Retrieve a list of associations for a specific partner client based on the specified object type.
-	//
-	// Corresponds with GET /crm/objects/2026-03/partner_clients/{partnerClientId}/associations/{toObjectType} (the `Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectType` operationId).
-	Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectType(ctx context.Context, partnerClientId string, toObjectType string, params *Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// Getcrmobjects202603partnerServices Retrieve partner services
 	//
@@ -27312,14 +27317,14 @@ type ClientInterface interface {
 	// Corresponds with PATCH /crm/objects/2026-03/projects/{projectId} (the `Patchcrmobjects202603projectsProjectId` operationId).
 	Patchcrmobjects202603projectsProjectId(ctx context.Context, projectId string, params *Patchcrmobjects202603projectsProjectIdParams, body Patchcrmobjects202603projectsProjectIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Getcrmobjects202603quotesGetPage List
+	// Getcrmobjects202603quotesGetPage Retrieve quotes
 	//
 	// Read a page of quotes. Control what is returned via the `properties` query param.
 	//
 	// Corresponds with GET /crm/objects/2026-03/quotes (the `Getcrmobjects202603quotesGetPage` operationId).
 	Getcrmobjects202603quotesGetPage(ctx context.Context, params *Getcrmobjects202603quotesGetPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603quotesCreateWithBody Create
+	// Postcrmobjects202603quotesCreateWithBody Create quote
 	//
 	// Create a quote with the given properties and return a copy of the object, including the ID. Documentation and examples for creating standard quotes is provided.
 	//
@@ -27328,7 +27333,7 @@ type ClientInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes (the `Postcrmobjects202603quotesCreate` operationId).
 	Postcrmobjects202603quotesCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603quotesCreate Create
+	// Postcrmobjects202603quotesCreate Create quote
 	//
 	// Create a quote with the given properties and return a copy of the object, including the ID. Documentation and examples for creating standard quotes is provided.
 	//
@@ -27337,7 +27342,7 @@ type ClientInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes (the `Postcrmobjects202603quotesCreate` operationId).
 	Postcrmobjects202603quotesCreate(ctx context.Context, body Postcrmobjects202603quotesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603quotesbatcharchiveArchiveWithBody Archive a batch of quotes by ID
+	// Postcrmobjects202603quotesbatcharchiveArchiveWithBody Batch delete quotes
 	//
 	// Archive multiple quotes by their IDs in a single request, effectively moving them to the recycling bin.
 	//
@@ -27346,7 +27351,7 @@ type ClientInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/archive (the `Postcrmobjects202603quotesbatcharchiveArchive` operationId).
 	Postcrmobjects202603quotesbatcharchiveArchiveWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603quotesbatcharchiveArchive Archive a batch of quotes by ID
+	// Postcrmobjects202603quotesbatcharchiveArchive Batch delete quotes
 	//
 	// Archive multiple quotes by their IDs in a single request, effectively moving them to the recycling bin.
 	//
@@ -27355,7 +27360,7 @@ type ClientInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/archive (the `Postcrmobjects202603quotesbatcharchiveArchive` operationId).
 	Postcrmobjects202603quotesbatcharchiveArchive(ctx context.Context, body Postcrmobjects202603quotesbatcharchiveArchiveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603quotesbatchcreateCreateWithBody Create a batch of quotes
+	// Postcrmobjects202603quotesbatchcreateCreateWithBody Batch create quotes
 	//
 	// Create multiple quotes in a single request by providing a batch of quote objects, each with its own properties and optional associations.
 	//
@@ -27364,7 +27369,7 @@ type ClientInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/create (the `Postcrmobjects202603quotesbatchcreateCreate` operationId).
 	Postcrmobjects202603quotesbatchcreateCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603quotesbatchcreateCreate Create a batch of quotes
+	// Postcrmobjects202603quotesbatchcreateCreate Batch create quotes
 	//
 	// Create multiple quotes in a single request by providing a batch of quote objects, each with its own properties and optional associations.
 	//
@@ -27373,7 +27378,7 @@ type ClientInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/create (the `Postcrmobjects202603quotesbatchcreateCreate` operationId).
 	Postcrmobjects202603quotesbatchcreateCreate(ctx context.Context, body Postcrmobjects202603quotesbatchcreateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603quotesbatchreadReadWithBody Read a batch of quotes by internal ID, or unique property values
+	// Postcrmobjects202603quotesbatchreadReadWithBody Batch retrieve quotes
 	//
 	// Retrieve records by record ID or include the `idProperty` parameter to retrieve records by a custom unique value property.
 	//
@@ -27382,7 +27387,7 @@ type ClientInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/read (the `Postcrmobjects202603quotesbatchreadRead` operationId).
 	Postcrmobjects202603quotesbatchreadReadWithBody(ctx context.Context, params *Postcrmobjects202603quotesbatchreadReadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603quotesbatchreadRead Read a batch of quotes by internal ID, or unique property values
+	// Postcrmobjects202603quotesbatchreadRead Batch retrieve quotes
 	//
 	// Retrieve records by record ID or include the `idProperty` parameter to retrieve records by a custom unique value property.
 	//
@@ -27391,7 +27396,7 @@ type ClientInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/read (the `Postcrmobjects202603quotesbatchreadRead` operationId).
 	Postcrmobjects202603quotesbatchreadRead(ctx context.Context, params *Postcrmobjects202603quotesbatchreadReadParams, body Postcrmobjects202603quotesbatchreadReadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603quotesbatchupdateUpdateWithBody Update a batch of quotes by internal ID, or unique property values
+	// Postcrmobjects202603quotesbatchupdateUpdateWithBody Batch update quotes
 	//
 	// Update multiple quotes using their internal IDs or unique property values. This endpoint allows batch processing of quote updates, ensuring efficient management of multiple records in a single request.
 	//
@@ -27400,7 +27405,7 @@ type ClientInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/update (the `Postcrmobjects202603quotesbatchupdateUpdate` operationId).
 	Postcrmobjects202603quotesbatchupdateUpdateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603quotesbatchupdateUpdate Update a batch of quotes by internal ID, or unique property values
+	// Postcrmobjects202603quotesbatchupdateUpdate Batch update quotes
 	//
 	// Update multiple quotes using their internal IDs or unique property values. This endpoint allows batch processing of quote updates, ensuring efficient management of multiple records in a single request.
 	//
@@ -27409,7 +27414,7 @@ type ClientInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/update (the `Postcrmobjects202603quotesbatchupdateUpdate` operationId).
 	Postcrmobjects202603quotesbatchupdateUpdate(ctx context.Context, body Postcrmobjects202603quotesbatchupdateUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603quotesbatchupsertUpsertWithBody Create or update a batch of quotes by unique property values
+	// Postcrmobjects202603quotesbatchupsertUpsertWithBody Upsert quotes
 	//
 	// Create or update records identified by a unique property value as specified by the `idProperty` query param. `idProperty` query param refers to a property whose values are unique for the object.
 	//
@@ -27418,7 +27423,7 @@ type ClientInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/upsert (the `Postcrmobjects202603quotesbatchupsertUpsert` operationId).
 	Postcrmobjects202603quotesbatchupsertUpsertWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603quotesbatchupsertUpsert Create or update a batch of quotes by unique property values
+	// Postcrmobjects202603quotesbatchupsertUpsert Upsert quotes
 	//
 	// Create or update records identified by a unique property value as specified by the `idProperty` query param. `idProperty` query param refers to a property whose values are unique for the object.
 	//
@@ -27427,7 +27432,7 @@ type ClientInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/batch/upsert (the `Postcrmobjects202603quotesbatchupsertUpsert` operationId).
 	Postcrmobjects202603quotesbatchupsertUpsert(ctx context.Context, body Postcrmobjects202603quotesbatchupsertUpsertJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603quotessearchDoSearchWithBody Search for quotes using specified criteria.
+	// Postcrmobjects202603quotessearchDoSearchWithBody Search quotes
 	//
 	// Execute a search for quotes based on the criteria defined in the request body, such as filters, properties, and sorting options. This endpoint allows for detailed querying of quote records to retrieve specific data sets.
 	//
@@ -27436,7 +27441,7 @@ type ClientInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/search (the `Postcrmobjects202603quotessearchDoSearch` operationId).
 	Postcrmobjects202603quotessearchDoSearchWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Postcrmobjects202603quotessearchDoSearch Search for quotes using specified criteria.
+	// Postcrmobjects202603quotessearchDoSearch Search quotes
 	//
 	// Execute a search for quotes based on the criteria defined in the request body, such as filters, properties, and sorting options. This endpoint allows for detailed querying of quote records to retrieve specific data sets.
 	//
@@ -27445,21 +27450,21 @@ type ClientInterface interface {
 	// Corresponds with POST /crm/objects/2026-03/quotes/search (the `Postcrmobjects202603quotessearchDoSearch` operationId).
 	Postcrmobjects202603quotessearchDoSearch(ctx context.Context, body Postcrmobjects202603quotessearchDoSearchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Deletecrmobjects202603quotesQuoteIdArchive Archive
+	// Deletecrmobjects202603quotesQuoteIdArchive Delete quote
 	//
 	// Move an Object identified by `{quoteId}` to the recycling bin.
 	//
 	// Corresponds with DELETE /crm/objects/2026-03/quotes/{quoteId} (the `Deletecrmobjects202603quotesQuoteIdArchive` operationId).
 	Deletecrmobjects202603quotesQuoteIdArchive(ctx context.Context, quoteId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Getcrmobjects202603quotesQuoteIdGetById Read
+	// Getcrmobjects202603quotesQuoteIdGetById Retrieve quote
 	//
 	// Read an Object identified by `{quoteId}`. `{quoteId}` refers to the internal object ID by default, or optionally any unique property value as specified by the `idProperty` query param.  Control what is returned via the `properties` query param.
 	//
 	// Corresponds with GET /crm/objects/2026-03/quotes/{quoteId} (the `Getcrmobjects202603quotesQuoteIdGetById` operationId).
 	Getcrmobjects202603quotesQuoteIdGetById(ctx context.Context, quoteId string, params *Getcrmobjects202603quotesQuoteIdGetByIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Patchcrmobjects202603quotesQuoteIdUpdateWithBody Update
+	// Patchcrmobjects202603quotesQuoteIdUpdateWithBody Update quote
 	//
 	// Perform a partial update of an Object identified by `{quoteId}`or optionally a unique property value as specified by the `idProperty` query param. `{quoteId}` refers to the internal object ID by default, and the `idProperty` query param refers to a property whose values are unique for the object. Provided property values will be overwritten. Read-only and non-existent properties will result in an error. Properties values can be cleared by passing an empty string.
 	//
@@ -27468,7 +27473,7 @@ type ClientInterface interface {
 	// Corresponds with PATCH /crm/objects/2026-03/quotes/{quoteId} (the `Patchcrmobjects202603quotesQuoteIdUpdate` operationId).
 	Patchcrmobjects202603quotesQuoteIdUpdateWithBody(ctx context.Context, quoteId string, params *Patchcrmobjects202603quotesQuoteIdUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Patchcrmobjects202603quotesQuoteIdUpdate Update
+	// Patchcrmobjects202603quotesQuoteIdUpdate Update quote
 	//
 	// Perform a partial update of an Object identified by `{quoteId}`or optionally a unique property value as specified by the `idProperty` query param. `{quoteId}` refers to the internal object ID by default, and the `idProperty` query param refers to a property whose values are unique for the object. Provided property values will be overwritten. Read-only and non-existent properties will result in an error. Properties values can be cleared by passing an empty string.
 	//
@@ -29348,6 +29353,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /files/2026-03/folders/update/async (the `Postfiles202603foldersupdateasyncUpdatePropertiesRecursively` operationId).
 	Postfiles202603foldersupdateasyncUpdatePropertiesRecursively(ctx context.Context, body Postfiles202603foldersupdateasyncUpdatePropertiesRecursivelyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus Retrieve status
+	//
+	// Retrieve the status of an asynchronous folder update task in HubSpot. This endpoint allows you to check the progress of a folder update operation by providing the task ID. It returns details about the task's status, including whether it is pending, processing, canceled, or complete.
+	//
+	// Corresponds with GET /files/2026-03/folders/update/async/tasks/{taskId}/status (the `Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus` operationId).
+	Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatus(ctx context.Context, taskId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// Deletefiles202603foldersFolderIdArchive Delete folder
 	//

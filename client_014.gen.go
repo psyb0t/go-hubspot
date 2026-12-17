@@ -12,675 +12,6 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
-// ParseGetautomationactions202603AppIdDefinitionIdrevisionsGetPageResponse parses an HTTP response from a Getautomationactions202603AppIdDefinitionIdrevisionsGetPageWithResponse call
-func ParseGetautomationactions202603AppIdDefinitionIdrevisionsGetPageResponse(rsp *http.Response) (*Getautomationactions202603AppIdDefinitionIdrevisionsGetPageResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Getautomationactions202603AppIdDefinitionIdrevisionsGetPageResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest CollectionResponsePublicActionRevisionForwardPaging
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetautomationactions202603AppIdDefinitionIdrevisionsRevisionIdGetByIdResponse parses an HTTP response from a Getautomationactions202603AppIdDefinitionIdrevisionsRevisionIdGetByIdWithResponse call
-func ParseGetautomationactions202603AppIdDefinitionIdrevisionsRevisionIdGetByIdResponse(rsp *http.Response) (*Getautomationactions202603AppIdDefinitionIdrevisionsRevisionIdGetByIdResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Getautomationactions202603AppIdDefinitionIdrevisionsRevisionIdGetByIdResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest PublicActionRevision
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePostautomationactionscallbacks202603completeCompleteBatchResponse parses an HTTP response from a Postautomationactionscallbacks202603completeCompleteBatchWithResponse call
-func ParsePostautomationactionscallbacks202603completeCompleteBatchResponse(rsp *http.Response) (*Postautomationactionscallbacks202603completeCompleteBatchResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Postautomationactionscallbacks202603completeCompleteBatchResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParsePostautomationactionscallbacks202603CallbackIdcompleteCompleteResponse parses an HTTP response from a Postautomationactionscallbacks202603CallbackIdcompleteCompleteWithResponse call
-func ParsePostautomationactionscallbacks202603CallbackIdcompleteCompleteResponse(rsp *http.Response) (*Postautomationactionscallbacks202603CallbackIdcompleteCompleteResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Postautomationactionscallbacks202603CallbackIdcompleteCompleteResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetautomationsequences202603automationsequences202603Response parses an HTTP response from a Getautomationsequences202603automationsequences202603WithResponse call
-func ParseGetautomationsequences202603automationsequences202603Response(rsp *http.Response) (*Getautomationsequences202603automationsequences202603Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Getautomationsequences202603automationsequences202603Response{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest CollectionResponseWithTotalPublicSequenceLiteResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePostautomationsequences202603enrollmentsResponse parses an HTTP response from a Postautomationsequences202603enrollmentsWithResponse call
-func ParsePostautomationsequences202603enrollmentsResponse(rsp *http.Response) (*Postautomationsequences202603enrollmentsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Postautomationsequences202603enrollmentsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest PublicSequenceEnrollmentLiteResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetautomationsequences202603enrollmentscontactContactIdResponse parses an HTTP response from a Getautomationsequences202603enrollmentscontactContactIdWithResponse call
-func ParseGetautomationsequences202603enrollmentscontactContactIdResponse(rsp *http.Response) (*Getautomationsequences202603enrollmentscontactContactIdResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Getautomationsequences202603enrollmentscontactContactIdResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest PublicSequenceEnrollmentResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetautomationsequences202603SequenceIdResponse parses an HTTP response from a Getautomationsequences202603SequenceIdWithResponse call
-func ParseGetautomationsequences202603SequenceIdResponse(rsp *http.Response) (*Getautomationsequences202603SequenceIdResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Getautomationsequences202603SequenceIdResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest PublicSequenceResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetbusinessUnitspublic202603businessUnitsuserUserIdGetByUserIDResponse parses an HTTP response from a GetbusinessUnitspublic202603businessUnitsuserUserIdGetByUserIDWithResponse call
-func ParseGetbusinessUnitspublic202603businessUnitsuserUserIdGetByUserIDResponse(rsp *http.Response) (*GetbusinessUnitspublic202603businessUnitsuserUserIdGetByUserIDResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetbusinessUnitspublic202603businessUnitsuserUserIdGetByUserIDResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest CollectionResponsePublicBusinessUnitNoPaging
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetcmsauditLogs202603cmsauditLogsv3Response parses an HTTP response from a GetcmsauditLogs202603cmsauditLogsv3WithResponse call
-func ParseGetcmsauditLogs202603cmsauditLogsv3Response(rsp *http.Response) (*GetcmsauditLogs202603cmsauditLogsv3Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetcmsauditLogs202603cmsauditLogsv3Response{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest CollectionResponsePublicAuditLog
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePostcmsauditLogs202603exportcmsauditLogs202603exportResponse parses an HTTP response from a PostcmsauditLogs202603exportcmsauditLogs202603exportWithResponse call
-func ParsePostcmsauditLogs202603exportcmsauditLogs202603exportResponse(rsp *http.Response) (*PostcmsauditLogs202603exportcmsauditLogs202603exportResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PostcmsauditLogs202603exportcmsauditLogs202603exportResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetcmsblogSettings202603settingsResponse parses an HTTP response from a GetcmsblogSettings202603settingsWithResponse call
-func ParseGetcmsblogSettings202603settingsResponse(rsp *http.Response) (*GetcmsblogSettings202603settingsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetcmsblogSettings202603settingsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest CollectionResponseWithTotalBlog
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePostcmsblogSettings202603settingsmultiLanguageattachToLangGroupResponse parses an HTTP response from a PostcmsblogSettings202603settingsmultiLanguageattachToLangGroupWithResponse call
-func ParsePostcmsblogSettings202603settingsmultiLanguageattachToLangGroupResponse(rsp *http.Response) (*PostcmsblogSettings202603settingsmultiLanguageattachToLangGroupResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PostcmsblogSettings202603settingsmultiLanguageattachToLangGroupResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParsePostcmsblogSettings202603settingsmultiLanguagecreateLanguageVariationResponse parses an HTTP response from a PostcmsblogSettings202603settingsmultiLanguagecreateLanguageVariationWithResponse call
-func ParsePostcmsblogSettings202603settingsmultiLanguagecreateLanguageVariationResponse(rsp *http.Response) (*PostcmsblogSettings202603settingsmultiLanguagecreateLanguageVariationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PostcmsblogSettings202603settingsmultiLanguagecreateLanguageVariationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Blog
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePostcmsblogSettings202603settingsmultiLanguagedetachFromLangGroupResponse parses an HTTP response from a PostcmsblogSettings202603settingsmultiLanguagedetachFromLangGroupWithResponse call
-func ParsePostcmsblogSettings202603settingsmultiLanguagedetachFromLangGroupResponse(rsp *http.Response) (*PostcmsblogSettings202603settingsmultiLanguagedetachFromLangGroupResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PostcmsblogSettings202603settingsmultiLanguagedetachFromLangGroupResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParsePutcmsblogSettings202603settingsmultiLanguagesetNewLangPrimaryResponse parses an HTTP response from a PutcmsblogSettings202603settingsmultiLanguagesetNewLangPrimaryWithResponse call
-func ParsePutcmsblogSettings202603settingsmultiLanguagesetNewLangPrimaryResponse(rsp *http.Response) (*PutcmsblogSettings202603settingsmultiLanguagesetNewLangPrimaryResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PutcmsblogSettings202603settingsmultiLanguagesetNewLangPrimaryResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParsePostcmsblogSettings202603settingsmultiLanguageupdateLanguagesResponse parses an HTTP response from a PostcmsblogSettings202603settingsmultiLanguageupdateLanguagesWithResponse call
-func ParsePostcmsblogSettings202603settingsmultiLanguageupdateLanguagesResponse(rsp *http.Response) (*PostcmsblogSettings202603settingsmultiLanguageupdateLanguagesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PostcmsblogSettings202603settingsmultiLanguageupdateLanguagesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetcmsblogSettings202603settingsBlogIdResponse parses an HTTP response from a GetcmsblogSettings202603settingsBlogIdWithResponse call
-func ParseGetcmsblogSettings202603settingsBlogIdResponse(rsp *http.Response) (*GetcmsblogSettings202603settingsBlogIdResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetcmsblogSettings202603settingsBlogIdResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Blog
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetcmsblogSettings202603settingsBlogIdrevisionsResponse parses an HTTP response from a GetcmsblogSettings202603settingsBlogIdrevisionsWithResponse call
-func ParseGetcmsblogSettings202603settingsBlogIdrevisionsResponse(rsp *http.Response) (*GetcmsblogSettings202603settingsBlogIdrevisionsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetcmsblogSettings202603settingsBlogIdrevisionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest CollectionResponseWithTotalBlogVersion
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetcmsblogSettings202603settingsBlogIdrevisionsRevisionIdResponse parses an HTTP response from a GetcmsblogSettings202603settingsBlogIdrevisionsRevisionIdWithResponse call
-func ParseGetcmsblogSettings202603settingsBlogIdrevisionsRevisionIdResponse(rsp *http.Response) (*GetcmsblogSettings202603settingsBlogIdrevisionsRevisionIdResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetcmsblogSettings202603settingsBlogIdrevisionsRevisionIdResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest BlogVersion
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetcmsblogs202603authorsGetPageResponse parses an HTTP response from a Getcmsblogs202603authorsGetPageWithResponse call
-func ParseGetcmsblogs202603authorsGetPageResponse(rsp *http.Response) (*Getcmsblogs202603authorsGetPageResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Getcmsblogs202603authorsGetPageResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest CollectionResponseWithTotalBlogAuthorForwardPaging
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePostcmsblogs202603authorsCreateResponse parses an HTTP response from a Postcmsblogs202603authorsCreateWithResponse call
-func ParsePostcmsblogs202603authorsCreateResponse(rsp *http.Response) (*Postcmsblogs202603authorsCreateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Postcmsblogs202603authorsCreateResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest BlogAuthor
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 201:
-		var headers Postcmsblogs202603authorsCreateResponse201Headers
-		if values := rsp.Header.Values("Location"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "Location", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.Location = &value
-		}
-		response.Headers201 = &headers
-	}
-
-	return response, nil
-}
-
-// ParsePostcmsblogs202603authorsbatcharchiveArchiveBatchResponse parses an HTTP response from a Postcmsblogs202603authorsbatcharchiveArchiveBatchWithResponse call
-func ParsePostcmsblogs202603authorsbatcharchiveArchiveBatchResponse(rsp *http.Response) (*Postcmsblogs202603authorsbatcharchiveArchiveBatchResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Postcmsblogs202603authorsbatcharchiveArchiveBatchResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 207:
-		var dest BatchResponseBlogAuthorWithErrors
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON207 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePostcmsblogs202603authorsbatchcreateCreateBatchResponse parses an HTTP response from a Postcmsblogs202603authorsbatchcreateCreateBatchWithResponse call
-func ParsePostcmsblogs202603authorsbatchcreateCreateBatchResponse(rsp *http.Response) (*Postcmsblogs202603authorsbatchcreateCreateBatchResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Postcmsblogs202603authorsbatchcreateCreateBatchResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest BatchResponseBlogAuthor
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 207:
-		var dest BatchResponseBlogAuthorWithErrors
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON207 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePostcmsblogs202603authorsbatchreadReadBatchResponse parses an HTTP response from a Postcmsblogs202603authorsbatchreadReadBatchWithResponse call
-func ParsePostcmsblogs202603authorsbatchreadReadBatchResponse(rsp *http.Response) (*Postcmsblogs202603authorsbatchreadReadBatchResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Postcmsblogs202603authorsbatchreadReadBatchResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest BatchResponseBlogAuthor
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 207:
-		var dest BatchResponseBlogAuthorWithErrors
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON207 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePostcmsblogs202603authorsbatchupdateUpdateBatchResponse parses an HTTP response from a Postcmsblogs202603authorsbatchupdateUpdateBatchWithResponse call
-func ParsePostcmsblogs202603authorsbatchupdateUpdateBatchResponse(rsp *http.Response) (*Postcmsblogs202603authorsbatchupdateUpdateBatchResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Postcmsblogs202603authorsbatchupdateUpdateBatchResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest BatchResponseBlogAuthor
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 207:
-		var dest BatchResponseBlogAuthorWithErrors
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON207 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetcmsblogs202603authorscursorcmsblogsv3authorscursorResponse parses an HTTP response from a Getcmsblogs202603authorscursorcmsblogsv3authorscursorWithResponse call
-func ParseGetcmsblogs202603authorscursorcmsblogsv3authorscursorResponse(rsp *http.Response) (*Getcmsblogs202603authorscursorcmsblogsv3authorscursorResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Getcmsblogs202603authorscursorcmsblogsv3authorscursorResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest CursorPagedResultBlogAuthorLong
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseGetcmsblogs202603authorscursorquerycmsblogsv3authorscursorqueryResponse parses an HTTP response from a Getcmsblogs202603authorscursorquerycmsblogsv3authorscursorqueryWithResponse call
 func ParseGetcmsblogs202603authorscursorquerycmsblogsv3authorscursorqueryResponse(rsp *http.Response) (*Getcmsblogs202603authorscursorquerycmsblogsv3authorscursorqueryResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -14387,39 +13718,6 @@ func ParsePostcrmobjects202603partnerClientsbatchreadResponse(rsp *http.Response
 	return response, nil
 }
 
-// ParsePostcrmobjects202603partnerClientsbatchupdateResponse parses an HTTP response from a Postcrmobjects202603partnerClientsbatchupdateWithResponse call
-func ParsePostcrmobjects202603partnerClientsbatchupdateResponse(rsp *http.Response) (*Postcrmobjects202603partnerClientsbatchupdateResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Postcrmobjects202603partnerClientsbatchupdateResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest BatchResponseSimplePublicObject
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 207:
-		var dest BatchResponseSimplePublicObjectWithErrors
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON207 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParsePostcrmobjects202603partnerClientssearchResponse parses an HTTP response from a Postcrmobjects202603partnerClientssearchWithResponse call
 func ParsePostcrmobjects202603partnerClientssearchResponse(rsp *http.Response) (*Postcrmobjects202603partnerClientssearchResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -14462,58 +13760,6 @@ func ParseGetcrmobjects202603partnerClientsPartnerClientIdResponse(rsp *http.Res
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest SimplePublicObjectWithAssociations
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePatchcrmobjects202603partnerClientsPartnerClientIdResponse parses an HTTP response from a Patchcrmobjects202603partnerClientsPartnerClientIdWithResponse call
-func ParsePatchcrmobjects202603partnerClientsPartnerClientIdResponse(rsp *http.Response) (*Patchcrmobjects202603partnerClientsPartnerClientIdResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Patchcrmobjects202603partnerClientsPartnerClientIdResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest SimplePublicObject
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeResponse parses an HTTP response from a Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeWithResponse call
-func ParseGetcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeResponse(rsp *http.Response) (*Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Getcrmobjects202603partnerClientsPartnerClientIdassociationsToObjectTypeResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest CollectionResponseMultiAssociatedObjectWithLabelForwardPaging
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -19875,6 +19121,32 @@ func ParsePostfiles202603foldersupdateasyncUpdatePropertiesRecursivelyResponse(r
 	return response, nil
 }
 
+// ParseGetfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse parses an HTTP response from a Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusWithResponse call
+func ParseGetfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse(rsp *http.Response) (*Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getfiles202603foldersupdateasynctasksTaskIdstatusCheckUpdateStatusResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FolderActionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseDeletefiles202603foldersFolderIdArchiveResponse parses an HTTP response from a Deletefiles202603foldersFolderIdArchiveWithResponse call
 func ParseDeletefiles202603foldersFolderIdArchiveResponse(rsp *http.Response) (*Deletefiles202603foldersFolderIdArchiveResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -20028,6 +19300,717 @@ func ParsePostintegratorstimeline202603eventsCreateResponse(rsp *http.Response) 
 			headers.Location = &value
 		}
 		response.Headers201 = &headers
+	}
+
+	return response, nil
+}
+
+// ParsePostintegratorstimeline202603eventsbatchintegratorstimeline202603eventsbatchResponse parses an HTTP response from a Postintegratorstimeline202603eventsbatchintegratorstimeline202603eventsbatchWithResponse call
+func ParsePostintegratorstimeline202603eventsbatchintegratorstimeline202603eventsbatchResponse(rsp *http.Response) (*Postintegratorstimeline202603eventsbatchintegratorstimeline202603eventsbatchResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postintegratorstimeline202603eventsbatchintegratorstimeline202603eventsbatchResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BatchResponseAppEventOccurrence
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParsePostintegratorstimeline202603typesprojectsintegratorstimeline202603typesprojectsResponse parses an HTTP response from a Postintegratorstimeline202603typesprojectsintegratorstimeline202603typesprojectsWithResponse call
+func ParsePostintegratorstimeline202603typesprojectsintegratorstimeline202603typesprojectsResponse(rsp *http.Response) (*Postintegratorstimeline202603typesprojectsintegratorstimeline202603typesprojectsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postintegratorstimeline202603typesprojectsintegratorstimeline202603typesprojectsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AppEventResolutionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetmarketingcampaigns202603marketingcampaignsv3Response parses an HTTP response from a Getmarketingcampaigns202603marketingcampaignsv3WithResponse call
+func ParseGetmarketingcampaigns202603marketingcampaignsv3Response(rsp *http.Response) (*Getmarketingcampaigns202603marketingcampaignsv3Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getmarketingcampaigns202603marketingcampaignsv3Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CollectionResponseWithTotalPublicCampaign
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostmarketingcampaigns202603marketingcampaignsv3Response parses an HTTP response from a Postmarketingcampaigns202603marketingcampaignsv3WithResponse call
+func ParsePostmarketingcampaigns202603marketingcampaignsv3Response(rsp *http.Response) (*Postmarketingcampaigns202603marketingcampaignsv3Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postmarketingcampaigns202603marketingcampaignsv3Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest PublicCampaign
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 201:
+		var headers Postmarketingcampaigns202603marketingcampaignsv3Response201Headers
+		if values := rsp.Header.Values("Location"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Location", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.Location = &value
+		}
+		response.Headers201 = &headers
+	}
+
+	return response, nil
+}
+
+// ParsePostmarketingcampaigns202603batcharchiveResponse parses an HTTP response from a Postmarketingcampaigns202603batcharchiveWithResponse call
+func ParsePostmarketingcampaigns202603batcharchiveResponse(rsp *http.Response) (*Postmarketingcampaigns202603batcharchiveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postmarketingcampaigns202603batcharchiveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParsePostmarketingcampaigns202603batchcreateResponse parses an HTTP response from a Postmarketingcampaigns202603batchcreateWithResponse call
+func ParsePostmarketingcampaigns202603batchcreateResponse(rsp *http.Response) (*Postmarketingcampaigns202603batchcreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postmarketingcampaigns202603batchcreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest BatchResponsePublicCampaign
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 207:
+		var dest BatchResponsePublicCampaignWithErrors
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON207 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostmarketingcampaigns202603batchreadResponse parses an HTTP response from a Postmarketingcampaigns202603batchreadWithResponse call
+func ParsePostmarketingcampaigns202603batchreadResponse(rsp *http.Response) (*Postmarketingcampaigns202603batchreadResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postmarketingcampaigns202603batchreadResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BatchResponsePublicCampaignWithAssets
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 207:
+		var dest BatchResponsePublicCampaignWithAssetsWithErrors
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON207 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostmarketingcampaigns202603batchupdateResponse parses an HTTP response from a Postmarketingcampaigns202603batchupdateWithResponse call
+func ParsePostmarketingcampaigns202603batchupdateResponse(rsp *http.Response) (*Postmarketingcampaigns202603batchupdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postmarketingcampaigns202603batchupdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BatchResponsePublicCampaign
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 207:
+		var dest BatchResponsePublicCampaignWithErrors
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON207 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeletemarketingcampaigns202603CampaignGuidResponse parses an HTTP response from a Deletemarketingcampaigns202603CampaignGuidWithResponse call
+func ParseDeletemarketingcampaigns202603CampaignGuidResponse(rsp *http.Response) (*Deletemarketingcampaigns202603CampaignGuidResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Deletemarketingcampaigns202603CampaignGuidResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetmarketingcampaigns202603CampaignGuidResponse parses an HTTP response from a Getmarketingcampaigns202603CampaignGuidWithResponse call
+func ParseGetmarketingcampaigns202603CampaignGuidResponse(rsp *http.Response) (*Getmarketingcampaigns202603CampaignGuidResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getmarketingcampaigns202603CampaignGuidResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicCampaignWithAssets
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePatchmarketingcampaigns202603CampaignGuidResponse parses an HTTP response from a Patchmarketingcampaigns202603CampaignGuidWithResponse call
+func ParsePatchmarketingcampaigns202603CampaignGuidResponse(rsp *http.Response) (*Patchmarketingcampaigns202603CampaignGuidResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Patchmarketingcampaigns202603CampaignGuidResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicCampaign
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetmarketingcampaigns202603CampaignGuidassetsAssetTypeResponse parses an HTTP response from a Getmarketingcampaigns202603CampaignGuidassetsAssetTypeWithResponse call
+func ParseGetmarketingcampaigns202603CampaignGuidassetsAssetTypeResponse(rsp *http.Response) (*Getmarketingcampaigns202603CampaignGuidassetsAssetTypeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getmarketingcampaigns202603CampaignGuidassetsAssetTypeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CollectionResponsePublicCampaignAssetForwardPaging
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeletemarketingcampaigns202603CampaignGuidassetsAssetTypeAssetIdResponse parses an HTTP response from a Deletemarketingcampaigns202603CampaignGuidassetsAssetTypeAssetIdWithResponse call
+func ParseDeletemarketingcampaigns202603CampaignGuidassetsAssetTypeAssetIdResponse(rsp *http.Response) (*Deletemarketingcampaigns202603CampaignGuidassetsAssetTypeAssetIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Deletemarketingcampaigns202603CampaignGuidassetsAssetTypeAssetIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParsePutmarketingcampaigns202603CampaignGuidassetsAssetTypeAssetIdResponse parses an HTTP response from a Putmarketingcampaigns202603CampaignGuidassetsAssetTypeAssetIdWithResponse call
+func ParsePutmarketingcampaigns202603CampaignGuidassetsAssetTypeAssetIdResponse(rsp *http.Response) (*Putmarketingcampaigns202603CampaignGuidassetsAssetTypeAssetIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Putmarketingcampaigns202603CampaignGuidassetsAssetTypeAssetIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParsePostmarketingcampaigns202603CampaignGuidbudgetResponse parses an HTTP response from a Postmarketingcampaigns202603CampaignGuidbudgetWithResponse call
+func ParsePostmarketingcampaigns202603CampaignGuidbudgetResponse(rsp *http.Response) (*Postmarketingcampaigns202603CampaignGuidbudgetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postmarketingcampaigns202603CampaignGuidbudgetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest PublicBudgetItem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 201:
+		var headers Postmarketingcampaigns202603CampaignGuidbudgetResponse201Headers
+		if values := rsp.Header.Values("Location"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Location", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.Location = &value
+		}
+		response.Headers201 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseGetmarketingcampaigns202603CampaignGuidbudgettotalsResponse parses an HTTP response from a Getmarketingcampaigns202603CampaignGuidbudgettotalsWithResponse call
+func ParseGetmarketingcampaigns202603CampaignGuidbudgettotalsResponse(rsp *http.Response) (*Getmarketingcampaigns202603CampaignGuidbudgettotalsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getmarketingcampaigns202603CampaignGuidbudgettotalsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicBudgetTotals
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeletemarketingcampaigns202603CampaignGuidbudgetBudgetIdResponse parses an HTTP response from a Deletemarketingcampaigns202603CampaignGuidbudgetBudgetIdWithResponse call
+func ParseDeletemarketingcampaigns202603CampaignGuidbudgetBudgetIdResponse(rsp *http.Response) (*Deletemarketingcampaigns202603CampaignGuidbudgetBudgetIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Deletemarketingcampaigns202603CampaignGuidbudgetBudgetIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetmarketingcampaigns202603CampaignGuidbudgetBudgetIdResponse parses an HTTP response from a Getmarketingcampaigns202603CampaignGuidbudgetBudgetIdWithResponse call
+func ParseGetmarketingcampaigns202603CampaignGuidbudgetBudgetIdResponse(rsp *http.Response) (*Getmarketingcampaigns202603CampaignGuidbudgetBudgetIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getmarketingcampaigns202603CampaignGuidbudgetBudgetIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicBudgetItem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutmarketingcampaigns202603CampaignGuidbudgetBudgetIdResponse parses an HTTP response from a Putmarketingcampaigns202603CampaignGuidbudgetBudgetIdWithResponse call
+func ParsePutmarketingcampaigns202603CampaignGuidbudgetBudgetIdResponse(rsp *http.Response) (*Putmarketingcampaigns202603CampaignGuidbudgetBudgetIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Putmarketingcampaigns202603CampaignGuidbudgetBudgetIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicBudgetItem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetmarketingcampaigns202603CampaignGuidreportscontactsContactTypeResponse parses an HTTP response from a Getmarketingcampaigns202603CampaignGuidreportscontactsContactTypeWithResponse call
+func ParseGetmarketingcampaigns202603CampaignGuidreportscontactsContactTypeResponse(rsp *http.Response) (*Getmarketingcampaigns202603CampaignGuidreportscontactsContactTypeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getmarketingcampaigns202603CampaignGuidreportscontactsContactTypeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CollectionResponseContactReferenceForwardPaging
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetmarketingcampaigns202603CampaignGuidreportsmetricsResponse parses an HTTP response from a Getmarketingcampaigns202603CampaignGuidreportsmetricsWithResponse call
+func ParseGetmarketingcampaigns202603CampaignGuidreportsmetricsResponse(rsp *http.Response) (*Getmarketingcampaigns202603CampaignGuidreportsmetricsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getmarketingcampaigns202603CampaignGuidreportsmetricsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MetricsCounters
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetmarketingcampaigns202603CampaignGuidreportsrevenueResponse parses an HTTP response from a Getmarketingcampaigns202603CampaignGuidreportsrevenueWithResponse call
+func ParseGetmarketingcampaigns202603CampaignGuidreportsrevenueResponse(rsp *http.Response) (*Getmarketingcampaigns202603CampaignGuidreportsrevenueResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getmarketingcampaigns202603CampaignGuidreportsrevenueResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RevenueAttributionAggregate
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostmarketingcampaigns202603CampaignGuidspendResponse parses an HTTP response from a Postmarketingcampaigns202603CampaignGuidspendWithResponse call
+func ParsePostmarketingcampaigns202603CampaignGuidspendResponse(rsp *http.Response) (*Postmarketingcampaigns202603CampaignGuidspendResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Postmarketingcampaigns202603CampaignGuidspendResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest PublicSpendItem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 201:
+		var headers Postmarketingcampaigns202603CampaignGuidspendResponse201Headers
+		if values := rsp.Header.Values("Location"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Location", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.Location = &value
+		}
+		response.Headers201 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseDeletemarketingcampaigns202603CampaignGuidspendSpendIdResponse parses an HTTP response from a Deletemarketingcampaigns202603CampaignGuidspendSpendIdWithResponse call
+func ParseDeletemarketingcampaigns202603CampaignGuidspendSpendIdResponse(rsp *http.Response) (*Deletemarketingcampaigns202603CampaignGuidspendSpendIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Deletemarketingcampaigns202603CampaignGuidspendSpendIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetmarketingcampaigns202603CampaignGuidspendSpendIdResponse parses an HTTP response from a Getmarketingcampaigns202603CampaignGuidspendSpendIdWithResponse call
+func ParseGetmarketingcampaigns202603CampaignGuidspendSpendIdResponse(rsp *http.Response) (*Getmarketingcampaigns202603CampaignGuidspendSpendIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Getmarketingcampaigns202603CampaignGuidspendSpendIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicSpendItem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutmarketingcampaigns202603CampaignGuidspendSpendIdResponse parses an HTTP response from a Putmarketingcampaigns202603CampaignGuidspendSpendIdWithResponse call
+func ParsePutmarketingcampaigns202603CampaignGuidspendSpendIdResponse(rsp *http.Response) (*Putmarketingcampaigns202603CampaignGuidspendSpendIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &Putmarketingcampaigns202603CampaignGuidspendSpendIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicSpendItem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostmarketingemailCampaigns202603singleSendmarketingv4emailsingleSendResponse parses an HTTP response from a PostmarketingemailCampaigns202603singleSendmarketingv4emailsingleSendWithResponse call
+func ParsePostmarketingemailCampaigns202603singleSendmarketingv4emailsingleSendResponse(rsp *http.Response) (*PostmarketingemailCampaigns202603singleSendmarketingv4emailsingleSendResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostmarketingemailCampaigns202603singleSendmarketingv4emailsingleSendResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EmailSendStatusView
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
