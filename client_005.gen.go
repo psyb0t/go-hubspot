@@ -15,6 +15,12 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// Postcrmobjects202603contactsbatchreadReadParams defines parameters for Postcrmobjects202603contactsbatchreadRead.
+type Postcrmobjects202603contactsbatchreadReadParams struct {
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+}
+
 // Getcrmobjects202603contactsContactIdGetByIdParams defines parameters for Getcrmobjects202603contactsContactIdGetById.
 type Getcrmobjects202603contactsContactIdGetByIdParams struct {
 	// Archived Whether to return only results that have been archived.

@@ -10,6 +10,12 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ActionHookActionBodyHttpMethod The HTTP method to be used when making the call, which can be set to GET, POST, PUT, DELETE, or PATCH. If using GET or DELETE
+type ActionHookActionBodyHttpMethod string
+
+// ActionHookActionBodyType The type of status.
+type ActionHookActionBodyType string
+
 // ActionOverrideRequest defines model for ActionOverrideRequest.
 type ActionOverrideRequest struct {
 	// AssociatedObjectTypeIds An array of strings, each representing an associated object type ID relevant to the action override.
@@ -20005,10 +20011,4 @@ type Getcrmobjects202603contactsGetPageParams struct {
 
 	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored. Usage of this parameter will reduce the maximum number of objects that can be read by a single request.
 	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
-}
-
-// Postcrmobjects202603contactsbatchreadReadParams defines parameters for Postcrmobjects202603contactsbatchreadRead.
-type Postcrmobjects202603contactsbatchreadReadParams struct {
-	// Archived Whether to return only results that have been archived.
-	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
 }

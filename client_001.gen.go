@@ -16328,6 +16328,7 @@ const (
 	CMSMediaBridgePropertyTypeDatetime          CMSMediaBridgePropertyType = "datetime"
 	CMSMediaBridgePropertyTypeEnumeration       CMSMediaBridgePropertyType = "enumeration"
 	CMSMediaBridgePropertyTypeJson              CMSMediaBridgePropertyType = "json"
+	CMSMediaBridgePropertyTypeLookup            CMSMediaBridgePropertyType = "lookup"
 	CMSMediaBridgePropertyTypeNumber            CMSMediaBridgePropertyType = "number"
 	CMSMediaBridgePropertyTypeObjectCoordinates CMSMediaBridgePropertyType = "object_coordinates"
 	CMSMediaBridgePropertyTypePhoneNumber       CMSMediaBridgePropertyType = "phone_number"
@@ -16349,6 +16350,8 @@ func (e CMSMediaBridgePropertyType) Valid() bool {
 	case CMSMediaBridgePropertyTypeEnumeration:
 		return true
 	case CMSMediaBridgePropertyTypeJson:
+		return true
+	case CMSMediaBridgePropertyTypeLookup:
 		return true
 	case CMSMediaBridgePropertyTypeNumber:
 		return true

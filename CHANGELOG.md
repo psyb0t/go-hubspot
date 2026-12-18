@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.3, 2026-12-18
+
+- `CMSMediaBridgePropertyTypeLookup`: added, with value "lookup". `CMSMediaBridgePropertyType.Valid` now accepts it.
+- `FieldTypeDefinitionTypeLookup`: added, with value "lookup". `FieldTypeDefinitionType.Valid` now accepts it.
+- Moved some generated declarations between files. No signatures changed.
+
 ## v0.8.2, 2026-12-17
 
 - Regenerated the generated code (14 files changed, 28929 insertions(+), 29406 deletions(-)).

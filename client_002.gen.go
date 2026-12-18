@@ -12209,6 +12209,7 @@ const (
 	FieldTypeDefinitionTypeDatetime          FieldTypeDefinitionType = "datetime"
 	FieldTypeDefinitionTypeEnumeration       FieldTypeDefinitionType = "enumeration"
 	FieldTypeDefinitionTypeJson              FieldTypeDefinitionType = "json"
+	FieldTypeDefinitionTypeLookup            FieldTypeDefinitionType = "lookup"
 	FieldTypeDefinitionTypeNumber            FieldTypeDefinitionType = "number"
 	FieldTypeDefinitionTypeObjectCoordinates FieldTypeDefinitionType = "object_coordinates"
 	FieldTypeDefinitionTypePhoneNumber       FieldTypeDefinitionType = "phone_number"
@@ -12230,6 +12231,8 @@ func (e FieldTypeDefinitionType) Valid() bool {
 	case FieldTypeDefinitionTypeEnumeration:
 		return true
 	case FieldTypeDefinitionTypeJson:
+		return true
+	case FieldTypeDefinitionTypeLookup:
 		return true
 	case FieldTypeDefinitionTypeNumber:
 		return true
@@ -19999,19 +20002,3 @@ const (
 	Property1DateDisplayHintTimeSince            Property1DateDisplayHint = "time_since"
 	Property1DateDisplayHintTimeUntil            Property1DateDisplayHint = "time_until"
 )
-
-// Valid indicates whether the value is a known member of the Property1DateDisplayHint enum.
-func (e Property1DateDisplayHint) Valid() bool {
-	switch e {
-	case Property1DateDisplayHintAbsolute:
-		return true
-	case Property1DateDisplayHintAbsoluteWithRelative:
-		return true
-	case Property1DateDisplayHintTimeSince:
-		return true
-	case Property1DateDisplayHintTimeUntil:
-		return true
-	default:
-		return false
-	}
-}
