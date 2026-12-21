@@ -19683,14 +19683,14 @@ type ClientInterface interface {
 
 	// Getcmsblogs202603authorscursorcmsblogsv3authorscursor List Authors
 	//
-	// Retrieve a list of blog authors using various query parameters to filter and sort the results. This endpoint supports pagination and can return archived authors if specified.
+	// Retrieve a list of blog authors using cursor-based pagination. This endpoint allows filtering by creation and update timestamps, sorting, and limiting the number of results per page. It is useful for managing and displaying blog authors in a paginated format.
 	//
 	// Corresponds with GET /cms/blogs/2026-03/authors/cursor (the `Getcmsblogs202603authorscursorcmsblogsv3authorscursor` operationId).
 	Getcmsblogs202603authorscursorcmsblogsv3authorscursor(ctx context.Context, params *Getcmsblogs202603authorscursorcmsblogsv3authorscursorParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// Getcmsblogs202603authorscursorquerycmsblogsv3authorscursorquery Query authors
 	//
-	// Retrieve a list of blog authors with optional filters for creation and update timestamps. This endpoint supports pagination and sorting, allowing you to efficiently manage large datasets of authors.
+	// Retrieve a list of blog authors using various filters and sorting options. This endpoint supports pagination and allows filtering by creation and update timestamps. It is useful for fetching specific authors based on their creation or update dates, or for retrieving archived authors.
 	//
 	// Corresponds with GET /cms/blogs/2026-03/authors/cursor/query (the `Getcmsblogs202603authorscursorquerycmsblogsv3authorscursorquery` operationId).
 	Getcmsblogs202603authorscursorquerycmsblogsv3authorscursorquery(ctx context.Context, params *Getcmsblogs202603authorscursorquerycmsblogsv3authorscursorqueryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -19938,14 +19938,14 @@ type ClientInterface interface {
 
 	// Getcmsblogs202603postscursorcmsblogsv3postscursor List posts
 	//
-	// Retrieve a list of blog posts with optional filtering and sorting capabilities. This endpoint supports pagination and allows you to specify date ranges for creation and update times, as well as sorting preferences. It is useful for obtaining an overview of blog posts, including archived ones if desired.
+	// Retrieve a list of blog posts using cursor-based pagination. This endpoint allows filtering by creation and update timestamps, sorting, and limiting the number of results per page. It is useful for fetching large sets of blog posts efficiently.
 	//
 	// Corresponds with GET /cms/blogs/2026-03/posts/cursor (the `Getcmsblogs202603postscursorcmsblogsv3postscursor` operationId).
 	Getcmsblogs202603postscursorcmsblogsv3postscursor(ctx context.Context, params *Getcmsblogs202603postscursorcmsblogsv3postscursorParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// Getcmsblogs202603postscursorquerycmsblogsv3postscursorquery Query Posts
 	//
-	// Retrieve blog posts from the HubSpot CMS using various query parameters to filter and sort the results. This endpoint supports pagination and allows you to specify date ranges for creation and updates, as well as sorting options. It is useful for fetching a list of posts with specific criteria, such as posts created after a certain date or posts that have been archived.
+	// Retrieve a list of blog posts using various filters and sorting options. This endpoint supports pagination and allows you to filter posts based on creation or update times, sort them, and specify properties to include in the response. It can also include archived posts if specified.
 	//
 	// Corresponds with GET /cms/blogs/2026-03/posts/cursor/query (the `Getcmsblogs202603postscursorquerycmsblogsv3postscursorquery` operationId).
 	Getcmsblogs202603postscursorquerycmsblogsv3postscursorquery(ctx context.Context, params *Getcmsblogs202603postscursorquerycmsblogsv3postscursorqueryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -20254,16 +20254,16 @@ type ClientInterface interface {
 	// Corresponds with POST /cms/blogs/2026-03/tags/batch/update (the `Postcmsblogs202603tagsbatchupdateUpdateBatch` operationId).
 	Postcmsblogs202603tagsbatchupdateUpdateBatch(ctx context.Context, params *Postcmsblogs202603tagsbatchupdateUpdateBatchParams, body Postcmsblogs202603tagsbatchupdateUpdateBatchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// Getcmsblogs202603tagscursorcmsblogsv3tagscursor List tags
+	// Getcmsblogs202603tagscursorcmsblogsv3tagscursor List Tags
 	//
-	// Retrieve a list of blog tags from your HubSpot account. This endpoint supports pagination and filtering based on creation and update timestamps. It is useful for managing and organizing your blog content by tags.
+	// Retrieve a list of blog tags from your HubSpot account. This endpoint supports filtering by creation and update timestamps, sorting, and pagination. It is useful for managing and organizing tags associated with blog posts.
 	//
 	// Corresponds with GET /cms/blogs/2026-03/tags/cursor (the `Getcmsblogs202603tagscursorcmsblogsv3tagscursor` operationId).
 	Getcmsblogs202603tagscursorcmsblogsv3tagscursor(ctx context.Context, params *Getcmsblogs202603tagscursorcmsblogsv3tagscursorParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// Getcmsblogs202603tagscursorquerycmsblogsv3tagscursorquery Query Tags
 	//
-	// Retrieve a list of blog tags using various filters and sorting options. This endpoint supports pagination and allows you to filter tags based on creation and update timestamps. It is useful for managing and organizing blog content by tags.
+	// Retrieve a list of blog tags with various filtering and sorting options. This endpoint supports pagination and can return archived tags if specified. Use this endpoint to manage and organize your blog tags effectively.
 	//
 	// Corresponds with GET /cms/blogs/2026-03/tags/cursor/query (the `Getcmsblogs202603tagscursorquerycmsblogsv3tagscursorquery` operationId).
 	Getcmsblogs202603tagscursorquerycmsblogsv3tagscursorquery(ctx context.Context, params *Getcmsblogs202603tagscursorquerycmsblogsv3tagscursorqueryParams, reqEditors ...RequestEditorFn) (*http.Response, error)

@@ -18266,13 +18266,13 @@ type Getcmsblogs202603authorscursorcmsblogsv3authorscursorParams struct {
 	// Archived Whether to return only results that have been archived.
 	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
 
-	// CreatedAfter Filter authors created after the specified date and time.
+	// CreatedAfter Filter authors created after the specified timestamp. Format must be date-time.
 	CreatedAfter *time.Time `form:"createdAfter,omitempty" json:"createdAfter,omitempty"`
 
-	// CreatedAt Filter authors by the exact creation date and time.
+	// CreatedAt Filter authors by the exact creation timestamp. Format must be date-time.
 	CreatedAt *time.Time `form:"createdAt,omitempty" json:"createdAt,omitempty"`
 
-	// CreatedBefore Filter authors created before the specified date and time.
+	// CreatedBefore Filter authors created before the specified timestamp. Format must be date-time.
 	CreatedBefore *time.Time `form:"createdBefore,omitempty" json:"createdBefore,omitempty"`
 
 	// Limit The maximum number of results to display per page.
@@ -18281,16 +18281,16 @@ type Getcmsblogs202603authorscursorcmsblogsv3authorscursorParams struct {
 	// Property Specify a property to include in the response.
 	Property *string `form:"property,omitempty" json:"property,omitempty"`
 
-	// Sort Specify the order in which to sort the results. Accepts an array of fields.
+	// Sort Specify the sorting order of the results. Accepts an array of strings.
 	Sort *[]string `form:"sort,omitempty" json:"sort,omitempty"`
 
-	// UpdatedAfter Filter authors updated after the specified date and time.
+	// UpdatedAfter Filter authors updated after the specified timestamp. Format must be date-time.
 	UpdatedAfter *time.Time `form:"updatedAfter,omitempty" json:"updatedAfter,omitempty"`
 
-	// UpdatedAt Filter authors by the exact update date and time.
+	// UpdatedAt Filter authors by the exact update timestamp. Format must be date-time.
 	UpdatedAt *time.Time `form:"updatedAt,omitempty" json:"updatedAt,omitempty"`
 
-	// UpdatedBefore Filter authors updated before the specified date and time.
+	// UpdatedBefore Filter authors updated before the specified timestamp. Format must be date-time.
 	UpdatedBefore *time.Time `form:"updatedBefore,omitempty" json:"updatedBefore,omitempty"`
 }
 
@@ -18302,13 +18302,13 @@ type Getcmsblogs202603authorscursorquerycmsblogsv3authorscursorqueryParams struc
 	// Archived Whether to return only results that have been archived.
 	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
 
-	// CreatedAfter Filter authors created after the specified date and time.
+	// CreatedAfter Filter authors created after a specific date and time.
 	CreatedAfter *time.Time `form:"createdAfter,omitempty" json:"createdAfter,omitempty"`
 
-	// CreatedAt Filter authors by the exact creation date and time.
+	// CreatedAt Filter authors by their exact creation date and time.
 	CreatedAt *time.Time `form:"createdAt,omitempty" json:"createdAt,omitempty"`
 
-	// CreatedBefore Filter authors created before the specified date and time.
+	// CreatedBefore Filter authors created before a specific date and time.
 	CreatedBefore *time.Time `form:"createdBefore,omitempty" json:"createdBefore,omitempty"`
 
 	// Limit The maximum number of results to display per page.
@@ -18317,16 +18317,16 @@ type Getcmsblogs202603authorscursorquerycmsblogsv3authorscursorqueryParams struc
 	// Property Specify which properties of the authors to include in the response.
 	Property *string `form:"property,omitempty" json:"property,omitempty"`
 
-	// Sort Specify the order of results using a list of fields to sort by.
+	// Sort Specify the sorting order for the results. Accepts an array of strings.
 	Sort *[]string `form:"sort,omitempty" json:"sort,omitempty"`
 
-	// UpdatedAfter Filter authors updated after the specified date and time.
+	// UpdatedAfter Filter authors updated after a specific date and time.
 	UpdatedAfter *time.Time `form:"updatedAfter,omitempty" json:"updatedAfter,omitempty"`
 
-	// UpdatedAt Filter authors by the exact last update date and time.
+	// UpdatedAt Filter authors by their exact update date and time.
 	UpdatedAt *time.Time `form:"updatedAt,omitempty" json:"updatedAt,omitempty"`
 
-	// UpdatedBefore Filter authors updated before the specified date and time.
+	// UpdatedBefore Filter authors updated before a specific date and time.
 	UpdatedBefore *time.Time `form:"updatedBefore,omitempty" json:"updatedBefore,omitempty"`
 }
 
@@ -18407,31 +18407,31 @@ type Getcmsblogs202603postscursorcmsblogsv3postscursorParams struct {
 	// Archived Whether to return only results that have been archived.
 	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
 
-	// CreatedAfter Filter posts created after a specific date and time.
+	// CreatedAfter Filter posts created after the specified date and time.
 	CreatedAfter *time.Time `form:"createdAfter,omitempty" json:"createdAfter,omitempty"`
 
-	// CreatedAt Filter posts by their creation date and time.
+	// CreatedAt Filter posts by the exact creation date and time.
 	CreatedAt *time.Time `form:"createdAt,omitempty" json:"createdAt,omitempty"`
 
-	// CreatedBefore Filter posts created before a specific date and time.
+	// CreatedBefore Filter posts created before the specified date and time.
 	CreatedBefore *time.Time `form:"createdBefore,omitempty" json:"createdBefore,omitempty"`
 
 	// Limit The maximum number of results to display per page.
 	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
 
-	// Property Specify properties to include in the response.
+	// Property A specific property to include in the response.
 	Property *string `form:"property,omitempty" json:"property,omitempty"`
 
-	// Sort Specify the sorting order of the results. Accepts an array of field names.
+	// Sort An array of fields to sort the results by.
 	Sort *[]string `form:"sort,omitempty" json:"sort,omitempty"`
 
-	// UpdatedAfter Filter posts updated after a specific date and time.
+	// UpdatedAfter Filter posts updated after the specified date and time.
 	UpdatedAfter *time.Time `form:"updatedAfter,omitempty" json:"updatedAfter,omitempty"`
 
-	// UpdatedAt Filter posts by their last update date and time.
+	// UpdatedAt Filter posts by the exact update date and time.
 	UpdatedAt *time.Time `form:"updatedAt,omitempty" json:"updatedAt,omitempty"`
 
-	// UpdatedBefore Filter posts updated before a specific date and time.
+	// UpdatedBefore Filter posts updated before the specified date and time.
 	UpdatedBefore *time.Time `form:"updatedBefore,omitempty" json:"updatedBefore,omitempty"`
 }
 
@@ -18443,13 +18443,13 @@ type Getcmsblogs202603postscursorquerycmsblogsv3postscursorqueryParams struct {
 	// Archived Whether to return only results that have been archived.
 	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
 
-	// CreatedAfter Filter posts created after the specified date-time.
+	// CreatedAfter Filter posts created after the specified date and time.
 	CreatedAfter *time.Time `form:"createdAfter,omitempty" json:"createdAfter,omitempty"`
 
-	// CreatedAt Filter posts by their exact creation date. The format is date-time.
+	// CreatedAt Filter posts by their exact creation date and time.
 	CreatedAt *time.Time `form:"createdAt,omitempty" json:"createdAt,omitempty"`
 
-	// CreatedBefore Filter posts created before the specified date-time.
+	// CreatedBefore Filter posts created before the specified date and time.
 	CreatedBefore *time.Time `form:"createdBefore,omitempty" json:"createdBefore,omitempty"`
 
 	// Limit The maximum number of results to display per page.
@@ -18458,16 +18458,16 @@ type Getcmsblogs202603postscursorquerycmsblogsv3postscursorqueryParams struct {
 	// Property Specify properties to include in the response.
 	Property *string `form:"property,omitempty" json:"property,omitempty"`
 
-	// Sort Specify the sorting order of the results. Accepts an array of strings.
+	// Sort An array of fields to sort the results by.
 	Sort *[]string `form:"sort,omitempty" json:"sort,omitempty"`
 
-	// UpdatedAfter Filter posts updated after the specified date-time.
+	// UpdatedAfter Filter posts updated after the specified date and time.
 	UpdatedAfter *time.Time `form:"updatedAfter,omitempty" json:"updatedAfter,omitempty"`
 
-	// UpdatedAt Filter posts by their exact update date. The format is date-time.
+	// UpdatedAt Filter posts by their exact update date and time.
 	UpdatedAt *time.Time `form:"updatedAt,omitempty" json:"updatedAt,omitempty"`
 
-	// UpdatedBefore Filter posts updated before the specified date-time.
+	// UpdatedBefore Filter posts updated before the specified date and time.
 	UpdatedBefore *time.Time `form:"updatedBefore,omitempty" json:"updatedBefore,omitempty"`
 }
 
@@ -18560,31 +18560,31 @@ type Getcmsblogs202603tagscursorcmsblogsv3tagscursorParams struct {
 	// Archived Whether to return only results that have been archived.
 	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
 
-	// CreatedAfter Filter results to include only those created after the specified date and time.
+	// CreatedAfter Filter tags created after the specified timestamp. Format should be date-time.
 	CreatedAfter *time.Time `form:"createdAfter,omitempty" json:"createdAfter,omitempty"`
 
-	// CreatedAt Filter results by the exact creation date and time.
+	// CreatedAt Filter tags by their exact creation timestamp. Format should be date-time.
 	CreatedAt *time.Time `form:"createdAt,omitempty" json:"createdAt,omitempty"`
 
-	// CreatedBefore Filter results to include only those created before the specified date and time.
+	// CreatedBefore Filter tags created before the specified timestamp. Format should be date-time.
 	CreatedBefore *time.Time `form:"createdBefore,omitempty" json:"createdBefore,omitempty"`
 
 	// Limit The maximum number of results to display per page.
 	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
 
-	// Property Specify which properties to include in the response.
+	// Property Specify additional properties to include in the response.
 	Property *string `form:"property,omitempty" json:"property,omitempty"`
 
-	// Sort Specify the order of results. Accepts an array of field names to sort by.
+	// Sort Specify the order in which to sort the results. Accepts an array of strings.
 	Sort *[]string `form:"sort,omitempty" json:"sort,omitempty"`
 
-	// UpdatedAfter Filter results to include only those updated after the specified date and time.
+	// UpdatedAfter Filter tags updated after the specified timestamp. Format should be date-time.
 	UpdatedAfter *time.Time `form:"updatedAfter,omitempty" json:"updatedAfter,omitempty"`
 
-	// UpdatedAt Filter results by the exact update date and time.
+	// UpdatedAt Filter tags by their exact update timestamp. Format should be date-time.
 	UpdatedAt *time.Time `form:"updatedAt,omitempty" json:"updatedAt,omitempty"`
 
-	// UpdatedBefore Filter results to include only those updated before the specified date and time.
+	// UpdatedBefore Filter tags updated before the specified timestamp. Format should be date-time.
 	UpdatedBefore *time.Time `form:"updatedBefore,omitempty" json:"updatedBefore,omitempty"`
 }
 
@@ -18596,31 +18596,31 @@ type Getcmsblogs202603tagscursorquerycmsblogsv3tagscursorqueryParams struct {
 	// Archived Whether to return only results that have been archived.
 	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
 
-	// CreatedAfter Filter tags created after the specified date and time.
+	// CreatedAfter Filter tags created after a specific date. The value should be in date-time format.
 	CreatedAfter *time.Time `form:"createdAfter,omitempty" json:"createdAfter,omitempty"`
 
-	// CreatedAt Filter tags by their exact creation date and time.
+	// CreatedAt Filter tags by their creation date. The value should be in date-time format.
 	CreatedAt *time.Time `form:"createdAt,omitempty" json:"createdAt,omitempty"`
 
-	// CreatedBefore Filter tags created before the specified date and time.
+	// CreatedBefore Filter tags created before a specific date. The value should be in date-time format.
 	CreatedBefore *time.Time `form:"createdBefore,omitempty" json:"createdBefore,omitempty"`
 
 	// Limit The maximum number of results to display per page.
 	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
 
-	// Property Specify a property to include in the response.
+	// Property Specify which properties of the tags to include in the response.
 	Property *string `form:"property,omitempty" json:"property,omitempty"`
 
-	// Sort Specify the sort order of the results. Accepts an array of fields to sort by.
+	// Sort Specify the order of the results. Accepts an array of strings.
 	Sort *[]string `form:"sort,omitempty" json:"sort,omitempty"`
 
-	// UpdatedAfter Filter tags updated after the specified date and time.
+	// UpdatedAfter Filter tags updated after a specific date. The value should be in date-time format.
 	UpdatedAfter *time.Time `form:"updatedAfter,omitempty" json:"updatedAfter,omitempty"`
 
-	// UpdatedAt Filter tags by their exact update date and time.
+	// UpdatedAt Filter tags by their last updated date. The value should be in date-time format.
 	UpdatedAt *time.Time `form:"updatedAt,omitempty" json:"updatedAt,omitempty"`
 
-	// UpdatedBefore Filter tags updated before the specified date and time.
+	// UpdatedBefore Filter tags updated before a specific date. The value should be in date-time format.
 	UpdatedBefore *time.Time `form:"updatedBefore,omitempty" json:"updatedBefore,omitempty"`
 }
 

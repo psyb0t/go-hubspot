@@ -5298,6 +5298,7 @@ func (e PublicFormSubmissionOnPageFilterOperator) Valid() bool {
 
 // Defines values for PublicImportErrorErrorType.
 const (
+	PublicImportErrorErrorTypeALTERNATEIDWHITESPACE                        PublicImportErrorErrorType = "ALTERNATE_ID_WHITESPACE"
 	PublicImportErrorErrorTypeAMBIGUOUSENUMERATIONOPTION                   PublicImportErrorErrorType = "AMBIGUOUS_ENUMERATION_OPTION"
 	PublicImportErrorErrorTypeASSOCIATIONLABELNOTFOUND                     PublicImportErrorErrorType = "ASSOCIATION_LABEL_NOT_FOUND"
 	PublicImportErrorErrorTypeASSOCIATIONLIMITEXCEEDED                     PublicImportErrorErrorType = "ASSOCIATION_LIMIT_EXCEEDED"
@@ -5374,6 +5375,8 @@ const (
 // Valid indicates whether the value is a known member of the PublicImportErrorErrorType enum.
 func (e PublicImportErrorErrorType) Valid() bool {
 	switch e {
+	case PublicImportErrorErrorTypeALTERNATEIDWHITESPACE:
+		return true
 	case PublicImportErrorErrorTypeAMBIGUOUSENUMERATIONOPTION:
 		return true
 	case PublicImportErrorErrorTypeASSOCIATIONLABELNOTFOUND:

@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.4, 2026-12-21
+
+- `PublicImportErrorErrorTypeALTERNATEIDWHITESPACE`: added, with value "ALTERNATE_ID_WHITESPACE". `PublicImportErrorErrorType.Valid` now accepts it.
+- Updated generated doc comments on client methods and moved some generated declarations between files. No signatures changed.
+
 ## v0.8.3, 2026-12-18
 
 - `CMSMediaBridgePropertyTypeLookup`: added, with value "lookup". `CMSMediaBridgePropertyType.Valid` now accepts it.

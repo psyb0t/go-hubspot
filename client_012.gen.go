@@ -17363,7 +17363,7 @@ func (c *ClientWithResponses) Postcmsblogs202603authorsbatchupdateUpdateBatchWit
 
 // Getcmsblogs202603authorscursorcmsblogsv3authorscursorWithResponse List Authors
 //
-// Retrieve a list of blog authors using various query parameters to filter and sort the results. This endpoint supports pagination and can return archived authors if specified.
+// Retrieve a list of blog authors using cursor-based pagination. This endpoint allows filtering by creation and update timestamps, sorting, and limiting the number of results per page. It is useful for managing and displaying blog authors in a paginated format.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -17378,7 +17378,7 @@ func (c *ClientWithResponses) Getcmsblogs202603authorscursorcmsblogsv3authorscur
 
 // Getcmsblogs202603authorscursorquerycmsblogsv3authorscursorqueryWithResponse Query authors
 //
-// Retrieve a list of blog authors with optional filters for creation and update timestamps. This endpoint supports pagination and sorting, allowing you to efficiently manage large datasets of authors.
+// Retrieve a list of blog authors using various filters and sorting options. This endpoint supports pagination and allows filtering by creation and update timestamps. It is useful for fetching specific authors based on their creation or update dates, or for retrieving archived authors.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -17802,7 +17802,7 @@ func (c *ClientWithResponses) Postcmsblogs202603postscloneCloneWithResponse(ctx 
 
 // Getcmsblogs202603postscursorcmsblogsv3postscursorWithResponse List posts
 //
-// Retrieve a list of blog posts with optional filtering and sorting capabilities. This endpoint supports pagination and allows you to specify date ranges for creation and update times, as well as sorting preferences. It is useful for obtaining an overview of blog posts, including archived ones if desired.
+// Retrieve a list of blog posts using cursor-based pagination. This endpoint allows filtering by creation and update timestamps, sorting, and limiting the number of results per page. It is useful for fetching large sets of blog posts efficiently.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -17817,7 +17817,7 @@ func (c *ClientWithResponses) Getcmsblogs202603postscursorcmsblogsv3postscursorW
 
 // Getcmsblogs202603postscursorquerycmsblogsv3postscursorqueryWithResponse Query Posts
 //
-// Retrieve blog posts from the HubSpot CMS using various query parameters to filter and sort the results. This endpoint supports pagination and allows you to specify date ranges for creation and updates, as well as sorting options. It is useful for fetching a list of posts with specific criteria, such as posts created after a certain date or posts that have been archived.
+// Retrieve a list of blog posts using various filters and sorting options. This endpoint supports pagination and allows you to filter posts based on creation or update times, sort them, and specify properties to include in the response. It can also include archived posts if specified.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18370,9 +18370,9 @@ func (c *ClientWithResponses) Postcmsblogs202603tagsbatchupdateUpdateBatchWithRe
 	return ParsePostcmsblogs202603tagsbatchupdateUpdateBatchResponse(rsp)
 }
 
-// Getcmsblogs202603tagscursorcmsblogsv3tagscursorWithResponse List tags
+// Getcmsblogs202603tagscursorcmsblogsv3tagscursorWithResponse List Tags
 //
-// Retrieve a list of blog tags from your HubSpot account. This endpoint supports pagination and filtering based on creation and update timestamps. It is useful for managing and organizing your blog content by tags.
+// Retrieve a list of blog tags from your HubSpot account. This endpoint supports filtering by creation and update timestamps, sorting, and pagination. It is useful for managing and organizing tags associated with blog posts.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18387,7 +18387,7 @@ func (c *ClientWithResponses) Getcmsblogs202603tagscursorcmsblogsv3tagscursorWit
 
 // Getcmsblogs202603tagscursorquerycmsblogsv3tagscursorqueryWithResponse Query Tags
 //
-// Retrieve a list of blog tags using various filters and sorting options. This endpoint supports pagination and allows you to filter tags based on creation and update timestamps. It is useful for managing and organizing blog content by tags.
+// Retrieve a list of blog tags with various filtering and sorting options. This endpoint supports pagination and can return archived tags if specified. Use this endpoint to manage and organize your blog tags effectively.
 //
 // Returns a wrapper object for the known response body format(s).
 //
