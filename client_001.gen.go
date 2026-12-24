@@ -6021,30 +6021,6 @@ func (e BatchReadInputPropertyNameDataSensitivity) Valid() bool {
 	}
 }
 
-// Defines values for BatchResponseStatus.
-const (
-	BatchResponseStatusCANCELED   BatchResponseStatus = "CANCELED"
-	BatchResponseStatusCOMPLETE   BatchResponseStatus = "COMPLETE"
-	BatchResponseStatusPENDING    BatchResponseStatus = "PENDING"
-	BatchResponseStatusPROCESSING BatchResponseStatus = "PROCESSING"
-)
-
-// Valid indicates whether the value is a known member of the BatchResponseStatus enum.
-func (e BatchResponseStatus) Valid() bool {
-	switch e {
-	case BatchResponseStatusCANCELED:
-		return true
-	case BatchResponseStatusCOMPLETE:
-		return true
-	case BatchResponseStatusPENDING:
-		return true
-	case BatchResponseStatusPROCESSING:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for BatchResponseAppEventOccurrenceStatus.
 const (
 	BatchResponseAppEventOccurrenceStatusCANCELED   BatchResponseAppEventOccurrenceStatus = "CANCELED"
@@ -7311,6 +7287,30 @@ func (e BatchResponseTagWithErrorsStatus) Valid() bool {
 	case BatchResponseTagWithErrorsStatusPENDING:
 		return true
 	case BatchResponseTagWithErrorsStatusPROCESSING:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BatchResponseWithErrorsStatus.
+const (
+	BatchResponseWithErrorsStatusCANCELED   BatchResponseWithErrorsStatus = "CANCELED"
+	BatchResponseWithErrorsStatusCOMPLETE   BatchResponseWithErrorsStatus = "COMPLETE"
+	BatchResponseWithErrorsStatusPENDING    BatchResponseWithErrorsStatus = "PENDING"
+	BatchResponseWithErrorsStatusPROCESSING BatchResponseWithErrorsStatus = "PROCESSING"
+)
+
+// Valid indicates whether the value is a known member of the BatchResponseWithErrorsStatus enum.
+func (e BatchResponseWithErrorsStatus) Valid() bool {
+	switch e {
+	case BatchResponseWithErrorsStatusCANCELED:
+		return true
+	case BatchResponseWithErrorsStatusCOMPLETE:
+		return true
+	case BatchResponseWithErrorsStatusPENDING:
+		return true
+	case BatchResponseWithErrorsStatusPROCESSING:
 		return true
 	default:
 		return false

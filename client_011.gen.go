@@ -6304,13 +6304,13 @@ func (r Postcrmassociations202603definitionsconfigurationsFromObjectTypeToObject
 type Postcrmassociations202603definitionsconfigurationsFromObjectTypeToObjectTypebatchpurgeBatchRemoveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *BatchResponse
+	// JSON207 the response for an HTTP 207 `application/json` response
+	JSON207 *BatchResponseWithErrors
 }
 
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r Postcrmassociations202603definitionsconfigurationsFromObjectTypeToObjectTypebatchpurgeBatchRemoveResponse) GetJSON200() *BatchResponse {
-	return r.JSON200
+// GetJSON207 returns the response for an HTTP 207 `application/json` response
+func (r Postcrmassociations202603definitionsconfigurationsFromObjectTypeToObjectTypebatchpurgeBatchRemoveResponse) GetJSON207() *BatchResponseWithErrors {
+	return r.JSON207
 }
 
 // GetBody returns the raw response body bytes
@@ -6434,13 +6434,13 @@ func (r Postcrmassociations202603usagehighUsageReportUserIdcrmassociations202509
 type Postcrmassociations202603FromObjectTypeToObjectTypebatcharchivecrmassociations202509FromObjectTypeToObjectTypebatcharchiveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *BatchResponse
+	// JSON207 the response for an HTTP 207 `application/json` response
+	JSON207 *BatchResponseWithErrors
 }
 
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r Postcrmassociations202603FromObjectTypeToObjectTypebatcharchivecrmassociations202509FromObjectTypeToObjectTypebatcharchiveResponse) GetJSON200() *BatchResponse {
-	return r.JSON200
+// GetJSON207 returns the response for an HTTP 207 `application/json` response
+func (r Postcrmassociations202603FromObjectTypeToObjectTypebatcharchivecrmassociations202509FromObjectTypeToObjectTypebatcharchiveResponse) GetJSON207() *BatchResponseWithErrors {
+	return r.JSON207
 }
 
 // GetBody returns the raw response body bytes
@@ -6564,13 +6564,13 @@ func (r Postcrmassociations202603FromObjectTypeToObjectTypebatchcreatecrmassocia
 type Postcrmassociations202603FromObjectTypeToObjectTypebatchlabelsarchivecrmassociations202509FromObjectTypeToObjectTypebatchlabelsarchiveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *BatchResponse
+	// JSON207 the response for an HTTP 207 `application/json` response
+	JSON207 *BatchResponseWithErrors
 }
 
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r Postcrmassociations202603FromObjectTypeToObjectTypebatchlabelsarchivecrmassociations202509FromObjectTypeToObjectTypebatchlabelsarchiveResponse) GetJSON200() *BatchResponse {
-	return r.JSON200
+// GetJSON207 returns the response for an HTTP 207 `application/json` response
+func (r Postcrmassociations202603FromObjectTypeToObjectTypebatchlabelsarchivecrmassociations202509FromObjectTypeToObjectTypebatchlabelsarchiveResponse) GetJSON207() *BatchResponseWithErrors {
+	return r.JSON207
 }
 
 // GetBody returns the raw response body bytes

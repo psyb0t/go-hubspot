@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.9.0, 2026-12-24
+
+- `BatchResponse`: removed. `BatchResponseWithErrors` replaces it, with the same fields.
+- `BatchResponseStatus` and its constants `BatchResponseStatusCANCELED`, `BatchResponseStatusCOMPLETE`, `BatchResponseStatusPENDING` and `BatchResponseStatusPROCESSING`: removed. `BatchResponseWithErrorsStatus` and its four constants (`CANCELED`, `COMPLETE`, `PENDING`, `PROCESSING`) replace them, each with a `Valid` method.
+- `Postcrmassociations202603FromObjectTypeToObjectTypebatcharchivecrmassociations202509FromObjectTypeToObjectTypebatcharchiveResponse`: `JSON200` and `GetJSON200` removed. `JSON207` and `GetJSON207` added, typed `*BatchResponseWithErrors`.
+- `Postcrmassociations202603FromObjectTypeToObjectTypebatchlabelsarchivecrmassociations202509FromObjectTypeToObjectTypebatchlabelsarchiveResponse`: `JSON200` and `GetJSON200` removed. `JSON207` and `GetJSON207` added, typed `*BatchResponseWithErrors`.
+- `Postcrmassociations202603definitionsconfigurationsFromObjectTypeToObjectTypebatchpurgeBatchRemoveResponse`: `JSON200` and `GetJSON200` removed. `JSON207` and `GetJSON207` added, typed `*BatchResponseWithErrors`.
+
 ## v0.8.4, 2026-12-21
 
 - `PublicImportErrorErrorTypeALTERNATEIDWHITESPACE`: added, with value "ALTERNATE_ID_WHITESPACE". `PublicImportErrorErrorType.Valid` now accepts it.

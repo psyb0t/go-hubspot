@@ -1041,21 +1041,6 @@ type BatchReadInputSimplePublicObjectId struct {
 	PropertiesWithHistory []string `json:"propertiesWithHistory"`
 }
 
-// BatchResponse defines model for BatchResponse.
-type BatchResponse struct {
-	CompletedAt time.Time                `json:"completedAt"`
-	Errors      *[]StandardError         `json:"errors,omitempty"`
-	Links       *map[string]string       `json:"links,omitempty"`
-	NumErrors   *int32                   `json:"numErrors,omitempty"`
-	RequestedAt *time.Time               `json:"requestedAt,omitempty"`
-	Results     []map[string]interface{} `json:"results"`
-	StartedAt   time.Time                `json:"startedAt"`
-	Status      BatchResponseStatus      `json:"status"`
-}
-
-// BatchResponseStatus defines model for BatchResponse.Status.
-type BatchResponseStatus string
-
 // BatchResponseAppEventOccurrence defines model for BatchResponseAppEventOccurrence.
 type BatchResponseAppEventOccurrence struct {
 	// CompletedAt The date and time when the batch operation was completed, in ISO 8601 format.
@@ -2439,6 +2424,21 @@ type BatchResponseTagWithErrors struct {
 
 // BatchResponseTagWithErrorsStatus Status of batch operation.
 type BatchResponseTagWithErrorsStatus string
+
+// BatchResponseWithErrors defines model for BatchResponseWithErrors.
+type BatchResponseWithErrors struct {
+	CompletedAt time.Time                     `json:"completedAt"`
+	Errors      *[]StandardError              `json:"errors,omitempty"`
+	Links       *map[string]string            `json:"links,omitempty"`
+	NumErrors   *int32                        `json:"numErrors,omitempty"`
+	RequestedAt *time.Time                    `json:"requestedAt,omitempty"`
+	Results     []map[string]interface{}      `json:"results"`
+	StartedAt   time.Time                     `json:"startedAt"`
+	Status      BatchResponseWithErrorsStatus `json:"status"`
+}
+
+// BatchResponseWithErrorsStatus defines model for BatchResponseWithErrors.Status.
+type BatchResponseWithErrorsStatus string
 
 // BatchedBehavioralEventHttpCompletionRequest defines model for BatchedBehavioralEventHttpCompletionRequest.
 type BatchedBehavioralEventHttpCompletionRequest struct {
